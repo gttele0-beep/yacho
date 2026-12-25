@@ -49,8 +49,8 @@ button.on{background:#16467f;color:#fff;border-color:#16467f}
 <div id="start"><div class="card">
 <h1>野帳 土台の試し <span id="ver" style="font-size:13px;color:#51607a;font-weight:400"></span></h1>
 <p>図面を開いて、動かして、ペンで書くだけの試し版です。確かめたいのは「拡大・移動しても図面が消えないか」「カクつかないか」「ペンが遅れないか」の3つです。データはどこにも送りません。</p>
-<div class="row"><button id="bopen" class="pri">損傷図(DXF)を開く</button><button id="bsample">見本(小さい図面)</button><button id="bheavy">重い見本(線2万本)</button></div>
-<ul><li>指1本で移動、指2本で拡大・縮小。Apple Pencil は書く</li><li>画面の下に、描き直しにかかった時間と「消えた回数」が出ます</li><li>書いた線は保存されません(試し版なので)</li></ul>
+<div class="row"><button id="bopen" class="pri">損傷図(DXF)を開く</button><button id="bmid">見本(ふつうの橋)</button><button id="bsample">見本(小さい図面)</button><button id="bheavy">重い見本(線2万本)</button></div>
+<ul><li>図面のファイルがなくても、見本のボタンですぐ試せます</li><li>指1本で移動、指2本で拡大・縮小。Apple Pencil は書く</li><li>画面の下に、描き直しにかかった時間と「消えた回数」が出ます</li><li>書いた線は保存されません(試し版なので)</li></ul>
 </div></div>
 <input type="file" id="file" accept=".dxf,.DXF,application/dxf,application/octet-stream,text/plain" style="display:none">
 <script>
@@ -1184,7 +1184,7 @@ window.SAMPLE_DXF = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n0\nENDSEC\n0
 //   動かしている間は「いま出ている図面の絵」をずらして見せ、合間に描き直して差しかえる(描き終わるまで前の絵を出したまま=消えない)。
 (function () {
   'use strict';
-  var VERSION = '土台の試し 1';
+  var VERSION = '土台の試し 2';
   var $ = function (id) { return document.getElementById(id); };
   var wrap = $('wrap'), cvA = $('cvA'), cvB = $('cvB'), ctxA = cvA.getContext('2d'), ctxB = cvB.getContext('2d');
   var cvC = document.createElement('canvas'), dpr = 1, CW = 0, CH = 0;   // cvC:裏で描く用
@@ -1361,6 +1361,18 @@ window.SAMPLE_DXF = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n0\nENDSEC\n0
     }
     add(0, 'ENDSEC', 0, 'EOF'); return L.join('\n');
   }
+  // ふつうの大きさの見本:架空の橋の図面を、横4×縦3 に並べたもの(図面の中の座標だけずらして写す)
+  function tiled(nx, ny) {
+    var src = window.SAMPLE_DXF, nl = src.indexOf('\r\n') >= 0 ? '\r\n' : '\n', L = src.split(nl), a = -1, b = -1, i;
+    for (i = 0; i + 3 < L.length; i += 2) { if (a < 0 && L[i].trim() === '0' && L[i + 1].trim() === 'SECTION' && L[i + 3].trim() === 'ENTITIES') a = i + 4; else if (a >= 0 && L[i].trim() === '0' && L[i + 1].trim() === 'ENDSEC') { b = i; break; } }
+    if (a < 0 || b < 0) return src;
+    var x0 = 1e18, x1 = -1e18, y0 = 1e18, y1 = -1e18, c, v;
+    for (i = a; i < b; i += 2) { c = +L[i]; v = +L[i + 1]; if (c >= 10 && c <= 13) { if (v < x0) x0 = v; if (v > x1) x1 = v; } else if (c >= 20 && c <= 23) { if (v < y0) y0 = v; if (v > y1) y1 = v; } }
+    var W = (x1 - x0) * 1.12, H = (y1 - y0) * 1.15, out = L.slice(0, a);
+    for (var gy = 0; gy < ny; gy++) for (var gx = 0; gx < nx; gx++) for (i = a; i < b; i += 2) { c = +L[i]; v = L[i + 1]; if (c >= 10 && c <= 18) v = String(+v + gx * W); else if (c >= 20 && c <= 28) v = String(+v - gy * H); out.push(L[i], v); }
+    return out.concat(L.slice(b)).join(nl);
+  }
+  $('bmid').onclick = function () { openText(tiled(4, 3), '見本(ふつうの橋・図面12枚ぶん)'); };
   $('bsample').onclick = function () { openText(window.SAMPLE_DXF, '見本(小さい図面)'); };
   $('bheavy').onclick = function () { openText(heavy(), '重い見本(線2万本)'); };
   $('bopen').onclick = function () { $('file').click(); };
@@ -1385,7 +1397,7 @@ window.SAMPLE_DXF = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n0\nENDSEC\n0
       '　<span class="' + (stat.blank ? 'bad' : 'ok') + '">消えた回数 ' + stat.blank + '</span>';
   }
   $('ver').textContent = VERSION;
-  window.__t = { V: V, stat: function () { return stat; }, strokes: function () { return strokes.length; }, open: openText, heavy: heavy, canvases: function () { return [cvA.width, cvA.height, document.querySelectorAll('canvas').length]; }, transform: function () { return cvA.style.transform; }, fit: function () { fit(); invalidate(); } };
+  window.__t = { V: V, stat: function () { return stat; }, strokes: function () { return strokes.length; }, open: openText, heavy: heavy, tiled: tiled, canvases: function () { return [cvA.width, cvA.height, document.querySelectorAll('canvas').length]; }, transform: function () { return cvA.style.transform; }, fit: function () { fit(); invalidate(); } };
   resize();
 })();
 
