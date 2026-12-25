@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>野帳 土台の試し</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#e9edf2;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#16202e;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#wrap{position:fixed;inset:0;overflow:hidden;touch-action:none;background:#e9edf2}
+#wrap canvas{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
+#cvB{pointer-events:none}
+#bar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:6px 8px;background:#fff;border:1px solid #cfd6e2;border-radius:14px;box-shadow:0 3px 14px rgba(20,40,80,.16);z-index:5;flex-wrap:wrap;max-width:96vw}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid #cfd6e2;background:#fff;color:#16467f}
+button.on{background:#16467f;color:#fff;border-color:#16467f}
+.col{width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}.col i{width:22px;height:22px;border-radius:50%;display:block}.col.on{background:#eef3fb;border:2px solid #16467f}
+.sep{width:1px;height:28px;background:#d9dfe9;margin:0 2px}
+#hud{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));font-size:12.5px;background:rgba(255,255,255,.93);border:1px solid #cfd6e2;border-radius:10px;padding:6px 10px;z-index:5;pointer-events:none;line-height:1.5}
+#hud .ok{color:#1c6b3a;font-weight:700}#hud .bad{color:#b42318;font-weight:700}
+#note{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#16202e;color:#fff;font-size:14px;padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none;max-width:90vw}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:7;background:#eef1f5}
+#start .card{background:#fff;border:1px solid #d5dbe5;border-radius:16px;padding:26px 28px;max-width:560px;box-shadow:0 6px 24px rgba(20,40,80,.12)}
+#start h1{margin:0 0 6px;font-size:22px}#start p{margin:6px 0 14px;font-size:14.5px;line-height:1.7;color:#34405a}
+#start .row{display:flex;gap:10px;flex-wrap:wrap}#start .row button{flex:1 1 150px;min-height:54px}
+#start .pri{background:#16467f;color:#fff;border-color:#16467f}
+#start ul{margin:14px 0 0;padding-left:20px;font-size:13.5px;line-height:1.8;color:#34405a}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="cvA"></canvas><canvas id="cvB"></canvas></div>
+<div id="bar" style="display:none">
+<button id="t_pen" class="on">ペン</button>
+<button class="col on" data-col="#e00000" aria-label="赤"><i style="background:#e00000"></i></button>
+<button class="col" data-col="#111111" aria-label="黒"><i style="background:#111111"></i></button>
+<button class="col" data-col="#1257d6" aria-label="青"><i style="background:#1257d6"></i></button>
+<button id="t_eraser">消しゴム</button>
+<button id="t_hand">動かす</button>
+<span class="sep"></span>
+<button id="bundo">1つ戻す</button>
+<button id="bclear">全部消す</button>
+<button id="bfit">全体</button>
+<button id="bfinger">指でも書く:切</button>
+<span class="sep"></span>
+<button id="bopen2">別の図面</button>
+<button id="bhome">最初へ</button>
+</div>
+<div id="hud" style="display:none"></div>
+<div id="note"></div>
+<div id="start"><div class="card">
+<h1>野帳 土台の試し <span id="ver" style="font-size:13px;color:#51607a;font-weight:400"></span></h1>
+<p>図面を開いて、動かして、ペンで書くだけの試し版です。確かめたいのは「拡大・移動しても図面が消えないか」「カクつかないか」「ペンが遅れないか」の3つです。データはどこにも送りません。</p>
+<div class="row"><button id="bopen" class="pri">損傷図(DXF)を開く</button><button id="bsample">見本(小さい図面)</button><button id="bheavy">重い見本(線2万本)</button></div>
+<ul><li>指1本で移動、指2本で拡大・縮小。Apple Pencil は書く</li><li>画面の下に、描き直しにかかった時間と「消えた回数」が出ます</li><li>書いた線は保存されません(試し版なので)</li></ul>
+</div></div>
+<input type="file" id="file" accept=".dxf,.DXF,application/dxf,application/octet-stream,text/plain" style="display:none">
+<script>
+const DREND = (function () {
+  const TEXT_VY = 1.0;   // 文字はつぶさない。ARESの印刷と重ねて確かめた(以前は0.8で、文字が縦に約2割つぶれていた)
+  // ACIの色番号 → 白い背景で見やすい色
+  const BASE = { 1: '#e00000', 2: '#b89a00', 3: '#00a000', 4: '#009aa0', 5: '#0000e0', 6: '#d000d0', 7: '#000000', 8: '#808080', 9: '#a0a0a0' };
+  function aci(c) {
+    if (c == null || c === 7 || c === 0 || c === 256) return '#000000';
+    if (BASE[c]) return BASE[c];
+    if (c >= 250) return ['#333', '#555', '#777', '#999', '#bbb', '#ddd'][c - 250] || '#000';
+    const hue = Math.floor((c - 10) / 10) * 15, v = (c % 10);
+    const light = v < 2 ? 40 : v < 4 ? 32 : v < 6 ? 26 : v < 8 ? 20 : 14;
+    return 'hsl(' + hue + ',100%,' + light + '%)';
+  }
+
+  // 損傷図の画像用:赤(新規損傷・進行)・青(補修)・黒(それ以外の構造線など)の3色にする
+  const map3Cache = new Map();
+  function map3(col) {
+    if (!col) return '#000000';
+    if (map3Cache.has(col)) return map3Cache.get(col);
+    let h = 0, sat = 0, li = 0;
+    let m = /^hsl\((\d+(?:\.\d+)?),\s*(\d+)%,\s*(\d+)%\)$/.exec(col);
+    if (m) { h = +m[1]; sat = +m[2] / 100; li = +m[3] / 100; }
+    else {
+      let x = col.replace('#', '');
+      if (x.length === 3) x = x.split('').map((c) => c + c).join('');
+      const r = parseInt(x.slice(0, 2), 16) / 255, g = parseInt(x.slice(2, 4), 16) / 255, b = parseInt(x.slice(4, 6), 16) / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b); li = (mx + mn) / 2;
+      const d = mx - mn; sat = d === 0 ? 0 : d / (1 - Math.abs(2 * li - 1));
+      if (d) { h = mx === r ? 60 * (((g - b) / d) % 6) : mx === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4); if (h < 0) h += 360; }
+    }
+    let out = '#000000';
+    if (sat >= 0.45 && li >= 0.3 && li < 0.85) {   // 暗い茶色・紺などは黒にする
+      if (h >= 335 || h < 25) out = '#e00000';
+      else if (h >= 200 && h <= 265) out = '#0000e0';
+    }
+    map3Cache.set(col, out);
+    return out;
+  }
+  // 図面の色のまま(白い紙に印刷して見える色にする):白・灰色は黒、黄色・水色など明るい色は少し濃く。埼玉県様式の損傷図(損傷の種類ごとに凡例の色が違う)
+  const mapPCache = new Map();
+  function mapPrint(col) {
+    if (!col) return '#000000';
+    if (mapPCache.has(col)) return mapPCache.get(col);
+    let h = 0, sat = 0, li = 0;
+    const m = /^hsl\((\d+(?:\.\d+)?),\s*(\d+)%,\s*(\d+)%\)$/.exec(col);
+    if (m) { h = +m[1]; sat = +m[2] / 100; li = +m[3] / 100; }
+    else {
+      let x = col.replace('#', ''); if (x.length === 3) x = x.split('').map((c) => c + c).join('');
+      const r = parseInt(x.slice(0, 2), 16) / 255, g = parseInt(x.slice(2, 4), 16) / 255, b = parseInt(x.slice(4, 6), 16) / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b); li = (mx + mn) / 2; const d = mx - mn; sat = d === 0 ? 0 : d / (1 - Math.abs(2 * li - 1));
+      if (d) { h = mx === r ? 60 * (((g - b) / d) % 6) : mx === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4); if (h < 0) h += 360; }
+    }
+    let out;
+    if (sat < 0.2) out = '#000000';   // 白・灰色(構造線など)は黒
+    else { const L2 = Math.min(li, (h >= 40 && h <= 200) ? 0.36 : 0.45); out = 'hsl(' + Math.round(h) + ',' + Math.round(Math.min(1, sat) * 100) + '%,' + Math.round(L2 * 100) + '%)'; }   // 黄・緑・水色は濃く
+    mapPCache.set(col, out);
+    return out;
+  }
+
+  // ---- 読み取り(ENTITIES と BLOCKS、画層の色・表示) ----
+  function parse(text) {
+    const L = text.split(/\r?\n/);
+    const layers = {};
+    const blocks = {};
+    const ents = [];
+    const ltypes = {};   // 線の種類: { pat: [長さ…](負は空き), shape: 形(文字・図形)が入るか, desc }
+    let ltscale = 1, hdrVar = null, hdrAsz = 0.18, hdrDsc = 1;
+    const dimstyles = {}, brec = {}, tstyles = {};   // tstyles = 文字スタイル(書体・よこ幅)   // 寸法スタイル(引出線の矢印の大きさ・形) / ブロックの記録(矢印の形の名前)
+    let ds = null, br = null;
+    let sec = null, cur = null, blk = null, inLayer = false, lay = null, tab = null, inLt = false, lt = null, sty = null;
+    const flush = () => {
+      if (!cur) return;
+      const list = blk ? blk.ents : (sec === 'ENTITIES' ? ents : null);
+      // マルチ引出線:中の文字(MTEXT)と、引出線・下線(LINE)にして描く
+      if (cur.type === 'MULTILEADER') {
+        const m = cur, r = (typeof MLEADER !== 'undefined') ? MLEADER.read(m.raw || []) : null;
+        if (list && r && r.textIdx >= 0 && r.tx != null && r.ty != null && m.layer !== '変換で消した図形') {
+          list.push({ type: 'MTEXT', pts: [], bul: [], li: m.li, ml: true, layer: m.layer, color: m.color, x: r.tx, y: r.ty, h: r.h || 2.5, att: 1, ls: r.lsf, t: r.text });
+          MLEADER.segs(r).forEach((g) => list.push({ type: 'LINE', pts: [], bul: [], li: m.li, syn: true, layer: m.layer, color: m.color, x: g[0], y: g[1], x2: g[2], y2: g[3] }));
+        }
+        cur = null; return;
+      }
+      if (list) list.push(cur);
+      cur = null;
+    };
+    for (let i = 0; i + 1 < L.length; i += 2) {
+      const code = L[i].trim(), v = L[i + 1];
+      const vt = v.trim();
+      if (code === '0') {
+        flush();
+        if (inLayer && lay) layers[lay.name] = lay;
+        if (inLt && lt && lt.name) ltypes[lt.name.toUpperCase()] = lt;
+        if (sty && sty.name) tstyles[sty.name] = sty;
+        if (ds && ds.name) dimstyles[ds.name] = ds;
+        if (br && br.h) brec[br.h] = br.name;
+        inLayer = false; lay = null; inLt = false; lt = null; ds = null; br = null; sty = null;
+        if (vt === 'SECTION') { sec = null; continue; }
+        if (vt === 'ENDSEC') { sec = null; continue; }
+        if (vt === 'EOF') break;
+        if (sec === 'TABLES') {
+          if (vt === 'TABLE') { tab = null; continue; }
+          if (vt === 'LAYER' && tab === 'LAYER') { inLayer = true; lay = { name: '', color: 7, frozen: false, plot: true }; continue; }
+          if (vt === 'LTYPE' && tab === 'LTYPE') { inLt = true; lt = { name: '', pat: [], shape: false, desc: '' }; continue; }
+          if (vt === 'STYLE' && tab === 'STYLE') { sty = { name: '', font: '', wf: 1 }; continue; }
+          if (vt === 'DIMSTYLE' && tab === 'DIMSTYLE') { ds = { name: '' }; continue; }
+          if (vt === 'BLOCK_RECORD' && tab === 'BLOCK_RECORD') { br = { h: '', name: '' }; continue; }
+          continue;
+        }
+        if (sec === 'BLOCKS') {
+          if (vt === 'BLOCK') { blk = { name: '', bx: 0, by: 0, ents: [], hdr: true }; continue; }
+          if (vt === 'ENDBLK') { if (blk) blocks[blk.name] = blk; blk = null; continue; }
+          if (blk) { blk.hdr = false; cur = { type: vt, pts: [], bul: [] }; }
+          continue;
+        }
+        if (sec === 'ENTITIES') {
+          if (vt === 'VERTEX' && ents.length && ents[ents.length - 1].type === 'POLYLINE') { cur = { type: 'VERTEX', pts: [] }; continue; }
+          if (vt === 'SEQEND') continue;
+          cur = { type: vt, pts: [], bul: [], li: i };
+        }
+        continue;
+      }
+      if (code === '2' && sec === null) { sec = vt; continue; }
+      if (sec === 'HEADER') {
+        if (code === '9') hdrVar = vt;
+        else if (hdrVar === '$LTSCALE' && code === '40') ltscale = parseFloat(vt) || 1;
+        else if (hdrVar === '$DIMASZ' && code === '40') hdrAsz = parseFloat(vt) || hdrAsz;
+        else if (hdrVar === '$DIMSCALE' && code === '40') hdrDsc = parseFloat(vt) || 1;
+        continue;
+      }
+      if (sec === 'TABLES' && code === '2' && !inLayer && !inLt && !ds && !br && tab === null) { tab = vt; continue; }
+      if (ds) { if (code === '2') ds.name = vt; else if (code === '41') ds.asz = parseFloat(vt); else if (code === '40') ds.scale = parseFloat(vt); else if (code === '341') ds.ldr = vt; else if (code === '77') ds.tad = parseInt(vt, 10); continue; }
+      if (br) { if (code === '5') br.h = vt; else if (code === '2') br.name = vt; continue; }
+      if (inLt && lt) {
+        if (code === '2') lt.name = vt;
+        else if (code === '3') lt.desc = v;
+        else if (code === '49') { lt.pat.push(parseFloat(vt) || 0); (lt.els || (lt.els = [])).push({ len: parseFloat(vt) || 0 }); }
+        else if (code === '74' && vt !== '0') { lt.shape = true; if (lt.els && lt.els.length) lt.els[lt.els.length - 1].kind = parseInt(vt, 10); }
+        // 線に埋め込まれた形(目盛りなど):形の番号・大きさ・位置。その区間の終わりに置かれる
+        else if (lt.els && lt.els.length && (code === '75' || code === '46' || code === '44' || code === '45' || code === '50')) { const el = lt.els[lt.els.length - 1]; if (code === '75') el.num = parseInt(vt, 10); else if (code === '46') el.s = parseFloat(vt); else if (code === '44') el.x = parseFloat(vt); else if (code === '50') el.rot = parseFloat(vt); else el.y = parseFloat(vt); }
+        else if (code === '9') { lt.text = (lt.text || '') + vt; if (lt.els && lt.els.length) lt.els[lt.els.length - 1].txt = (lt.els[lt.els.length - 1].txt || '') + vt; }
+        continue;
+      }
+      if (sty) {
+        if (code === '2') sty.name = vt;
+        else if (code === '3' && vt) sty.font = vt;          // 書体のファイル名(msgothic.ttc など)
+        else if (code === '41') sty.wf = parseFloat(vt) || 1; // よこ幅のばい率
+        continue;
+      }
+      if (inLayer && lay) {
+        if (code === '2') lay.name = vt;
+        else if (code === '62') lay.color = parseInt(vt, 10);
+        else if (code === '70') lay.frozen = (parseInt(vt, 10) & 1) === 1;
+        else if (code === '290') lay.plot = vt !== '0';   // 印刷しないレイヤー(補助線など)
+        else if (code === '6') lay.lt = vt;
+        continue;
+      }
+      if (blk && blk.hdr) {
+        if (code === '2') blk.name = vt;
+        else if (code === '10') blk.bx = parseFloat(vt);
+        else if (code === '20') blk.by = parseFloat(vt);
+        continue;
+      }
+      if (!cur) continue;
+      if (cur.type === 'MULTILEADER') {
+        if (code === '8') cur.layer = vt; else if (code === '62' && cur.color == null) cur.color = parseInt(vt, 10);
+        (cur.raw || (cur.raw = [])).push([code, v]); continue;
+      }
+      // ハッチ(塗りつぶし):境界の数値をまとめて取っておき、描くときに読む
+      if (cur.type === 'HATCH' && code !== '8' && code !== '62' && code !== '60') {
+        if (code === '2' && cur.pat == null) cur.pat = vt;
+        else if (code === '70' && cur.solid == null) cur.solid = vt === '1';
+        else (cur.raw || (cur.raw = [])).push([+code, vt]);
+        continue;
+      }
+      // MTEXT の「埋め込みオブジェクト」(101 の後ろ):文字の高さ(40)や位置などを上書きしてしまうので読まない
+      // 塗りつぶしの三角・四角(SOLID):寸法線の矢じりなど。かどは 10/20・11/21・12/22・13/23
+      if (cur.type === 'SOLID' || cur.type === 'TRACE') { const mm = /^([12])([0-3])$/.exec(code); if (mm) { (cur.sp || (cur.sp = [[NaN, NaN], [NaN, NaN], [NaN, NaN], [NaN, NaN]]))[+mm[2]][mm[1] === '1' ? 0 : 1] = parseFloat(vt); continue; } }
+      if (cur.type === 'MTEXT') { if (code === '101') { cur.emb = true; continue; } if (cur.emb) continue; }
+      switch (code) {
+        case '8': cur.layer = vt; break;
+        case '6': cur.lt = vt; break;
+        case '48': cur.lts = parseFloat(vt); break;
+        case '62': cur.color = parseInt(vt, 10); break;
+        case '60': cur.invisible = vt === '1'; break;
+        case '2': cur.name = vt; break;
+        case '1': cur.t = (cur.t || '') + v; break;
+        case '3': cur.t3 = (cur.t3 || '') + v; break;
+        case '10': if (cur.type === 'SPLINE') { cur.pts.push([parseFloat(vt), 0]); } else if (cur.type === 'LWPOLYLINE' || cur.type === 'LEADER') { cur.pts.push([parseFloat(vt), 0]); cur.bul.push(0); } else cur.x = parseFloat(vt); break;
+        case '20': if (cur.type === 'SPLINE') { if (cur.pts.length) cur.pts[cur.pts.length - 1][1] = parseFloat(vt); } else if (cur.type === 'LWPOLYLINE' || cur.type === 'LEADER') { if (cur.pts.length) cur.pts[cur.pts.length - 1][1] = parseFloat(vt); } else cur.y = parseFloat(vt); break;
+        case '11': if (cur.type === 'SPLINE') (cur.fit || (cur.fit = [])).push([parseFloat(vt), 0]); else cur.x2 = parseFloat(vt); break;
+        case '21': if (cur.type === 'SPLINE') { if (cur.fit && cur.fit.length) cur.fit[cur.fit.length - 1][1] = parseFloat(vt); } else cur.y2 = parseFloat(vt); break;
+        case '40': if (cur.type === 'SPLINE') (cur.knots || (cur.knots = [])).push(parseFloat(vt)); else cur.h = parseFloat(vt); break;
+        case '41': cur.sx = parseFloat(vt); break;
+        case '42': if (cur.type === 'LWPOLYLINE') cur.bul[cur.bul.length - 1] = parseFloat(vt); else cur.sy = parseFloat(vt); break;
+        case '43': cur.sz = parseFloat(vt); break;
+        case '44': cur.ls = parseFloat(vt); break;
+        case '50': cur.a0 = parseFloat(vt); break;
+        case '51': cur.a1 = parseFloat(vt); break;
+        case '70': cur.flags = parseInt(vt, 10); break;
+        case '71': if (cur.type === 'SPLINE') cur.deg = parseInt(vt, 10); else cur.att = parseInt(vt, 10); break;
+        case '7': cur.sty = vt; break;                      // 文字スタイルの名前
+        case '72': cur.ha = parseInt(vt, 10); break;
+        case '73': cur.va = parseInt(vt, 10); break;
+        // 引出線の寸法スタイルの上書き(拡張データ): 41=矢印の大きさ、341=矢印の形
+        case '1070': if (cur.xk === 77) { cur.tad = parseInt(vt, 10); cur.xk = null; } else cur.xk = parseInt(vt, 10); break;
+        case '1040': if (cur.xk === 41) cur.asz = parseFloat(vt); else if (cur.xk === 40) cur.dsc = parseFloat(vt); cur.xk = null; break;
+        case '1005': if (cur.xk === 341) cur.ldr = vt; cur.xk = null; break;
+        default: break;
+      }
+      // 古い形式の POLYLINE の頂点
+      if (cur.type === 'VERTEX' && code === '20') {
+        const pl = ents[ents.length - 1];
+        if (pl && pl.type === 'POLYLINE') { pl.pts.push([cur.x, parseFloat(vt)]); }
+      }
+    }
+    flush();
+    return { layers, blocks, ents, ltypes, ltscale, dimstyles, brec, tstyles, hdrAsz, hdrDsc };
+  }
+
+  // MTEXT の書式を外して、行ごと・文字ごとの色にする
+  function mtextRuns(raw, base) {
+    raw = String(raw || '').replace(/\\U\+([0-9A-Fa-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\^J/g, '\\P').replace(/\^I/g, ' ');
+    const lines = [[]];
+    const stack = [];
+    let color = base, ul = false;   // ul: 下線(\L〜\l)
+    const put = (ch) => lines[lines.length - 1].push({ ch, color, ul });
+    for (let i = 0; i < raw.length; i++) {
+      const c = raw[i];
+      if (c === '\\') {
+        const d = raw[i + 1];
+        if (d === undefined) break;
+        if (d === 'P' || d === 'X') { lines.push([]); i++; continue; }
+        if (d === '~') { put(' '); i++; continue; }
+        if (d === '\\' || d === '{' || d === '}') { put(d); i++; continue; }
+        if (d === 'L') { ul = true; i++; continue; }
+        if (d === 'l') { ul = false; i++; continue; }
+        if ('OoKkN'.indexOf(d) >= 0) { i++; continue; }
+        const j = raw.indexOf(';', i + 2);
+        if (d === 'C') { if (j > 0) { color = aci(parseInt(raw.slice(i + 2, j), 10)); i = j; continue; } }
+        if (d === 'c') { if (j > 0) { const n = parseInt(raw.slice(i + 2, j), 10); color = '#' + (n & 0xffffff).toString(16).padStart(6, '0'); i = j; continue; } }
+        if ('FfHWQATp'.indexOf(d) >= 0) { if (j > 0) { i = j; continue; } }
+        if (d === 'S') { if (j > 0) { for (const ch of raw.slice(i + 2, j).replace(/[\^#]/g, '/')) put(ch); i = j; continue; } }
+        put(d); i++; continue;
+      }
+      if (c === '{') { stack.push([color, ul]); continue; }
+      if (c === '}') { if (stack.length) { const t = stack.pop(); color = t[0]; ul = t[1]; } else { color = base; ul = false; } continue; }
+      put(c);
+    }
+    return lines;
+  }
+  const textClean = (s) => String(s || '').replace(/\\U\+([0-9A-Fa-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/%%[cC]/g, 'φ').replace(/%%[dD]/g, '°').replace(/%%[pP]/g, '±').replace(/%%[uUoO]/g, '');
+
+  // 旗揚げの矢印の先にある損傷の記号(凡例の形)を、その旗揚げの色(赤:新規損傷・進行、青:補修、黒:それ以外)にする。
+  // flags: [{pts: [[x,y],…](旗揚げの文字の位置), color, h(文字の高さ)}], leaderLayers: 旗揚げの文字と引出線の画層
+  // 戻り値: Map(図形 → 色)。render の opts.override に渡す
+  const STRUCT_RE = /構造|STR|MTR|TTL|タイトル|視点|Defpoints|写真|色分け|FRAM|枠|寸法|DIM|中心|通り|方向/i;
+  const RANGE_RE = /第三者|予防措置|不可視|目視不可/;   // 「近接目視不可範囲」(不可視と書かない図面)も赤にする
+  const plainT = (e) => String((e.t3 || '') + (e.t || '')).replace(/\\P/g, '\n').replace(/\\[A-Za-z][^;]*;|[{}]/g, '');
+  // 不可視の書き込み(「Mg0101～0104 不可視」「主桁 一部不可視」のように、どの行も「(空白)不可視」で終わる文字)。範囲の名前(不可視範囲)とちがい、赤にしない
+  //   前の版が書いた見出し【データの収集・記録の方法】つきの文字も同じ扱い
+  const isVisNote = (t) => { t = String(t || ''); if (/データの収集/.test(t)) return true; const L = t.split('\n').map((l) => l.trim()).filter(Boolean); return L.length > 0 && L.every((l) => /[ \u3000](一部)?不可視$/.test(l)); };
+  function damageColors(dxf, flags, leaderLayers, dopts) {
+    dopts = dopts || {};   // leaderOnly(埼玉県様式):引出線だけ。損傷の記号・凡例は図面の色のまま
+    const ov = new Map();
+    const RED = '#e00000', BLUE = '#0000e0', BLACK = '#000000';
+    const hs = flags.map((f) => f.h).filter((x) => x > 0).sort((a, b) => a - b);
+    const h = hs.length ? hs[Math.floor(hs.length / 2)] : 1;
+    const tol = h * 0.4;
+    const isText = (t) => t === 'TEXT' || t === 'MTEXT' || t === 'ATTRIB';
+    flags = flags.slice();
+    // 0. 第三者予防措置範囲・不可視範囲:その文字と、そのレイヤーの図形は赤。文字から引出線が出ていれば、その先の図形も赤
+    dxf.ents.forEach((e) => {
+      if (isText(e.type) && isVisNote(plainT(e))) return;   // 不可視の書き込みは、どの画層にあっても黒のまま
+      if (RANGE_RE.test(e.layer || '')) { ov.set(e, RED); return; }
+      if (!isText(e.type) || e.x == null) return;
+      const t = plainT(e).trim();
+      if (!RANGE_RE.test(t) || t.split('\n').length > 2 || isVisNote(t)) return;   // 「データの収集・記録の方法」の書き込みは黒のまま   // 旗揚げ(何行もある文)の中の言葉は対象外
+      ov.set(e, RED);
+      const eh = e.h || h, w = Math.max(1, t.length) * eh;
+      flags.push({ pts: [[e.x, e.y], [e.x + w, e.y]], box: { x0: e.x - eh, x1: e.x + w, y0: e.y - eh * 1.5, y1: e.y + eh * 1.5 }, leader: RED, sym: RED, h: eh, range: true });
+    });
+    // 「図面の色のまま」のときは、ここまで(範囲の赤だけ)。損傷の記号・引出線は図面に描いた色をそのまま使う
+    if (dopts.rangeOnly) return ov;
+    // 0'. 図面の凡例(色分けの説明):新規・進行は赤、補修は青、そのほかは黒(1行の文字だけ。何行もある文は図面の色のまま)
+    if (!dopts.leaderOnly) dxf.ents.forEach((e) => {
+      if (!isText(e.type)) return;
+      const t = plainT(e).replace(/[\s　]/g, '');
+      if (!t || /\n/.test(plainT(e).trim())) return;
+      if (/^赤[)）]?$|^赤[)）]|新たに確認された損傷|進行している損傷/.test(t) && !/進行していない/.test(t)) ov.set(e, RED);
+      else if (/^青[)）]?$|^青[)）]|補修済の損傷|補修済み?の損傷/.test(t)) ov.set(e, BLUE);
+      else if (/^黒[)）]?$|^黒[)）]|進行していない損傷/.test(t)) ov.set(e, BLACK);
+    });
+    if (!flags.length) return ov;
+    // 1. 引出線をつなげる
+    const segs = [];
+    dxf.ents.forEach((e) => {
+      if (e.type === 'LEADER' || (leaderLayers.has(e.layer) && (e.type === 'LINE' || e.type === 'LWPOLYLINE' || e.type === 'POLYLINE'))) {
+        const pts = e.type === 'LINE' ? (e.x2 == null ? [] : [[e.x, e.y], [e.x2, e.y2]]) : e.pts;
+        if (pts && pts.length >= 2) segs.push({ e, pts });
+      }
+    });
+    const par = segs.map((_, i) => i);
+    const find = (i) => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+    const key = (p) => Math.round(p[0] / tol) + ',' + Math.round(p[1] / tol);
+    // 下線(横の長い線)を持つ線。2本の引出線が同じ点(矢印の先)に集まっていても、下線を持つまとまりどうしはつなげない
+    //   (つなげると、青い前回の引出線まで赤い旗揚げの引出線として塗っていた)
+    const hasUL = segs.map((sg) => { for (let i = 1; i < sg.pts.length; i++) { const a2 = sg.pts[i - 1], c2 = sg.pts[i], len = Math.abs(c2[0] - a2[0]); if (len >= h * 3 && Math.abs(c2[1] - a2[1]) <= len * 0.05) return true; } return false; });
+    const ul = hasUL.slice();   // まとまり(根)ごとに下線があるか
+    const join = (i, j) => { const a2 = find(i), b2 = find(j); if (a2 === b2) return; if (ul[a2] && ul[b2]) return; par[a2] = b2; ul[b2] = ul[a2] || ul[b2]; };
+    const pairs = [];
+    const grid = new Map();
+    segs.forEach((sg, i) => [sg.pts[0], sg.pts[sg.pts.length - 1]].forEach((p) => {
+      const gx = Math.round(p[0] / tol), gy = Math.round(p[1] / tol);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        const L = grid.get((gx + dx) + ',' + (gy + dy)); if (!L) continue;
+        L.forEach((j) => { const q = segs[j]; [q.pts[0], q.pts[q.pts.length - 1]].forEach((r) => { if (Math.hypot(r[0] - p[0], r[1] - p[1]) <= tol) pairs.push([i, j]); }); });
+      }
+      const k = key(p); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i);
+    }));
+    // 1回目:下線と、それにつながる線(下線の端の折れ目)。2回目:残り(折れ曲がった引出線の続きなど)
+    pairs.forEach((x) => { if (hasUL[x[0]] || hasUL[x[1]]) join(x[0], x[1]); });
+    pairs.forEach((x) => join(x[0], x[1]));
+    const chains = new Map();
+    segs.forEach((sg, i) => { const r = find(i); if (!chains.has(r)) chains.set(r, []); chains.get(r).push(sg); });
+    // 2. 引出線ごとに、どの旗揚げのものかを決め(文字のかたまりに一番近いもの)、旗揚げから遠い方の端を「矢印の先」とする
+    const distTo = (f, p) => {
+      if (f.box) {
+        const dx = Math.max(f.box.x0 - p[0], 0, p[0] - f.box.x1), dy = Math.max(f.box.y0 - p[1], 0, p[1] - f.box.y1);
+        // 文字の範囲の中なら、下線(文字のすぐ下)に近いほうを選ぶ(範囲は推定なので、隣の旗揚げと重なることがある)
+        if (!dx && !dy) return Math.min(h, Math.abs(p[1] - (f.box.y0 + (f.h || h) * 0.5)) * 0.3);
+        return Math.hypot(dx, dy);
+      }
+      return Math.min(...f.pts.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1])));
+    };
+    const tips = [], usedLeader = new Set();
+    const ownRB = (e) => { let c = e.color; if (c == null || c === 256 || c === 0) c = (dxf.layers[e.layer] || {}).color; c = Math.abs(c == null ? 7 : c); return c === 1 || (c >= 10 && c <= 19) || (c >= 240 && c <= 249) || c === 5 || (c >= 150 && c <= 179); };
+    chains.forEach((list) => {
+      const ends = [];
+      list.forEach((sg) => { ends.push(sg.pts[0], sg.pts[sg.pts.length - 1]); });
+      let best = null;
+      // まず決まった位置で探す:下線(横の線)が、旗揚げの「損傷の行と写真-の行のあいだ」(または文字のいちばん下)の高さにあり、
+      //   文字の左端から右へ伸びている(または右端へ向かう)もの。高さがはっきり合う旗揚げが1つなら、それに決める
+      {
+        const C = [];
+        list.forEach((sg) => { for (let i = 1; i < sg.pts.length; i++) {
+          const a = sg.pts[i - 1], c = sg.pts[i], len = Math.abs(c[0] - a[0]);
+          if (len < h * 2 || Math.abs(c[1] - a[1]) > len * 0.05) continue;
+          const y = (a[1] + c[1]) / 2, xa = Math.min(a[0], c[0]), xb = Math.max(a[0], c[0]);
+          flags.forEach((f) => {
+            if (!f.ul || f.range) return;
+            const u = f.ul, fh = u.h || h;
+            // 下線は文字の左端の下を通り、文字の幅の中までは伸びている
+            if (xa > u.x0 + fh * 1.5 || xb < u.x0 + fh * 2 || xa < u.x0 - (u.x1 - u.x0) - fh * 30) return;
+            u.ys.forEach((uy, j) => { const dy = Math.abs(y - uy); if (dy <= fh * 0.6) C.push({ f, d: dy + j * fh * 0.15 }); });
+          });
+        } });
+        C.sort((a2, b2) => a2.d - b2.d);
+        if (C.length && (C.length === 1 || C[1].f === C[0].f || C[1].d - C[0].d >= h * 0.25)) best = C[0];
+      }
+      // 埼玉県様式(引出線だけ塗る):引出線の端が旗揚げの文字のすぐそばにあれば、その旗揚げのもの
+      //   (下線から探すと、文字の位置の見積もりがずれたとき隣の赤い旗揚げの引出線にしてしまい、青い前回の引出線が赤くなっていた)
+      if (!best && dopts.leaderOnly) {
+        // 旗揚げごとの一番近い距離。一番近い旗揚げがはっきり近いとき(2番目の 2/3 以下)だけ決める
+        // 測るのは下線(横の線)の両端:矢印の先は別の旗揚げの文字の近くにあることがある
+        const ulp = []; list.forEach((sg) => { for (let i = 1; i < sg.pts.length; i++) { const a2 = sg.pts[i - 1], c2 = sg.pts[i], len = Math.abs(c2[0] - a2[0]); if (len >= h * 3 && Math.abs(c2[1] - a2[1]) <= len * 0.05) ulp.push(a2, c2); } });
+        const E2 = ulp.length ? ulp : ends;
+        const D = flags.map((f) => ({ f, d: Math.min(...E2.map((p) => distTo(f, p))) })).sort((a2, b2) => a2.d - b2.d);
+        if (D[0] && D[0].d <= h * 1.5 && (!D[1] || D[0].d <= D[1].d * 0.67)) best = D[0];
+      }
+      // まず下線(横の線)で探す:下線のすぐ上に文字の頭がある旗揚げ(上に積んだ旗揚げのうち、下線に一番近いもの)
+      if (!best) list.forEach((sg) => { for (let i = 1; i < sg.pts.length; i++) {
+        const a = sg.pts[i - 1], c = sg.pts[i], len = Math.abs(c[0] - a[0]);
+        if (len < h * 3 || Math.abs(c[1] - a[1]) > len * 0.05) continue;
+        const y = (a[1] + c[1]) / 2, xa = Math.min(a[0], c[0]), xb = Math.max(a[0], c[0]);
+        flags.forEach((f) => {
+          if (!f.box || f.range) return;
+          const fh = f.h || h, top = f.box.y1 - fh * 0.5, n = f.lines || 4;
+          const fx0 = f.box.x0, fx1 = f.box.x0 + (f.box.x1 - f.box.x0) * 1.5;
+          if (fx1 < xa - fh || fx0 > xb + fh) return;
+          if (xa > fx0 + fh * 2 || xb < fx0 - fh * 2) return;   // 下線は文字の左端の下を通る(右隣の旗揚げの下線を取らない)
+          const gap = top - y;
+          if (gap < fh * 0.3 || gap > (n + 1) * fh * 2.2) return;
+          const d = gap * 0.01;
+          if (!best || d < best.d) best = { d, f };
+        });
+      } });
+      if (!best) flags.forEach((f) => ends.forEach((p) => { const d = distTo(f, p); if (!best || d < best.d) best = { d, f }; }));
+      if (!best || best.d > h * 3) {
+        // 端が文字から離れていても、下線(引出線の横の部分)が文字のすぐ下を通っていれば、その旗揚げのもの
+        let b2 = null;
+        flags.forEach((f) => list.forEach((sg) => { for (let i = 1; i < sg.pts.length; i++) { const a = sg.pts[i - 1], c = sg.pts[i]; for (let k = 0; k <= 12; k++) { const t = k / 12, p = [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t]; const d = distTo(f, p) + h * 0.3; if (!b2 || d < b2.d) b2 = { d, f }; } } }));
+        if (b2 && b2.d <= h * 1.5 && (!best || b2.d < best.d)) best = b2;
+      }
+      if (!best || best.d > h * 3) return;
+      let tip = null, far = -1;
+      ends.forEach((p) => { const d = distTo(best.f, p); if (d > far) { far = d; tip = p; } });
+      // 埼玉県様式:図面で赤・青に塗ってある引出線は、図面の色のまま(どの旗揚げのものかの見立てがずれても、色を変えない)
+      list.forEach((sg) => { usedLeader.add(sg.e); if (dopts.leaderOnly && ownRB(sg.e)) return; ov.set(sg.e, best.f.leader); });
+      if (tip) tips.push({ x: tip[0], y: tip[1], color: best.f.sym });
+    });
+    // 3. 損傷の記号(構造線・文字・引出線以外の図形)を近くのものどうしでまとめ、まとまりの中で一番近い矢印の先の色にする
+    if (dopts.leaderOnly) { dxf.ents.forEach((e) => { if (isText(e.type) && /データの収集/.test(plainT(e))) ov.set(e, BLACK); }); return ov; }
+    const syms = [];
+    dxf.ents.forEach((e) => {
+      // 旗揚げの画層に記号を描いている図面もあるので、画層ではなく「引出線として使った線」だけを除く
+      if (isText(e.type) || usedLeader.has(e) || e.type === 'LEADER' || STRUCT_RE.test(e.layer || '')) return;
+      if (ov.has(e)) return;
+      // 第三者被害予防措置・近接目視不可などの範囲の線(破線・一点鎖線)は損傷の記号ではないので、色を変えない
+      if (/範囲|不可視|第三者|追記/.test(e.layer || '')) return;
+      { let n = String(e.lt || 'BYLAYER').toUpperCase(); if (n === 'BYLAYER') { const l = dxf.layers[e.layer]; n = String((l && l.lt) || 'CONTINUOUS').toUpperCase(); } if (n !== 'CONTINUOUS' && n !== 'BYBLOCK' && /DASH|HIDDEN|CENTER|DOT|ISO|PHANTOM|破線|一点/.test(n)) return; }
+      const bb = bboxOf(dxf, e); if (!bb) return;
+      if (bb.x1 - bb.x0 > h * 60 || bb.y1 - bb.y0 > h * 60) return;   // 大きすぎるものは構造の線とみなす
+      syms.push({ e, bb });
+    });
+    const sp = syms.map((_, i) => i);
+    const fs = (i) => { while (sp[i] !== i) { sp[i] = sp[sp[i]]; i = sp[i]; } return i; };
+    const G = h * 2, g2 = new Map(), pad = h * 0.5;
+    syms.forEach((s, i) => {
+      const gx0 = Math.floor((s.bb.x0 - pad) / G), gx1 = Math.floor((s.bb.x1 + pad) / G), gy0 = Math.floor((s.bb.y0 - pad) / G), gy1 = Math.floor((s.bb.y1 + pad) / G);
+      if ((gx1 - gx0 + 1) * (gy1 - gy0 + 1) > 400) return;
+      for (let gx = gx0; gx <= gx1; gx++) for (let gy = gy0; gy <= gy1; gy++) {
+        const k = gx + ',' + gy, L = g2.get(k);
+        if (L) L.forEach((j) => { const b = syms[j].bb; if (b.x0 - pad <= s.bb.x1 && b.x1 + pad >= s.bb.x0 && b.y0 - pad <= s.bb.y1 && b.y1 + pad >= s.bb.y0) sp[fs(i)] = fs(j); });
+        if (L) L.push(i); else g2.set(k, [i]);
+      }
+    });
+    const groups = new Map();
+    syms.forEach((s, i) => { const r = fs(i); if (!groups.has(r)) groups.set(r, { list: [], bb: { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity } }); const g = groups.get(r); g.list.push(s); g.bb.x0 = Math.min(g.bb.x0, s.bb.x0); g.bb.y0 = Math.min(g.bb.y0, s.bb.y0); g.bb.x1 = Math.max(g.bb.x1, s.bb.x1); g.bb.y1 = Math.max(g.bb.y1, s.bb.y1); });
+    // 「損傷の凡例」の表の中は黒のまま
+    const legends = [];
+    dxf.ents.forEach((e) => { if ((e.type === 'TEXT' || e.type === 'MTEXT') && /損傷の凡例|^凡\s*例$/.test(plainT(e).trim()) && e.x != null) legends.push({ x0: e.x - h * 25, x1: e.x + h * 25, y0: e.y - h * 16, y1: e.y + h }); });
+    const inLegend = (bb) => legends.some((L) => bb.x0 >= L.x0 && bb.x1 <= L.x1 && bb.y0 >= L.y0 && bb.y1 <= L.y1);
+    groups.forEach((g) => {
+      if (g.list.some((s) => inLegend(s.bb))) { g.list.forEach((s) => { if (inLegend(s.bb)) ov.set(s.e, BLACK); }); g.list = g.list.filter((s) => !inLegend(s.bb)); if (!g.list.length) return; }
+      const m = h * 1.0;
+      const T = tips.filter((t) => t.x >= g.bb.x0 - m && t.x <= g.bb.x1 + m && t.y >= g.bb.y0 - m && t.y <= g.bb.y1 + m);
+      if (!T.length) { g.list.forEach((s) => { if (/凡例/.test(s.e.layer || '')) ov.set(s.e, BLACK); }); return; }
+      g.list.forEach((s) => {
+        const cx = (s.bb.x0 + s.bb.x1) / 2, cy = (s.bb.y0 + s.bb.y1) / 2;
+        let best = null; T.forEach((t) => { const d = Math.hypot(t.x - cx, t.y - cy); if (!best || d < best.d) best = { d, t }; });
+        if (best.t.color) ov.set(s.e, best.t.color);   // 進行(null)は図面の色のまま
+      });
+    });
+    // 「データの収集・記録の方法」の書き込みは、近くの旗揚げや範囲に引っぱられず黒のまま
+    dxf.ents.forEach((e) => { if (isText(e.type) && isVisNote(plainT(e))) ov.set(e, BLACK); });
+    return ov;
+  }
+
+  // 図形を動かす(野帳アプリで前回の損傷の位置を直すとき)。vs: 動かす頂点の番号(なしなら全部)
+  //  最初に動かすときに元の形をとっておき、restoreEnt で戻せる
+  const REL11 = { MTEXT: 1, ELLIPSE: 1 };
+  function snapEnt(e) {
+    if (e._o) return;
+    if (e.type === 'HATCH') hatchLoops(e);
+    const cp = (a) => (a ? a.map((p) => p.slice()) : a);
+    e._o = { x: e.x, y: e.y, x2: e.x2, y2: e.y2, pts: cp(e.pts), fit: cp(e.fit), loops: e.loops ? e.loops.map(cp) : e.loops, patLines: e.patLines ? JSON.parse(JSON.stringify(e.patLines)) : e.patLines };
+  }
+  function restoreEnt(e) {
+    if (!e._o) return;
+    const o = e._o, cp = (a) => (a ? a.map((p) => p.slice()) : a);
+    e.x = o.x; e.y = o.y; e.x2 = o.x2; e.y2 = o.y2; e.pts = cp(o.pts); e.fit = cp(o.fit); e.loops = o.loops ? o.loops.map(cp) : o.loops;
+    e.patLines = o.patLines ? JSON.parse(JSON.stringify(o.patLines)) : o.patLines;
+  }
+  function shiftEnt(e, dx, dy, vs) {
+    snapEnt(e);
+    const all = !vs;
+    const on = (k) => all || vs.indexOf(k) >= 0;
+    if (e.type === 'LINE') { if (on(0)) { e.x += dx; e.y += dy; } if (on(1)) { e.x2 += dx; e.y2 += dy; } return; }
+    if (e.pts && e.pts.length && e.type !== 'HATCH') e.pts.forEach((p, k) => { if (on(k)) { p[0] += dx; p[1] += dy; } });
+    if (!all) return;
+    if (e.fit) e.fit.forEach((p) => { p[0] += dx; p[1] += dy; });
+    if (e.x != null) { e.x += dx; e.y += dy; }
+    if (e.x2 != null && !REL11[e.type]) { e.x2 += dx; e.y2 += dy; }
+    if (e.loops) e.loops.forEach((lp) => lp.forEach((p) => { p[0] += dx; p[1] += dy; }));
+    if (e.patLines) e.patLines.forEach((L) => { if (L && L.x != null) { L.x += dx; L.y += dy; } if (L && L.bx != null) { L.bx += dx; L.by += dy; } });
+  }
+  function bboxOf(dxf, e, depth) {
+    const b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    const add = (x, y) => { if (!isFinite(x) || !isFinite(y)) return; if (x < b.x0) b.x0 = x; if (x > b.x1) b.x1 = x; if (y < b.y0) b.y0 = y; if (y > b.y1) b.y1 = y; };
+    if (e.type === 'LINE') { add(e.x, e.y); add(e.x2, e.y2); }
+    else if (e.type === 'SPLINE') { (e.pts || []).forEach((p) => add(p[0], p[1])); (e.fit || []).forEach((p) => add(p[0], p[1])); }
+    else if (e.type === 'HATCH') hatchLoops(e).forEach((lp) => lp.forEach((p) => add(p[0], p[1])));
+    else if (e.pts && e.pts.length) e.pts.forEach((p) => add(p[0], p[1]));
+    else if (e.type === 'CIRCLE' || e.type === 'ARC') { add(e.x - e.h, e.y - e.h); add(e.x + e.h, e.y + e.h); }
+    else if (e.type === 'ELLIPSE') { const r = Math.hypot(e.x2 || 0, e.y2 || 0); add(e.x - r, e.y - r); add(e.x + r, e.y + r); }
+    else if (e.type === 'INSERT' && dxf.blocks[e.name] && !(depth > 2)) {
+      const bl = dxf.blocks[e.name], sx = e.sx || 1, sy = e.sy || e.sx || 1, a = (e.a0 || 0) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
+      bl.ents.forEach((x) => { const bb = bboxOf(dxf, x, (depth || 0) + 1); if (!bb) return; [[bb.x0, bb.y0], [bb.x1, bb.y1], [bb.x0, bb.y1], [bb.x1, bb.y0]].forEach(([px, py]) => { const X = (px - bl.bx) * sx, Y = (py - bl.by) * sy; add((e.x || 0) + c * X - sn * Y, (e.y || 0) + sn * X + c * Y); }); });
+    } else if (e.x != null) add(e.x, e.y);
+    return b.x0 === Infinity ? null : b;
+  }
+
+  // 読み取った旗揚げ(analyze の flags)から damageColors 用の情報を作る
+  // 旗揚げごとの色:
+  //   引出線 … 新規損傷・進行があれば赤、補修なら青、それ以外(変化なし)は黒
+  //   矢印の先の損傷の記号 … 新規・進行は赤、補修は青、変化なしは黒
+  // opts.leaderOnly(埼玉県様式):新規・進行の旗揚げの引出線だけ赤にする。ほかの引出線と損傷の記号(凡例の色)は図面の色のまま
+  function flagInfo(aflags, opts) {
+    opts = opts || {};
+    const layers = new Set(), out = [];
+    const RED = '#e00000', BLUE = '#0000e0', BLACK = '#000000';
+    aflags.forEach((f) => {
+      let isNew = false, isProg = false, isRep = false;
+      (f.blk && f.blk.groups || []).forEach((g) => g.items.forEach((it) => {
+        if (it.skip || it.name === 'NON') return;
+        const c = it.headColor || it.color;   // 損傷名・程度の部分の色(後ろの「(乾燥→湿潤)」だけが赤いときは黒)
+        if (c === 'red') { if (it.prev) isProg = true; else isNew = true; }
+        else if (c === 'blue') isRep = true;
+      }));
+      let leader = isNew || isProg ? RED : isRep ? BLUE : BLACK;   // 引出線:新規・進行は赤(会社の色分け)
+      let sym = isNew || isProg ? RED : isRep ? BLUE : BLACK;   // 矢印の先の記号:新規・進行は赤
+      if (opts.leaderOnly) { leader = isNew || isProg ? RED : null; sym = null; }
+      const pts = (f.src || []).filter((e) => e && e.x != null).map((e) => [e.x, e.y]);
+      if (!pts.length && f.x != null) pts.push([f.x, f.y]);
+      const h = f.hEff || f.h || 0;
+      // 文字のかたまりの範囲(左上が挿入点、下端が下線の位置)
+      let box = null;
+      if (f.x != null && h) {
+        const lines = String(f.raw || '').split('\n');
+        const wmax = Math.max(1, ...lines.map((l) => l.length));
+        const bottom = f._anchor ? f._anchor.y : f.y - lines.length * h * 1.7;
+        box = { x0: f.x, x1: f.x + wmax * h, y0: bottom - h * 0.5, y1: f.y + h * 0.5 };
+        pts.push([f.x, bottom], [box.x1, bottom]);
+      }
+      (f.src || []).forEach((e) => { if (e && e.layer) layers.add(e.layer); });
+      if (f.layer) layers.add(f.layer);
+      // 下線の決まった位置(会社の書き方:損傷の行と「写真-」の行のあいだ。ないときは文字のいちばん下)
+      let ul = null;
+      try {
+        const e0 = (f.src || []).find((e) => e && e.type === 'MTEXT' && e.h > 0 && e.x != null);
+        const L = String(f.raw || '').split('\n');
+        if (e0 && L.length) {
+          const eh = e0.h, step = eh * 5 / 3 * (e0.ls || 1);
+          const n0 = String(e0.t || '').split(/\\P/).length + (e0.chunks || []).join('').split(/\\P/).length - 1;
+          const boxH = eh + (Math.max(1, n0) - 1) * step;
+          const top = e0.att >= 7 ? e0.y + boxH : e0.att >= 4 ? e0.y + boxH / 2 : e0.y;
+          let k = -1; L.forEach((ln, i) => { if (/^\s*写真/.test(ln)) k = i; });
+          const ys = [];
+          if (k > 0) ys.push(top - k * step + (step - eh) / 2);   // 損傷の行と「写真-」の行のあいだ
+          ys.push(top - (L.length - 1) * step - eh - (step - eh) / 2);   // 文字のいちばん下
+          const wmax = Math.max(1, ...L.map((l) => [...l].reduce((a, ch) => a + (/[\x20-\x7e\uff61-\uff9f]/.test(ch) ? 0.55 : 1), 0)));
+          ul = { ys, x0: e0.x, x1: e0.x + wmax * eh, h: eh };
+        }
+      } catch (er) { ul = null; }
+      out.push({ pts, box, color: leader, leader, sym, h, lines: String(f.raw || '').split('\n').length, ul });
+    });
+    return { flags: out, layers };
+  }
+
+  // ハッチの境界(折れ線の輪の集まり)
+  function hatchLoops(e) {
+    if (e.loops) return e.loops;
+    const R = e.raw || [], loops = [];
+    let i = 0;
+    const seek = (c) => { while (i < R.length && R[i][0] !== c) i++; return i < R.length ? parseFloat(R[i++][1]) : NaN; };
+    const nP = seek(91);
+    for (let p = 0; p < (nP || 0) && i < R.length; p++) {
+      const fl = seek(92), pts = [];
+      if (fl & 2) {
+        const hasB = seek(72), n = (seek(73), seek(93));
+        for (let k = 0; k < n; k++) { const x = seek(10), y = seek(20); pts.push([x, y]); if (hasB && R[i] && R[i][0] === 42) i++; }
+      } else {
+        const ne = seek(93);
+        for (let k = 0; k < ne && i < R.length; k++) {
+          const t = seek(72);
+          if (t === 1) { pts.push([seek(10), seek(20)]); pts.push([seek(11), seek(21)]); }
+          else if (t === 2) {
+            const cx = seek(10), cy = seek(20), r = seek(40), a0 = seek(50); let a1 = seek(51); const ccw = seek(73), sg = ccw ? 1 : -1;
+            if (a1 < a0) a1 += 360;
+            for (let q = 0; q <= 16; q++) { const an = (a0 + (a1 - a0) * q / 16) * Math.PI / 180; pts.push([cx + r * Math.cos(an), cy + sg * r * Math.sin(an)]); }
+          } else if (t === 3) {
+            const cx = seek(10), cy = seek(20), mx = seek(11), my = seek(21), ra = seek(40), a0 = seek(50) * Math.PI / 180; let a1 = seek(51) * Math.PI / 180; seek(73);
+            if (a1 <= a0) a1 += Math.PI * 2;
+            for (let q = 0; q <= 24; q++) { const t2 = a0 + (a1 - a0) * q / 24, c = Math.cos(t2), sn = Math.sin(t2); pts.push([cx + mx * c - my * ra * sn, cy + my * c + mx * ra * sn]); }
+          } else if (t === 4) {
+            seek(94); const nk = (seek(73), seek(74), seek(95)), nc = seek(96);
+            for (let q = 0; q < nk; q++) seek(40);
+            for (let q = 0; q < nc; q++) pts.push([seek(10), seek(20)]);
+          }
+        }
+      }
+      if (pts.length >= 3 && pts.every((q) => isFinite(q[0]) && isFinite(q[1]))) loops.push(pts);
+      // このパスの元図形の参照を飛ばす
+      if (R[i] && R[i][0] === 97) { const n = parseFloat(R[i][1]); i++; for (let q = 0; q < n && R[i] && R[i][0] === 330; q++) i++; }
+    }
+    // 模様のハッチ:模様の線(角度・基点・間隔・破線)
+    if (!e.solid) {
+      const k78 = R.findIndex((r, j) => j >= i && r[0] === 78);
+      if (k78 >= 0) {
+        const n = parseInt(R[k78][1], 10), lines = []; let j = k78 + 1;
+        const nextv = (c) => { while (j < R.length && R[j][0] !== c) j++; return j < R.length ? parseFloat(R[j++][1]) : NaN; };
+        for (let q = 0; q < n && j < R.length; q++) {
+          const ang = nextv(53), bx = nextv(43), by = nextv(44), ox = nextv(45), oy = nextv(46), nd = nextv(79), dash = [];
+          for (let t = 0; t < nd; t++) dash.push(nextv(49));
+          if ([ang, bx, by, ox, oy].every(isFinite)) lines.push({ ang: ang * Math.PI / 180, bx, by, ox, oy, dash });
+        }
+        e.patLines = lines;
+      }
+    }
+    e.loops = loops;
+    return loops;
+  }
+
+  // スプライン(ひびわれの線など)を折れ線にする
+  function splinePts(e) {
+    if (e.fit && e.fit.length >= 2 && !(e.pts && e.pts.length >= 2 && e.knots && e.knots.length)) return e.fit;
+    const P = e.pts || [], p = e.deg || 3, U = e.knots || [];
+    if (P.length < 2) return e.fit || [];
+    if (U.length !== P.length + p + 1 || p < 1) return P;
+    const out = [], a = U[p], b = U[P.length], N = Math.min(200, P.length * 8);
+    for (let k = 0; k <= N; k++) {
+      let u = a + (b - a) * k / N; if (k === N) u = b - 1e-9 * (b - a || 1);
+      let s = p; while (s < P.length - 1 && u >= U[s + 1]) s++;
+      const d = []; for (let j = 0; j <= p; j++) d.push(P[s - p + j].slice());
+      for (let r = 1; r <= p; r++) for (let j = p; j >= r; j--) {
+        const i = s - p + j, den = U[i + p - r + 1] - U[i], al = den ? (u - U[i]) / den : 0;
+        d[j] = [(1 - al) * d[j - 1][0] + al * d[j][0], (1 - al) * d[j - 1][1] + al * d[j][1]];
+      }
+      out.push(d[p]);
+    }
+    return out;
+  }
+
+  // ---- 描く ----
+  // region: {x0,y0,x1,y1}(図面の座標)、W×H の canvas に縦横比を保って描く
+  function render(dxf, region, canvas, opts) {
+    opts = opts || {};
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    const pad = Math.max(region.x1 - region.x0, region.y1 - region.y0) * 0.015;
+    const rx0 = region.x0 - pad, ry0 = region.y0 - pad, rw = region.x1 - region.x0 + pad * 2, rh = region.y1 - region.y0 + pad * 2;
+    const s = Math.min(W / rw, H / rh);
+    const ox = (W - rw * s) / 2, oy = (H - rh * s) / 2;
+    const lw = Math.max(1, W / 1800) * (opts.lineScale || 1);
+    const hidden = (layer) => { const l = dxf.layers[layer]; return l && (l.color < 0 || l.frozen || !l.plot || layer === 'Defpoints'); };
+    // 印刷スタイル(ctb):色番号ごとの「印刷したときの色」。読み込んであればCADの色のかわりにこれを使う
+    const CTB = opts.ctb !== undefined ? opts.ctb : (window.__ctbMap ? window.__ctbMap() : null);
+    const colorOf = (e, inh) => {
+      let c = e.color;
+      if (c === 0) return inh || '#000';               // ブロックの色
+      if (c == null || c === 256) { const l = dxf.layers[e.layer]; c = l ? Math.abs(l.color) : 7; if (inh && e.layer === '0') return inh; }
+      if (CTB) { const h = CTB[Math.abs(c)]; if (h) return h; }
+      return aci(c);
+    };
+    const RAW = opts.ctb === undefined && window.__dmgRaw && window.__dmgRaw();
+    // ---- 文字スタイル:図面が決めている書体と、よこ幅のばい率 ----
+    //   書体はファイル名(msgothic.ttc など)かスタイル名から見当をつけ、そのパソコンに無ければ今までどおりMSゴシック
+    const TSTY = dxf.tstyles || {};
+    const FALLBACK = '"MS Gothic","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif';
+    const famCache = new Map();
+    const famOf = (e) => {
+      const st2 = TSTY[e.sty || ''] || null;
+      const key = (st2 && (st2.font || st2.name)) || '';
+      if (famCache.has(key)) return famCache.get(key);
+      let out = FALLBACK;
+      const t = key.replace(/\.(ttf|ttc|otf|shx)$/i, '').trim();
+      if (t && !/^(txt|ltypeshp|complex|simplex|romans|gothice)$/i.test(t)) {
+        if (/mincho|明朝/i.test(t)) out = '"MS Mincho","Yu Mincho","Noto Serif CJK JP",serif';
+        else if (/gothic|ゴシック/i.test(t)) out = FALLBACK;
+        else out = '"' + t.replace(/"/g, '') + '",' + FALLBACK;   // その書体があれば使い、無ければMSゴシック
+      }
+      famCache.set(key, out); return out;
+    };
+    const wfOf = (e) => {
+      let w = e.sx;                                   // 図形ごとの指定(41)
+      if (!(w > 0)) { const st2 = TSTY[e.sty || '']; w = st2 ? st2.wf : 1; }
+      return (w > 0 && w < 10) ? w : 1;
+    };
+    const P3 = (CTB || RAW) ? (x) => x : opts.palette === 'rbk' ? map3 : opts.palette === 'print' ? mapPrint : (x) => x;
+    // ---- 線の種類(破線・一点鎖線・ジグザグ・目盛り付きなど) ----
+    const LTS = dxf.ltypes || {}, gLts = dxf.ltscale || 1;
+    const ltOf = (e, lyr, inhLt) => {
+      let n = String(e.lt || 'BYLAYER').toUpperCase();
+      if (n === 'BYBLOCK') n = String(inhLt || 'CONTINUOUS').toUpperCase();
+      if (n === 'BYLAYER') { const l = dxf.layers[lyr]; n = String((l && l.lt) || 'CONTINUOUS').toUpperCase(); }
+      return n === 'CONTINUOUS' ? null : (LTS[n] ? Object.assign({ key: n }, LTS[n]) : null);
+    };
+    // 線種に埋め込まれた形・文字 → 1周期の中で描く線(線種の単位。x=線の向き、y=左側)。分からない文字は txt のまま返す
+    const GLYPH = (ch, H) => {
+      const full = ch.charCodeAt(0) > 0x2E7F || '｜－＝'.indexOf(ch) >= 0, a = (full ? 1.28 : 0.64) * H;   // 字の送り幅(MSゴシック:全角=字の高さの1.28倍、半角はその半分)
+      if (ch === 'T' || ch === 'Ｔ' || ch === '⊤' || ch === '┬') return { a, g: [[a * 0.08, H, a * 0.92, H], [a / 2, 0, a / 2, H]] };
+      if (ch === '⊥' || ch === '┴') return { a, g: [[a * 0.08, 0, a * 0.92, 0], [a / 2, 0, a / 2, H]] };
+      if (ch === '|' || ch === '｜' || ch === '│' || ch === 'I' || ch === 'l') return { a, g: [[a / 2, full ? -0.16 * H : 0, a / 2, full ? 1.1 * H : H]] };
+      if (ch === '-' || ch === '－' || ch === 'ー' || ch === '―' || ch === '─') return { a, g: [[a * 0.1, 0.46 * H, a * 0.9, 0.46 * H]] };
+      if (ch === '=' || ch === '＝') return { a, g: [[a * 0.1, 0.3 * H, a * 0.9, 0.3 * H], [a * 0.1, 0.62 * H, a * 0.9, 0.62 * H]] };
+      if (ch === '_' || ch === '＿') return { a, g: [[0, full ? -0.16 * H : -0.1 * H, a, full ? -0.16 * H : -0.1 * H]] };
+      if (ch === '+' || ch === '＋' || ch === '┼') return { a, g: [[a * 0.1, 0.46 * H, a * 0.9, 0.46 * H], [a / 2, 0.06 * H, a / 2, 0.86 * H]] };
+      if (ch === 'L') return { a, g: [[a * 0.15, 0, a * 0.15, H], [a * 0.15, 0, a * 0.9, 0]] };
+      if (ch === ' ' || ch === '　') return { a, g: [] };
+      return null;
+    };
+    const ltMarks = (L) => {
+      if (L._marks !== undefined) return L._marks;
+      const out = []; let acc = 0;
+      (L.els || []).forEach((el) => {
+        acc += Math.abs(el.len);
+        const x0 = el.x || 0, y0 = el.y || 0, S = el.s > 0 ? el.s : 0;
+        if ((el.kind & 4) && el.num === 130 && S) { out.push({ at: acc, seg: [[x0, y0 - S, x0, y0 + S]] }); return; }
+        if ((el.kind & 2) && el.txt && S) {
+          const r = (el.rot || 0) * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), seg = []; let cx = 0, ok = true;
+          for (const ch of el.txt) { const G = GLYPH(ch, S); if (!G) { ok = false; break; } G.g.forEach((g) => { const X0 = cx + g[0], X1 = cx + g[2]; seg.push([x0 + X0 * c - g[1] * sn, y0 + X0 * sn + g[1] * c, x0 + X1 * c - g[3] * sn, y0 + X1 * sn + g[3] * c]); }); cx += G.a; }
+          if (ok) { if (seg.length) out.push({ at: acc, seg }); } else out.push({ at: acc, txt: el.txt, x: x0, y: y0, rot: el.rot || 0, h: S });
+        }
+      });
+      return (L._marks = out);
+    };
+    // 画面上の点の列を、線の種類に合わせて描く。scale: 図面の長さ1あたりの画面の長さ(線種の尺度込み)
+    const strokePts = (pts, closed, L, scale) => {
+      if (closed && pts.length > 2) pts = pts.concat([pts[0]]);
+      const solid = () => { ctx.setLineDash([]); ctx.beginPath(); pts.forEach((q, k) => (k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.stroke(); };
+      if (!L || !L.pat.length) return solid();
+      const period = L.pat.reduce((a, b) => a + Math.abs(b), 0) * scale;
+      const nm = (L.key + ' ' + (L.desc || '')).toUpperCase();
+      if (!(period >= 2) || period > 5000) return solid();   // 細かすぎ・大きすぎは実線
+      const zig = /ZIG|ジグザグ|\/\\\/|BATT/.test(nm), tick = /TRACK|[|｜]/.test(nm) && L.shape;
+      // 目盛りの形(ltypeshp.shx の130番 TRACK1 = 線に直角の短い線)が入っている線種:名前に関係なく、CADと同じ位置・長さ・向きで目盛りを描く。
+      //   (遊離石灰の「だ円の内側に毛が生えた線」など。向きは線の進む向きの左側がプラス)
+      // 線種に埋め込まれた形・文字を、名前に関係なく中身のとおりに描く(CADと同じ位置・長さ・向き。向きは線の進む向きの左側がプラス)
+      //   ・形の130番(TRACK1)= 線に直角の短い線。遊離石灰の「だ円の内側の毛」など
+      //   ・文字の「T」「｜」「－」など = 遊離石灰A/B(Tを並べた線)、剥離(線の内側に破線)など。小さくてもつぶれないよう、字の形を線で描く
+      const marks = !zig && L.els ? ltMarks(L) : null;
+      if (marks && marks.length) {
+        if (L.pat.some((v) => v < 0)) { ctx.setLineDash(L.pat.map((v) => Math.max(v === 0 ? lw : 0.5, Math.abs(v) * scale))); ctx.beginPath(); pts.forEach((q, k) => (k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.stroke(); ctx.setLineDash([]); }
+        else solid();
+        ctx.setLineDash([]); ctx.beginPath();
+        const texts = [];
+        let run = 0;   // ここまで進んだ長さ(画面の長さ)
+        for (let k = 1; k < pts.length; k++) {
+          const a = pts[k - 1], b = pts[k], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy); if (!len) continue;
+          const ux = dx / len, uy = dy / len, nx = uy, ny = -ux;   // 画面は上下が逆なので、進む向きの左側は (uy, -ux)
+          for (const m of marks) {
+            let d = m.at * scale - (run % period); while (d < 0) d += period;
+            for (; d <= len; d += period) {
+              const x = a[0] + ux * d, y = a[1] + uy * d;
+              if (m.seg) for (const g of m.seg) { ctx.moveTo(x + (ux * g[0] + nx * g[1]) * scale, y + (uy * g[0] + ny * g[1]) * scale); ctx.lineTo(x + (ux * g[2] + nx * g[3]) * scale, y + (uy * g[2] + ny * g[3]) * scale); }
+              else texts.push([x + (ux * m.x + nx * m.y) * scale, y + (uy * m.x + ny * m.y) * scale, Math.atan2(uy, ux) - m.rot * Math.PI / 180, m]);
+            }
+          }
+          run += len;
+        }
+        ctx.stroke();
+        texts.forEach((t) => { const hpx = t[3].h * scale; if (!(hpx >= 2)) return; ctx.save(); ctx.translate(t[0], t[1]); ctx.rotate(t[2]); ctx.font = (hpx * 1.28) + 'px ' + FALLBACK; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = ctx.strokeStyle; ctx.fillText(t[3].txt, 0, 0); ctx.restore(); });
+        return;
+      }
+      if (zig || tick) {
+        // 線に沿って進みながら、ジグザグ(山・谷)か、目盛り(線に直角の短い線)を描く
+        const amp = period * (zig ? 0.35 : 0.4), stepL = zig ? period / 2 : period;
+        if (tick) solid();
+        ctx.setLineDash([]); ctx.beginPath();
+        let carry = 0, side = 1, first = true;
+        for (let k = 1; k < pts.length; k++) {
+          const a = pts[k - 1], b = pts[k], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy); if (!len) continue;
+          const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+          if (zig && first) { ctx.moveTo(a[0], a[1]); first = false; }
+          let d = stepL - carry;
+          for (; d <= len; d += stepL) {
+            const x = a[0] + ux * d, y = a[1] + uy * d;
+            if (zig) { ctx.lineTo(x + nx * amp * side, y + ny * amp * side); side = -side; }
+            else { ctx.moveTo(x - nx * amp, y - ny * amp); ctx.lineTo(x + nx * amp, y + ny * amp); }
+          }
+          carry = len - (d - stepL);
+          if (zig && k === pts.length - 1) ctx.lineTo(b[0], b[1]);
+        }
+        ctx.stroke(); return;
+      }
+      ctx.setLineDash(L.pat.map((v) => Math.max(v === 0 ? lw : 0.5, Math.abs(v) * scale)));
+      ctx.beginPath(); pts.forEach((q, k) => (k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.stroke();
+      ctx.setLineDash([]);
+    };
+    // 模様のハッチ:境界で切り抜いて、模様の線を平行に引く(線が多すぎるときは薄い塗りにする)
+    const drawPattern = (e, loops, P) => {
+      const L = e.patLines; if (!L || !L.length) return false;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      loops.forEach((lp) => lp.forEach((p) => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }));
+      const segs = [];
+      for (const pl of L) {
+        const ux = Math.cos(pl.ang), uy = Math.sin(pl.ang), nx = -uy, ny = ux;
+        const step = pl.ox * nx + pl.oy * ny;   // 線と線の間隔(線に直角の向き)
+        const shift = pl.ox * ux + pl.oy * uy;   // 隣の線の、線の向きへのずれ
+        if (!(Math.abs(step) > 1e-9)) continue;
+        const cs = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]];
+        const dn = cs.map((c) => (c[0] - pl.bx) * nx + (c[1] - pl.by) * ny), du = cs.map((c) => (c[0] - pl.bx) * ux + (c[1] - pl.by) * uy);
+        const k0 = Math.ceil(Math.min(...dn) / step), k1 = Math.floor(Math.max(...dn) / step);
+        const ka = Math.min(k0, k1), kb = Math.max(k0, k1);
+        if (kb - ka > 1500) return false;
+        const plen = pl.dash.reduce((a, b) => a + Math.abs(b), 0);
+        for (let k = ka; k <= kb; k++) {
+          const ox = pl.bx + nx * step * k + ux * shift * k, oy = pl.by + ny * step * k + uy * shift * k;
+          const t0 = Math.min(...du) - shift * k - 1, t1 = Math.max(...du) - shift * k + 1;
+          if (!pl.dash.length || !(plen > 0)) { segs.push([ox + ux * t0, oy + uy * t0, ox + ux * t1, oy + uy * t1]); continue; }
+          let t = Math.floor(t0 / plen) * plen, guard = 0;
+          while (t < t1 && guard++ < 4000) {
+            for (const dsh of pl.dash) {
+              const len = Math.abs(dsh);
+              if (dsh >= 0) { const a = t, b = t + Math.max(len, plen * 0.002); if (b > t0 && a < t1) segs.push([ox + ux * a, oy + uy * a, ox + ux * b, oy + uy * b]); }
+              t += len;
+            }
+          }
+          if (segs.length > 20000) return false;
+        }
+      }
+      ctx.clip('evenodd');
+      ctx.beginPath();
+      segs.forEach((g) => { const a = P(g[0], g[1]), b = P(g[2], g[3]); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); });
+      ctx.lineWidth = lw; ctx.stroke();
+      return true;
+    };
+    // 引出線の矢印(寸法スタイルの大きさ×尺度、形は _Open / _Dot / なし=塗りの三角 など)
+    const arrowOf = (e) => {
+      const named = (dxf.dimstyles || {})[e.t3], st = named || {};
+      // 寸法スタイルに DIMSCALE(40)が書いていなければ 1。図面全体の $DIMSCALE は、スタイルが見つからないときだけ使う
+      const sc = e.dsc || (named ? (st.scale || 1) : (dxf.hdrDsc || 1));
+      const asz = (e.asz != null ? e.asz : st.asz != null ? st.asz : dxf.hdrAsz || 0.18) * sc;
+      const kind = String(((dxf.brec || {})[e.ldr || st.ldr]) || '').toUpperCase();
+      return { size: asz, kind };
+    };
+    const drawArrow = (tip, from, size, kind) => {
+      const dx = tip[0] - from[0], dy = tip[1] - from[1], len = Math.hypot(dx, dy); if (!len || !(size > 0.5)) return;
+      // AutoCADと同じ:引出線の最初の線が矢印の2倍より短いときは、矢印を描かない
+      if (len < size * 2) return;
+      const ux = dx / len, uy = dy / len, nx = -uy, ny = ux, hw = size / 6;
+      const b = [tip[0] - ux * size, tip[1] - uy * size];
+      ctx.setLineDash([]);
+      if (/NONE/.test(kind)) return;
+      if (/DOT/.test(kind)) { ctx.beginPath(); ctx.arc(tip[0], tip[1], size / 4, 0, Math.PI * 2); if (/BLANK/.test(kind)) ctx.stroke(); else ctx.fill(); return; }
+      if (/OBLIQUE|ARCHTICK/.test(kind)) { ctx.beginPath(); ctx.moveTo(tip[0] - (ux + nx) * size / 2, tip[1] - (uy + ny) * size / 2); ctx.lineTo(tip[0] + (ux + nx) * size / 2, tip[1] + (uy + ny) * size / 2); ctx.stroke(); return; }
+      ctx.beginPath(); ctx.moveTo(b[0] + nx * hw, b[1] + ny * hw); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(b[0] - nx * hw, b[1] - ny * hw);
+      if (/OPEN/.test(kind)) { ctx.stroke(); return; }
+      ctx.closePath(); if (/BLANK/.test(kind)) ctx.stroke(); else ctx.fill();
+    };
+    // M: 図面座標 → 画面座標の変換(ブロックの中では重ねる)
+    const OV = opts.override || null;
+    const draw = (list, M, inh, depth, inhLayer, forced, inhLt) => {
+      for (const e of list) {
+        if (e.invisible) continue;
+        const lyr = (e.layer === '0' || !e.layer) && inhLayer ? inhLayer : e.layer;   // ブロックの中の0レイヤーは、挿入したレイヤーとして扱う
+        if (lyr && hidden(lyr)) continue;
+        if (opts.skipLayers && opts.skipLayers.indexOf(lyr) >= 0) continue;
+        const ov = forced || (OV && depth === 0 ? OV.get(e) : null);
+        const col = ov || P3(colorOf(e, inh));
+        const P = (x, y) => { const X = M[0] * x + M[1] * y + M[2], Y = M[3] * x + M[4] * y + M[5]; return [ox + (X - rx0) * s, oy + (ry0 + rh - Y) * s]; };
+        const scaleM = Math.hypot(M[0], M[3]);
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+        const LT = (e.type === 'LINE' || e.type === 'LWPOLYLINE' || e.type === 'POLYLINE' || e.type === 'ARC' || e.type === 'CIRCLE' || e.type === 'SPLINE' || e.type === 'ELLIPSE') ? ltOf(e, lyr, inhLt) : null;
+        const ltScale = gLts * (e.lts || 1) * scaleM * s;
+        switch (e.type) {
+          case 'SOLID': case 'TRACE': {
+            // 塗りつぶしの三角・四角(寸法線の矢じりなど)。かどの順は 1→2→4→3
+            const q = (e.sp || []).filter((c) => isFinite(c[0]) && isFinite(c[1])); if (q.length < 3) break;
+            const ord = q.length === 4 ? [q[0], q[1], q[3], q[2]] : q;
+            ctx.beginPath(); ord.forEach((c, k) => { const a = P(c[0], c[1]); k ? ctx.lineTo(a[0], a[1]) : ctx.moveTo(a[0], a[1]); }); ctx.closePath(); ctx.fill();
+            break;
+          }
+          case 'LINE': {
+            if (e.x2 == null) break;
+            const a = P(e.x, e.y), b = P(e.x2, e.y2);
+            strokePts([a, b], false, LT, ltScale);
+            break;
+          }
+          case 'LWPOLYLINE': case 'POLYLINE': case 'LEADER': {
+            if (e.pts.length < 2) break;
+            let pp = e.pts;
+            // 引出線(LEADER)で、文字を線の上に置く設定(寸法スタイルの DIMTAD が 0 以外)のとき:CADは最後の点から文字の幅(41)だけ横線をのばして描く。
+            //   この線はDXFの点には入っていないので、ここで足す(足さないと、文字の下を通る線だけ消えて見える)
+            if (e.type === 'LEADER' && e.va === 0 && e.sx > 0 && pp.length >= 2) {
+              const dst = (dxf.dimstyles || {})[e.t3], tad = e.tad != null ? e.tad : (dst && dst.tad) || 0;
+              if (tad) {
+                const q = pp[pp.length - 1], q0 = pp[pp.length - 2];
+                const dir = Math.abs(q[0] - q0[0]) > 1e-9 ? Math.sign(q[0] - q0[0]) : (Math.sign(q[0] - pp[0][0]) || 1);
+                pp = pp.concat([[q[0] + dir * e.sx, q[1]]]);
+              }
+            }
+            const sp = pp.map((p) => P(p[0], p[1]));
+            strokePts(sp, (e.flags & 1) && e.type !== 'LEADER', LT, ltScale);
+            if (e.type === 'LEADER' && e.att !== 0 && sp.length >= 2) { const A = arrowOf(e); drawArrow(sp[0], sp[1], A.size * scaleM * s, A.kind); }
+            break;
+          }
+          case 'HATCH': {
+            const loops = hatchLoops(e);
+            if (!loops.length) break;
+            ctx.save();
+            ctx.beginPath();
+            loops.forEach((lp) => { lp.forEach((p, k) => { const q = P(p[0], p[1]); if (k) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); });
+            if (e.solid || !drawPattern(e, loops, P)) { ctx.globalAlpha = e.solid ? 1 : 0.3; ctx.fill('evenodd'); }
+            ctx.restore();
+            break;
+          }
+          case 'SPLINE': {
+            const pts = splinePts(e);
+            if (pts.length < 2) break;
+            strokePts(pts.map((p) => P(p[0], p[1])), !!(e.flags & 1), LT, ltScale);
+            break;
+          }
+          case 'ELLIPSE': {
+            if (e.x2 == null || e.h == null) break;
+            // 中心(10,20)、長軸の端(11,21:中心からの差)、短軸の比(40)、開始・終了の角度(41,42)
+            const t0 = e.sx != null ? e.sx : 0, t1 = e.sy != null ? e.sy : Math.PI * 2;
+            let tt1 = t1; if (tt1 <= t0) tt1 += Math.PI * 2;
+            const n = Math.max(12, Math.ceil((tt1 - t0) / (Math.PI * 2) * 72));
+            const ep = [];
+            for (let k = 0; k <= n; k++) {
+              const t = t0 + (tt1 - t0) * k / n, c = Math.cos(t), sn = Math.sin(t);
+              ep.push(P(e.x + e.x2 * c - e.y2 * e.h * sn, e.y + e.y2 * c + e.x2 * e.h * sn));
+            }
+            strokePts(ep, false, LT, ltScale);
+            break;
+          }
+          case 'CIRCLE': case 'ARC': {
+            if (e.h == null) break;
+            const c = P(e.x, e.y);
+            const r = e.h * scaleM * s;
+            const rot = Math.atan2(M[3], M[0]);
+            const a0 = e.type === 'ARC' ? (e.a0 || 0) * Math.PI / 180 + rot : 0, a1 = e.type === 'ARC' ? (e.a1 || 0) * Math.PI / 180 + rot : Math.PI * 2;
+            if (LT) {
+              let b0 = -a0, b1 = -a1; while (b1 > b0) b1 -= Math.PI * 2; if (e.type === 'CIRCLE') b1 = b0 - Math.PI * 2;
+              const n = Math.max(16, Math.ceil(Math.abs(b0 - b1) / (Math.PI * 2) * 96)), pts = [];
+              for (let k = 0; k <= n; k++) { const t = b0 + (b1 - b0) * k / n; pts.push([c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]); }
+              strokePts(pts, false, LT, ltScale);
+            } else { ctx.beginPath(); ctx.arc(c[0], c[1], r, -a0, -a1, true); ctx.stroke(); }
+            break;
+          }
+          case 'TEXT': case 'MTEXT': case 'ATTRIB': {
+            const h = (e.h || 2.5) * scaleM * s;
+            if (h < 1.2) break;    // 小さすぎる文字は描かない
+            const rot = (e.type === 'MTEXT' && e.x2 != null ? Math.atan2(e.y2, e.x2) : (e.a0 || 0) * Math.PI / 180) + Math.atan2(M[3], M[0]);
+            let lines;
+            if (e.type === 'MTEXT') lines = mtextRuns((e.t3 || '') + (e.t || ''), col);
+            else {   // 1行文字:%%U で下線の入・切(視点の名前「下 面」などに使われる)
+              let u = false; const ln = [];
+              String(e.t || '').split(/(%%[uU])/).forEach((part) => { if (/^%%[uU]$/.test(part)) { u = !u; return; } [...textClean(part)].forEach((ch) => ln.push({ ch, color: col, ul: u })); });
+              lines = [ln];
+            }
+            const useAlt = e.type !== 'MTEXT' && ((e.ha || 0) !== 0 || (e.va || 0) !== 0) && e.x2 != null;
+            const at = P(useAlt ? e.x2 : e.x, useAlt ? e.y2 : e.y);
+            ctx.save();
+            ctx.translate(at[0], at[1]); ctx.rotate(-rot);
+            // CAD(AutoCAD)の TrueType 文字は、文字の高さより一回り大きく描かれる(MS ゴシックで約1.28倍の幅)。
+            // 同じ大きさにしないと、旗揚げの下線(引出線)が文字より長く見える
+            // 文字は、いつも決まった大きな大きさ(96px)で組んでから、図面の大きさに縮めて描く。
+            //   Windows の MS ゴシックは、小さい大きさ(24px くらいまで)だと字の送りが画素の整数に丸められる(18.6px なら全角19・半角10)。
+            //   その大きさのまま描くと、半角の多い行ほど文字が長くなって、旗揚げの下線(引出線)より右へはみ出す
+            const FS = 96, kk = (h * 1.28) / FS, hh = h / kk, lwT = lw / kk;
+            ctx.font = FS + 'px ' + famOf(e);
+            const wf = wfOf(e);                                   // 図面で決めた、文字のよこ幅のばい率
+            ctx.textBaseline = 'alphabetic';
+            // 高さは CAD の文字(漢字の高さ ≒ 文字の高さ h)に合わせて縦だけ縮める。縮めないと、旗揚げの下線に上下の行の文字がかぶる
+            ctx.scale(wf * kk, TEXT_VY * kk);
+            // 行の間隔:ARESの印刷と1行ずつ重ねて測った値(文字の高さの1.74倍)。
+            // 以前は1.667倍で、1行ごとに少しずつ上に詰まり、行の多い旗揚げで最後の行が下線に乗り上げていた
+            const pitch = hh * (e.type === 'MTEXT' && e.va === 2 ? 1.667 : 1.74) * (e.ls || 1);
+            const widths = lines.map((ln) => ctx.measureText(ln.map((r) => r.ch).join('')).width);
+            // 下線:下線つきの字が続く範囲に、字の下へ線を引く
+            const drawUL = (ln, x, y) => {
+              if (!ln.some((r) => r.ul)) return;
+              const wOf = (n) => ctx.measureText(ln.slice(0, n).map((r) => r.ch).join('')).width;
+              for (let i = 0; i < ln.length;) {
+                if (!ln[i].ul) { i++; continue; }
+                let j = i; while (j < ln.length && ln[j].ul) j++;
+                ctx.strokeStyle = ov || P3(ln[i].color); ctx.lineWidth = lwT; ctx.beginPath(); ctx.moveTo(x + wOf(i), y + hh * 0.2 / TEXT_VY); ctx.lineTo(x + wOf(j), y + hh * 0.2 / TEXT_VY); ctx.stroke();
+                i = j;
+              }
+            };
+            const att = e.type === 'MTEXT' ? (e.att || 1) : null;
+            let hx = 0, top;
+            if (att) {
+              const col3 = (att - 1) % 3, row3 = Math.floor((att - 1) / 3);
+              const total = hh + pitch * (lines.length - 1);
+              top = row3 === 0 ? 0 : row3 === 1 ? -total / 2 : -total;
+              lines.forEach((ln, k) => {
+                const x = col3 === 0 ? 0 : col3 === 1 ? -widths[k] / 2 : -widths[k];
+                let cx = x;
+                const y = (top + hh + pitch * k) / TEXT_VY;
+                if (ov || ln.every((r) => r.color === ln[0].color)) { ctx.fillStyle = ov || P3(ln.length ? ln[0].color : col); ctx.fillText(ln.map((r) => r.ch).join(''), cx, y); }   // 1色の行はまとめて描く(速い)
+                else ln.forEach((r) => { ctx.fillStyle = P3(r.color); ctx.fillText(r.ch, cx, y); cx += ctx.measureText(r.ch).width; });
+                drawUL(ln, x, y);
+              });
+            } else {
+              const ha = e.ha || 0, va = e.va || 0, l0x = lines[0];
+              hx = ha === 1 || ha === 4 ? -widths[0] / 2 : ha === 2 ? -widths[0] : 0;
+              // CADの「中央(72=4)」は、よこだけでなく“たても”まんなか(A1・A2のような丸の中の文字)。
+              // たての位置は、文字の高さの決め打ちではなく、その書体で実際に描かれる高さから出す
+              const va2 = (va === 0 && ha === 4) ? 2 : va;
+              let y = 0;
+              if (va2 === 2 || va2 === 3) {
+                const str0 = l0x.map((r) => r.ch).join('');
+                let asc = hh * 0.72, des = 0;
+                try { const mm = ctx.measureText(str0); if (mm.actualBoundingBoxAscent != null) { asc = mm.actualBoundingBoxAscent; des = mm.actualBoundingBoxDescent || 0; } } catch (e2) { }
+                y = va2 === 3 ? asc : (asc - des) / 2;
+              }
+              let cx = hx;
+              const l0 = l0x;
+              if (ov || l0.every((r) => r.color === l0[0].color)) { ctx.fillStyle = ov || P3(l0.length ? l0[0].color : col); ctx.fillText(l0.map((r) => r.ch).join(''), cx, y); }
+              else l0.forEach((r) => { ctx.fillStyle = P3(r.color); ctx.fillText(r.ch, cx, y); cx += ctx.measureText(r.ch).width; });
+              drawUL(l0, hx, y);
+            }
+            ctx.restore();
+            break;
+          }
+          case 'INSERT': case 'DIMENSION': {
+            const b = dxf.blocks[e.name];
+            if (!b || depth > 6) break;
+            const sx = e.type === 'DIMENSION' ? 1 : (e.sx || 1), sy = e.type === 'DIMENSION' ? 1 : (e.sy || e.sx || 1);
+            const ang = e.type === 'DIMENSION' ? 0 : (e.a0 || 0) * Math.PI / 180;
+            const ix = e.type === 'DIMENSION' ? 0 : (e.x || 0), iy = e.type === 'DIMENSION' ? 0 : (e.y || 0);
+            const c = Math.cos(ang), sn = Math.sin(ang);
+            // ブロック座標 → 挿入先: 基点を引いて、拡大、回転、移動
+            const B = [c * sx, -sn * sy, ix - (c * sx * b.bx - sn * sy * b.by), sn * sx, c * sy, iy - (sn * sx * b.bx + c * sy * b.by)];
+            const N = [M[0] * B[0] + M[1] * B[3], M[0] * B[1] + M[1] * B[4], M[0] * B[2] + M[1] * B[5] + M[2], M[3] * B[0] + M[4] * B[3], M[3] * B[1] + M[4] * B[4], M[3] * B[2] + M[4] * B[5] + M[5]];
+            draw(b.ents, N, col, depth + 1, lyr, ov || null, (e.lt && String(e.lt).toUpperCase() !== 'BYLAYER') ? e.lt : ((dxf.layers[lyr] || {}).lt || null));
+            break;
+          }
+          default: break;
+        }
+      }
+    };
+    // 見えている範囲の外の図形は描かない(拡大したときに図面全体を描き直さないように。iPadで重くならないように)
+    // 実際に絵に入る範囲(縦横比が違うと、region より広く見える)
+    const vx0 = rx0 - ox / s, vx1 = vx0 + W / s, vy1 = ry0 + rh + oy / s, vy0 = vy1 - H / s;
+    const mw = (vx1 - vx0) * 0.03, mh = (vy1 - vy0) * 0.03;
+    const cx0 = vx0 - mw, cx1 = vx1 + mw, cy0 = vy0 - mh, cy1 = vy1 + mh;
+    const whole = ((vx1 - vx0) * (vy1 - vy0)) >= 0.6 * (dxf.__extA || (dxf.__extA = (() => { const x = extents(dxf); return x ? (x.x1 - x.x0) * (x.y1 - x.y0) : Infinity; })()));
+    const list0 = whole ? dxf.ents : dxf.ents.filter((e) => { const b = bbOf(dxf, e); return !b || !(b[2] < cx0 || b[0] > cx1 || b[3] < cy0 || b[1] > cy1); });
+    draw(list0, [1, 0, 0, 0, 1, 0], null, 0);
+  }
+  // 図形の範囲 [x0,y0,x1,y1](分からないときは null = いつも描く)。一度計算したら覚えておく
+  const BB = new WeakMap();
+  function bbPts(pts) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const p of pts) { if (!isFinite(p[0]) || !isFinite(p[1])) continue; if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; } return x0 <= x1 ? [x0, y0, x1, y1] : null; }
+  function blockBB(dxf, name, depth) {
+    const b = dxf.blocks && dxf.blocks[name]; if (!b) return null;
+    if (b.__bb !== undefined) return b.__bb;
+    if (depth > 6) return null;
+    b.__bb = null;   // 自分を挿入しているときの無限ループよけ
+    let acc = null;
+    for (const e of b.ents) { const q = bbOf(dxf, e, depth + 1); if (!q) { acc = null; b.__bb = null; return null; } acc = acc ? [Math.min(acc[0], q[0]), Math.min(acc[1], q[1]), Math.max(acc[2], q[2]), Math.max(acc[3], q[3])] : q; }
+    b.__bb = acc; return acc;
+  }
+  function bbOf(dxf, e, depth) {
+    if (BB.has(e)) return BB.get(e);
+    let r = null;
+    try {
+      switch (e.type) {
+        case 'LINE': if (e.x2 != null) r = bbPts([[e.x, e.y], [e.x2, e.y2]]); break;
+        case 'SOLID': case 'TRACE': { const q = (e.sp || []).filter((c) => isFinite(c[0]) && isFinite(c[1])); if (q.length) r = bbPts(q); break; }
+        case 'LWPOLYLINE': case 'POLYLINE': case 'LEADER': case 'SPLINE': if (e.pts && e.pts.length) r = bbPts(e.pts); break;
+        case 'CIRCLE': case 'ARC': if (e.h != null) r = [e.x - e.h, e.y - e.h, e.x + e.h, e.y + e.h]; break;
+        case 'ELLIPSE': if (e.x2 != null) { const R = Math.hypot(e.x2, e.y2); r = [e.x - R, e.y - R, e.x + R, e.y + R]; } break;
+        case 'HATCH': { const L = hatchLoops(e); if (L.length) r = bbPts([].concat(...L)); break; }
+        case 'TEXT': case 'MTEXT': case 'ATTRIB': {
+          if (e.x == null) break;
+          const t = String((e.t3 || '') + (e.t || '')), lines = t.split(/\\P|\n/), h = e.h || 2.5;
+          const L = Math.max(1, ...lines.map((x) => x.replace(/\\[A-Za-z][^;]*;|[{}]/g, '').length));
+          const R = Math.max(L * h * 1.4, lines.length * h * 1.8) + h * 2;
+          const x = e.x2 != null && e.type !== 'MTEXT' ? Math.min(e.x, e.x2) : e.x, y = e.y;
+          r = [x - R, y - R, x + R + (e.x2 != null && e.type !== 'MTEXT' ? Math.abs(e.x2 - e.x) : 0), y + R]; break;
+        }
+        case 'INSERT': {
+          const q = blockBB(dxf, e.name, depth || 0); if (!q) break;
+          const b = dxf.blocks[e.name], sx = e.sx || 1, sy = e.sy || e.sx || 1, a = (e.a0 || 0) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
+          const tf = (px, py) => { const lx = (px - b.bx) * sx, ly = (py - b.by) * sy; return [(e.x || 0) + c * lx - sn * ly, (e.y || 0) + sn * lx + c * ly]; };
+          r = bbPts([tf(q[0], q[1]), tf(q[2], q[1]), tf(q[0], q[3]), tf(q[2], q[3])]); break;
+        }
+        case 'DIMENSION': r = blockBB(dxf, e.name, depth || 0); break;
+        default: r = null;
+      }
+    } catch (err) { r = null; }
+    BB.set(e, r); return r;
+  }
+
+
+  // 図面全体の範囲(極端に離れた点は除く)
+  function extents(dxf) {
+    const xs = [], ys = [];
+    const push = (x, y) => { if (isFinite(x) && isFinite(y)) { xs.push(x); ys.push(y); } };
+    dxf.ents.forEach((e) => {
+      if (e.layer && dxf.layers[e.layer] && (dxf.layers[e.layer].color < 0 || dxf.layers[e.layer].frozen || !dxf.layers[e.layer].plot)) return;
+      if (e.type === 'LINE') { push(e.x, e.y); push(e.x2, e.y2); }
+      else if (e.pts && e.pts.length) e.pts.forEach((p) => push(p[0], p[1]));
+      else if (e.x != null) push(e.x, e.y);
+    });
+    if (!xs.length) return null;
+    const q = (a, f) => { const b = a.slice().sort((m, n) => m - n); return b[Math.max(0, Math.min(b.length - 1, Math.floor(b.length * f)))]; };
+    const x0 = q(xs, 0.002), x1 = q(xs, 0.998), y0 = q(ys, 0.002), y1 = q(ys, 0.998);
+    return { x0, y0, x1, y1 };
+  }
+  // 図面の中の文字(ブロックの中も)
+  function texts(dxf) {
+    const out = [];
+    const seen = new Set();
+    const walk = (list, depth) => list.forEach((e) => {
+      if (e.type === 'TEXT' || e.type === 'ATTRIB') out.push(textClean(e.t));
+      else if (e.type === 'MTEXT') out.push(mtextRuns((e.t3 || '') + (e.t || ''), '#000').map((l) => l.map((r) => r.ch).join('')).join('\n'));
+      else if ((e.type === 'INSERT') && dxf.blocks[e.name] && depth < 4 && !seen.has(e.name + depth)) { seen.add(e.name + depth); walk(dxf.blocks[e.name].ents, depth + 1); }
+    });
+    walk(dxf.ents, 0);
+    return out;
+  }
+
+  // 文字と位置(図面の座標)。ブロックの中の文字も、挿入した位置に直して返す
+  function textItems(dxf) {
+    const out = [];
+    const walk = (list, M, depth) => list.forEach((e) => {
+      if (e.type === 'TEXT' || e.type === 'ATTRIB' || e.type === 'MTEXT') {
+        const useAlt = e.type !== 'MTEXT' && ((e.ha || 0) !== 0 || (e.va || 0) !== 0) && e.x2 != null;
+        const x = useAlt ? e.x2 : e.x, y = useAlt ? e.y2 : e.y;
+        if (x == null || y == null) return;
+        const t = e.type === 'MTEXT' ? mtextRuns((e.t3 || '') + (e.t || ''), '#000').map((l) => l.map((r) => r.ch).join('')).join('\n') : textClean(e.t);
+        out.push({ t, x: M[0] * x + M[1] * y + M[2], y: M[3] * x + M[4] * y + M[5], h: (e.h || 2.5) * Math.hypot(M[0], M[3]), layer: e.layer });
+      } else if (e.type === 'INSERT' && dxf.blocks[e.name] && depth < 5) {
+        const b = dxf.blocks[e.name];
+        const sx = e.sx || 1, sy = e.sy || e.sx || 1, ang = (e.a0 || 0) * Math.PI / 180, c = Math.cos(ang), sn = Math.sin(ang);
+        const ix = e.x || 0, iy = e.y || 0;
+        const B = [c * sx, -sn * sy, ix - (c * sx * b.bx - sn * sy * b.by), sn * sx, c * sy, iy - (sn * sx * b.bx + c * sy * b.by)];
+        const N = [M[0] * B[0] + M[1] * B[3], M[0] * B[1] + M[1] * B[4], M[0] * B[2] + M[1] * B[5] + M[2], M[3] * B[0] + M[4] * B[3], M[3] * B[1] + M[4] * B[4], M[3] * B[2] + M[4] * B[5] + M[5]];
+        walk(b.ents, N, depth + 1);
+      }
+    });
+    walk(dxf.ents, [1, 0, 0, 0, 1, 0], 0);
+    return out;
+  }
+
+  return { parse, render, aci, map3, damageColors, flagInfo, extents, texts, textItems, bbox: bboxOf, shiftEnt, restoreEnt };
+})();
+window.SAMPLE_DXF = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1027\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nLWPOLYLINE\n8\nD-TTL-LINE\n90\n4\n70\n1\n10\n0\n20\n0\n10\n400\n20\n0\n10\n400\n20\n-200\n10\n0\n20\n-200\n0\nMTEXT\n8\n\u8996\u70b9\u30bf\u30a4\u30c8\u30eb\n10\n6\n20\n-4\n40\n7\n71\n1\n44\n1\n1\n\u6841\u4e0b\u9762\n0\nLWPOLYLINE\n8\nD-TTL-LINE\n90\n4\n70\n1\n10\n0\n20\n-250\n10\n400\n20\n-250\n10\n400\n20\n-450\n10\n0\n20\n-450\n0\nMTEXT\n8\n\u8996\u70b9\u30bf\u30a4\u30c8\u30eb\n10\n6\n20\n-254\n40\n7\n71\n1\n44\n1\n1\n\u6a4b\u9762\n0\nLWPOLYLINE\n8\nD-TTL-LINE\n90\n4\n70\n1\n10\n0\n20\n-500\n10\n400\n20\n-500\n10\n400\n20\n-700\n10\n0\n20\n-700\n0\nMTEXT\n8\n\u8996\u70b9\u30bf\u30a4\u30c8\u30eb\n10\n6\n20\n-504\n40\n7\n71\n1\n44\n1\n1\nA1\u6a4b\u53f0\n0\nLWPOLYLINE\n8\n\u69cb\u9020\u7dda\n90\n4\n70\n1\n10\n20\n20\n-30\n10\n380\n20\n-30\n10\n380\n20\n-180\n10\n20\n20\n-180\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n20\n20\n-60\n11\n380\n21\n-60\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n20\n20\n-105\n11\n380\n21\n-105\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n20\n20\n-150\n11\n380\n21\n-150\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n20\n20\n-55\n11\n20\n21\n-155\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n200\n20\n-55\n11\n200\n21\n-155\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n380\n20\n-55\n11\n380\n21\n-155\n0\nLWPOLYLINE\n8\n\u69cb\u9020\u7dda\n90\n4\n70\n1\n10\n20\n20\n-280\n10\n380\n20\n-280\n10\n380\n20\n-430\n10\n20\n20\n-430\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n20\n20\n-295\n11\n380\n21\n-295\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n20\n20\n-415\n11\n380\n21\n-415\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n40\n20\n-280\n11\n40\n21\n-430\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n360\n20\n-280\n11\n360\n21\n-430\n0\nLWPOLYLINE\n8\n\u69cb\u9020\u7dda\n90\n4\n70\n1\n10\n20\n20\n-550\n10\n380\n20\n-550\n10\n380\n20\n-680\n10\n20\n20\n-680\n0\nLINE\n8\n\u69cb\u9020\u7dda\n10\n20\n20\n-580\n11\n380\n21\n-580\n0\nLWPOLYLINE\n8\n\u69cb\u9020\u7dda\n90\n4\n70\n1\n10\n68\n20\n-568\n10\n92\n20\n-568\n10\n92\n20\n-580\n10\n68\n20\n-580\n0\nLWPOLYLINE\n8\n\u69cb\u9020\u7dda\n90\n4\n70\n1\n10\n188\n20\n-568\n10\n212\n20\n-568\n10\n212\n20\n-580\n10\n188\n20\n-580\n0\nLWPOLYLINE\n8\n\u69cb\u9020\u7dda\n90\n4\n70\n1\n10\n308\n20\n-568\n10\n332\n20\n-568\n10\n332\n20\n-580\n10\n308\n20\n-580\n0\nMTEXT\n8\nDMG-HTXT\n10\n60\n20\n-10\n40\n4\n71\n1\n44\n1\n1\n\u4e3b\u6841Mg0101\\P{\\C1;\u2464\u9632\u98df\u6a5f\u80fd\u306e\u52a3\u5316-d\u2192e(\u5206\u985e1)}\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n59\n20\n-31.004\n11\n96\n21\n-31.004\n0\nLINE\n8\nDMG-HTXT\n10\n59\n20\n-31.004\n11\n120\n21\n-60\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n114\n20\n-64\n11\n118\n21\n-56\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n117\n20\n-64\n11\n121\n21\n-56\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n120\n20\n-64\n11\n124\n21\n-56\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n123\n20\n-64\n11\n127\n21\n-56\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n124\n20\n-23.336\n40\n3\n71\n1\n44\n1\n1\n1124S001\n0\nMTEXT\n8\nDMG-HTXT\n10\n230\n20\n-10\n40\n4\n71\n1\n44\n1\n1\n\u4e3b\u6841Mg0202\\P\u2460\u8150\u98df-c\u2192c(\u5c0f\u5927)\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n229\n20\n-31.004\n11\n266\n21\n-31.004\n0\nLINE\n8\nDMG-HTXT\n10\n229\n20\n-31.004\n11\n300\n21\n-105\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n294\n20\n-109\n11\n298\n21\n-101\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n297\n20\n-109\n11\n301\n21\n-101\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n300\n20\n-109\n11\n304\n21\n-101\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n303\n20\n-109\n11\n307\n21\n-101\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n294\n20\n-23.336\n40\n3\n71\n1\n44\n1\n1\n1124S002\n0\nMTEXT\n8\nDMG-HTXT\n10\n120\n20\n-158\n40\n4\n71\n1\n44\n1\n1\n\u5e8a\u7248Ds0102\\P{\\C1;\u246a\u5e8a\u7248\u3072\u3073\u308f\u308c-c\u2192d<\uff8a\uff9f\uff80\uff70\uff9d1>}\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n119\n20\n-179.004\n11\n156\n21\n-179.004\n0\nLINE\n8\nDMG-HTXT\n10\n119\n20\n-179.004\n11\n150\n21\n-130\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n144\n20\n-134\n11\n148\n21\n-126\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n147\n20\n-134\n11\n151\n21\n-126\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n150\n20\n-134\n11\n154\n21\n-126\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n153\n20\n-134\n11\n157\n21\n-126\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n184\n20\n-171.336\n40\n3\n71\n1\n44\n1\n1\n1124S003\n0\nMTEXT\n8\nDMG-HTXT\n10\n250\n20\n-158\n40\n4\n71\n1\n44\n1\n1\n\u6a2a\u6841Cr0101\\P{\\C1;\u2460\u8150\u98df-c(\u5c0f\u5927)}\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n249\n20\n-179.004\n11\n286\n21\n-179.004\n0\nLINE\n8\nDMG-HTXT\n10\n249\n20\n-179.004\n11\n200\n21\n-120\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n194\n20\n-124\n11\n198\n21\n-116\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n197\n20\n-124\n11\n201\n21\n-116\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n200\n20\n-124\n11\n204\n21\n-116\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n203\n20\n-124\n11\n207\n21\n-116\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n314\n20\n-171.336\n40\n3\n71\n1\n44\n1\n1\n1124S004\n0\nMTEXT\n8\nDMG-HTXT\n10\n50\n20\n-300\n40\n4\n71\n1\n44\n1\n1\n\u5730\u8986Fg0101\\P\u2465\u3072\u3073\u308f\u308c-c\u2192c(\u4e2d\u5c0f)\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n49\n20\n-321.004\n11\n86\n21\n-321.004\n0\nLINE\n8\nDMG-HTXT\n10\n49\n20\n-321.004\n11\n110\n21\n-290\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n104\n20\n-294\n11\n108\n21\n-286\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n107\n20\n-294\n11\n111\n21\n-286\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n110\n20\n-294\n11\n114\n21\n-286\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n113\n20\n-294\n11\n117\n21\n-286\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n114\n20\n-313.336\n40\n3\n71\n1\n44\n1\n1\n1124S005\n0\nMTEXT\n8\nDMG-HTXT\n10\n230\n20\n-310\n40\n4\n71\n1\n44\n1\n1\n\u4f38\u7e2e\u88c5\u7f6eEj0101\\P\u3254\u571f\u7802\u8a70\u307e\u308a-e\u2192e\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n229\n20\n-331.004\n11\n266\n21\n-331.004\n0\nLINE\n8\nDMG-HTXT\n10\n229\n20\n-331.004\n11\n362\n21\n-350\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n356\n20\n-354\n11\n360\n21\n-346\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n359\n20\n-354\n11\n363\n21\n-346\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n362\n20\n-354\n11\n366\n21\n-346\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n365\n20\n-354\n11\n369\n21\n-346\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n294\n20\n-323.336\n40\n3\n71\n1\n44\n1\n1\n1124S006\n0\nMTEXT\n8\nDMG-HTXT\n10\n110\n20\n-370\n40\n4\n71\n1\n44\n1\n1\n\u8217\u88c5Pm0101\\P\u246e\u8217\u88c5\u306e\u7570\u5e38-c\u2192c\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n109\n20\n-391.004\n11\n146\n21\n-391.004\n0\nLINE\n8\nDMG-HTXT\n10\n109\n20\n-391.004\n11\n190\n21\n-400\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n184\n20\n-404\n11\n188\n21\n-396\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n187\n20\n-404\n11\n191\n21\n-396\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n190\n20\n-404\n11\n194\n21\n-396\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n193\n20\n-404\n11\n197\n21\n-396\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n174\n20\n-383.336\n40\n3\n71\n1\n44\n1\n1\n1124S007\n0\nMTEXT\n8\nDMG-HTXT\n10\n240\n20\n-390\n40\n4\n71\n1\n44\n1\n1\n\u9632\u8b77\u67f5Gf0101\\P\u2460\u8150\u98df-c\u2192c(\u5c0f\u5927)\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n239\n20\n-411.004\n11\n276\n21\n-411.004\n0\nLINE\n8\nDMG-HTXT\n10\n239\n20\n-411.004\n11\n310\n21\n-422\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n304\n20\n-426\n11\n308\n21\n-418\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n307\n20\n-426\n11\n311\n21\n-418\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n310\n20\n-426\n11\n314\n21\n-418\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n313\n20\n-426\n11\n317\n21\n-418\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n304\n20\n-403.336\n40\n3\n71\n1\n44\n1\n1\n1124S008\n0\nMTEXT\n8\nDMG-HTXT\n10\n60\n20\n-512\n40\n4\n71\n1\n44\n1\n1\n\u7aea\u58c1Ac0101\\P\u2465\u3072\u3073\u308f\u308c-c\u2192c(\u4e2d\u5c0f)<\uff8a\uff9f\uff80\uff70\uff9d1>\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n59\n20\n-533.004\n11\n96\n21\n-533.004\n0\nLINE\n8\nDMG-HTXT\n10\n59\n20\n-533.004\n11\n120\n21\n-630\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n114\n20\n-634\n11\n118\n21\n-626\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n117\n20\n-634\n11\n121\n21\n-626\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n120\n20\n-634\n11\n124\n21\n-626\n0\nLINE\n8\nDMG-SYM\n62\n7\n10\n123\n20\n-634\n11\n127\n21\n-626\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n124\n20\n-525.336\n40\n3\n71\n1\n44\n1\n1\n1124S009\n0\nMTEXT\n8\nDMG-HTXT\n10\n230\n20\n-512\n40\n4\n71\n1\n44\n1\n1\n\u652f\u627f\u672c\u4f53Bh0101\\P{\\C1;\u2460\u8150\u98df-c\u2192d(\u5927\u5c0f)}\\P\u5199\u771f-\n0\nLINE\n8\nDMG-HTXT\n10\n229\n20\n-533.004\n11\n266\n21\n-533.004\n0\nLINE\n8\nDMG-HTXT\n10\n229\n20\n-533.004\n11\n200\n21\n-574\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n194\n20\n-578\n11\n198\n21\n-570\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n197\n20\n-578\n11\n201\n21\n-570\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n200\n20\n-578\n11\n204\n21\n-570\n0\nLINE\n8\nDMG-SYM\n62\n1\n10\n203\n20\n-578\n11\n207\n21\n-570\n0\nMTEXT\n8\n\u5199\u771f\u756a\u53f7\n10\n294\n20\n-525.336\n40\n3\n71\n1\n44\n1\n1\n1124S010\n0\nENDSEC\n0\nEOF\n";
+</script>
+<script>
+// 野帳(作り直し)の土台の試し版:図面を開く・動かす・ペンで書く、だけ。
+// 決まり:絵をためこまない。キャンバスは画面と同じ大きさを3枚だけ(図面・裏で描く用・ペン)。
+//   動かしている間は「いま出ている図面の絵」をずらして見せ、合間に描き直して差しかえる(描き終わるまで前の絵を出したまま=消えない)。
+(function () {
+  'use strict';
+  var VERSION = '土台の試し 1';
+  var $ = function (id) { return document.getElementById(id); };
+  var wrap = $('wrap'), cvA = $('cvA'), cvB = $('cvB'), ctxA = cvA.getContext('2d'), ctxB = cvB.getContext('2d');
+  var cvC = document.createElement('canvas'), dpr = 1, CW = 0, CH = 0;   // cvC:裏で描く用
+  var dxf = null, EXT = null, nEnt = 0;
+  var V = { x: 0, y: 0, s: 1 };        // 画面の左上の図面座標(x, y は上向き)と、1図面単位あたりの画面ピクセル
+  var R = null;                        // いま cvA に出ている絵を描いたときの V(これとの差を CSS でずらす)
+  var strokes = [], cur = null, tool = 'pen', color = '#e00000', fingerDraw = false;
+  var stat = { last: 0, avg: 0, n: 0, max: 0, blank: 0, renders: 0, frames: 0, fps: 0 };
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
+    var keep = dxf ? { cx: V.x + CW / 2 / V.s, cy: V.y - CH / 2 / V.s } : null;
+    CW = w; CH = h;
+    [cvA, cvB, cvC].forEach(function (c) { c.width = Math.round(CW * dpr); c.height = Math.round(CH * dpr); });
+    if (keep) { V.x = keep.cx - CW / 2 / V.s; V.y = keep.cy + CH / 2 / V.s; }
+    R = null; if (dxf) { renderNow(); drawInk(); }
+  }
+  window.addEventListener('resize', function () { setTimeout(resize, 60); });
+
+  // ---- 図面を描く(画面の大きさのキャンバスに、見えている範囲だけ) ----
+  // DREND.render は「範囲のまわりに 1.5% の余白を足して、縦横の比を保って収める」ので、その分を引いた範囲を渡す
+  function regionOf(v) {
+    var w = CW / v.s, h = CH / v.s, k = 0.015, m = Math.max(w, h) / (1 + 2 * k) * k;
+    var x0 = v.x, y1 = v.y;
+    return { x0: x0 + m, x1: x0 + w - m, y0: y1 - h + m, y1: y1 - m };
+  }
+  function renderNow() {
+    if (!dxf) return;
+    var v = { x: V.x, y: V.y, s: V.s }, t0 = performance.now();
+    try { DREND.render(dxf, regionOf(v), cvC, { palette: 'rbk', ctb: null }); } catch (e) { note('描けませんでした: ' + e.message); return; }
+    ctxA.setTransform(1, 0, 0, 1, 0, 0); ctxA.drawImage(cvC, 0, 0);     // 描き終わってから差しかえる
+    R = v; cvA.style.transform = '';
+    var ms = performance.now() - t0; stat.last = ms; stat.n++; stat.avg += (ms - stat.avg) / Math.min(stat.n, 30); if (ms > stat.max) stat.max = ms; stat.renders++;
+    lastRenderEnd = performance.now();
+  }
+  // いま出ている絵を、新しい V に合わせてずらす(描き直すまでのつなぎ)
+  function shiftA() {
+    if (!R) return;
+    var k = V.s / R.s, tx = (R.x - V.x) * V.s, ty = (V.y - R.y) * V.s;
+    cvA.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
+  }
+  var dirty = false, gesture = false, lastRenderEnd = 0, raf = 0;
+  function invalidate() { dirty = true; shiftA(); drawInk(); if (!raf) raf = requestAnimationFrame(tick); }
+  function tick() {
+    raf = 0; stat.frames++;
+    if (dirty) {
+      // 動かしている最中は、描くのにかかる時間の3倍(最低40ミリ秒)あけて描き直す。止まったらすぐ描く
+      var gap = Math.max(40, stat.last * 3);
+      if (!gesture || performance.now() - lastRenderEnd > gap) { renderNow(); dirty = false; drawInk(); }
+    }
+    if (dirty || gesture) raf = requestAnimationFrame(tick);
+    else settle();
+  }
+  // 止まったとき:絵がちゃんと出ているか確かめる(真っ白なら数える)
+  function settle() {
+    if (!dxf) return;
+    try {
+      // 図面が画面に入っているはずの範囲を、横に12本・縦に12本の細い帯で読んで、線が1つでもあるか見る
+      var r = regionOf(V), inside = EXT && r.x1 > EXT.x0 && r.x0 < EXT.x1 && r.y1 > EXT.y0 && r.y0 < EXT.y1, ink = 0;
+      var px0 = Math.max(0, Math.round(sx(EXT.x0) * dpr)), px1 = Math.min(cvA.width, Math.round(sx(EXT.x1) * dpr)), py0 = Math.max(0, Math.round(sy(EXT.y1) * dpr)), py1 = Math.min(cvA.height, Math.round(sy(EXT.y0) * dpr));
+      if (inside && px1 - px0 > 4 && py1 - py0 > 4) {
+        var cA = cvA.getContext('2d'), scan = function (x, y, w, h) { var d = cA.getImageData(x, y, w, h).data; for (var i = 0; i < d.length; i += 4) if (d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235) ink++; };
+        for (var k = 0; k < 12; k++) { scan(px0, Math.min(cvA.height - 1, Math.round(py0 + (py1 - py0) * (k + 0.5) / 12)), px1 - px0, 1); scan(Math.min(cvA.width - 1, Math.round(px0 + (px1 - px0) * (k + 0.5) / 12)), py0, 1, py1 - py0); }
+      }
+      // 「消えた」と数えるのは、図面の3割以上が画面に入っているはずなのに、線が1つも見つからないときだけ
+      var ow = Math.max(0, Math.min(r.x1, EXT.x1) - Math.max(r.x0, EXT.x0)), oh = Math.max(0, Math.min(r.y1, EXT.y1) - Math.max(r.y0, EXT.y0)), frac = ow * oh / ((EXT.x1 - EXT.x0) * (EXT.y1 - EXT.y0));
+      if (!ink && inside && frac >= 0.3) { stat.blank++; }
+      stat.ink = ink;
+    } catch (e) { }
+    hud();
+  }
+
+  // ---- ペンの層 ----
+  function sx(x) { return (x - V.x) * V.s; }
+  function sy(y) { return (V.y - y) * V.s; }
+  function wx(px) { return V.x + px / V.s; }
+  function wy(py) { return V.y - py / V.s; }
+  function strokePath(c, st) {
+    var p = st.p; if (p.length < 2) { if (p.length) { c.beginPath(); c.arc(sx(p[0][0]), sy(p[0][1]), st.w / 2, 0, 6.3); c.fillStyle = st.c; c.fill(); } return; }
+    c.beginPath(); c.moveTo(sx(p[0][0]), sy(p[0][1]));
+    for (var i = 1; i < p.length - 1; i++) { var mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; c.quadraticCurveTo(sx(p[i][0]), sy(p[i][1]), sx(mx), sy(my)); }
+    c.lineTo(sx(p[p.length - 1][0]), sy(p[p.length - 1][1]));
+    c.strokeStyle = st.c; c.lineWidth = st.w; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();
+  }
+  function drawInk() {
+    ctxB.setTransform(dpr, 0, 0, dpr, 0, 0); ctxB.clearRect(0, 0, CW, CH);
+    for (var i = 0; i < strokes.length; i++) strokePath(ctxB, strokes[i]);
+    if (cur) strokePath(ctxB, cur);
+  }
+  function eraseAt(px, py) {
+    var X = wx(px), Y = wy(py), r = 14 / V.s, hit = -1;
+    for (var i = strokes.length - 1; i >= 0 && hit < 0; i--) { var p = strokes[i].p; for (var j = 0; j < p.length; j++) if (Math.abs(p[j][0] - X) < r && Math.abs(p[j][1] - Y) < r) { hit = i; break; } }
+    if (hit >= 0) { strokes.splice(hit, 1); drawInk(); hud(); }
+  }
+
+  // ---- 指・ペン・マウス ----
+  var pts = {}, pinch = null, drawing = false, panId = null, panLast = null;
+  function pos(e) { var r = wrap.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function draws(e) { return e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0 && tool !== 'hand') || (e.pointerType === 'touch' && fingerDraw && tool !== 'hand'); }
+  wrap.addEventListener('pointerdown', function (e) {
+    if (!dxf) return; e.preventDefault(); try { wrap.setPointerCapture(e.pointerId); } catch (x) { }
+    var p = pos(e);
+    if (draws(e) && !pinch) {
+      if (tool === 'eraser') { drawing = 'erase'; eraseAt(p[0], p[1]); return; }
+      drawing = true; cur = { c: color, w: e.pointerType === 'pen' ? 2.2 : 2.2, p: [[wx(p[0]), wy(p[1])]] }; return;
+    }
+    pts[e.pointerId] = p; var ids = Object.keys(pts);
+    if (ids.length === 1) { panId = e.pointerId; panLast = p; gesture = true; invalidate(); }
+    else if (ids.length === 2) { if (drawing === true) { cur = null; drawing = false; drawInk(); } var a = pts[ids[0]], b = pts[ids[1]]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2 }; gesture = true; invalidate(); }
+  });
+  wrap.addEventListener('pointermove', function (e) {
+    if (!dxf) return; var p = pos(e);
+    if (drawing === true && cur) {
+      var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; if (!evs.length) evs = [e];
+      ctxB.setTransform(dpr, 0, 0, dpr, 0, 0); ctxB.strokeStyle = cur.c; ctxB.lineWidth = cur.w; ctxB.lineCap = 'round'; ctxB.beginPath();
+      var last = cur.p[cur.p.length - 1]; ctxB.moveTo(sx(last[0]), sy(last[1]));
+      for (var i = 0; i < evs.length; i++) { var q = pos(evs[i]); cur.p.push([wx(q[0]), wy(q[1])]); ctxB.lineTo(q[0], q[1]); }
+      ctxB.stroke(); return;       // 書いている間は、足した分だけを描く(全部は描き直さない)
+    }
+    if (drawing === 'erase') { eraseAt(p[0], p[1]); return; }
+    if (!(e.pointerId in pts)) return;
+    pts[e.pointerId] = p; var ids = Object.keys(pts);
+    if (pinch && ids.length >= 2) {
+      var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]), cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;
+      zoomAt(pinch.cx, pinch.cy, d / (pinch.d || 1)); V.x -= (cx - pinch.cx) / V.s; V.y += (cy - pinch.cy) / V.s;
+      pinch.d = d; pinch.cx = cx; pinch.cy = cy; invalidate();
+    } else if (panId === e.pointerId && panLast) { V.x -= (p[0] - panLast[0]) / V.s; V.y += (p[1] - panLast[1]) / V.s; panLast = p; invalidate(); }
+  });
+  function up(e) {
+    if (drawing === true && cur) { if (cur.p.length) strokes.push(cur); cur = null; drawing = false; drawInk(); hud(); return; }
+    if (drawing === 'erase') { drawing = false; return; }
+    delete pts[e.pointerId]; var ids = Object.keys(pts);
+    if (ids.length < 2) pinch = null;
+    if (ids.length === 1) { panId = +ids[0]; panLast = pts[ids[0]]; }
+    if (!ids.length) { panId = null; panLast = null; gesture = false; invalidate(); }
+  }
+  wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
+  function zoomAt(px, py, k) {
+    var X = wx(px), Y = wy(py), s = Math.max(1e-6, Math.min(1e6, V.s * k));
+    if (EXT) { var fs = Math.min(CW, CH) / Math.max(EXT.x1 - EXT.x0, EXT.y1 - EXT.y0); s = Math.max(fs / 8, Math.min(s, fs * 400)); }   // 引きすぎ・寄りすぎを止める
+    V.s = s; V.x = X - px / s; V.y = Y + py / s;
+  }
+  var wheelT = 0;
+  wrap.addEventListener('wheel', function (e) { if (!dxf) return; e.preventDefault(); var p = pos(e); zoomAt(p[0], p[1], Math.exp(-e.deltaY * 0.0015)); gesture = true; invalidate(); clearTimeout(wheelT); wheelT = setTimeout(function () { gesture = false; invalidate(); }, 140); }, { passive: false });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
+  document.addEventListener('touchmove', function (e) { if (e.target.closest && e.target.closest('#wrap')) e.preventDefault(); }, { passive: false });
+  document.addEventListener('dblclick', function (e) { e.preventDefault(); });
+
+  // ---- 図面を開く ----
+  function fit() {
+    var w = EXT.x1 - EXT.x0, h = EXT.y1 - EXT.y0; V.s = Math.min(CW / (w * 1.06), CH / (h * 1.06));
+    V.x = (EXT.x0 + EXT.x1) / 2 - CW / 2 / V.s; V.y = (EXT.y0 + EXT.y1) / 2 + CH / 2 / V.s;
+  }
+  function openText(text, name) {
+    var t0 = performance.now();
+    try { dxf = DREND.parse(text); EXT = DREND.extents(dxf); } catch (e) { note('この図面は読めませんでした: ' + e.message); return; }
+    if (!EXT || !(EXT.x1 > EXT.x0)) { note('図面の中身が見つかりませんでした'); dxf = null; return; }
+    nEnt = (dxf.ents || []).length; strokes = []; cur = null; stat = { last: 0, avg: 0, n: 0, max: 0, blank: 0, renders: 0, frames: 0, fps: 0 };
+    $('start').style.display = 'none'; $('bar').style.display = ''; $('hud').style.display = '';
+    resize(); fit(); renderNow(); drawInk(); settle();
+    note((name || '図面') + ' を開きました(読むのに ' + Math.round(performance.now() - t0) + ' ミリ秒)');
+  }
+  function decode(buf) { var u8 = new Uint8Array(buf); try { return new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch (e) { return new TextDecoder('shift_jis').decode(u8); } }
+  $('file').addEventListener('change', function () { var f = this.files[0]; if (!f) return; f.arrayBuffer().then(function (b) { openText(decode(b), f.name); }); this.value = ''; });
+  // 見本(架空の橋)。重い見本は、線2万本と文字2千個を並べただけのもの(速さを見るため)
+  function heavy() {
+    var L = ['0', 'SECTION', '2', 'ENTITIES'], n = 0, add = function () { for (var i = 0; i < arguments.length; i++) L.push(String(arguments[i])); };
+    for (var gy = 0; gy < 100; gy++) for (var gx = 0; gx < 100; gx++) {
+      var x = gx * 1000, y = gy * 700, k = (gx * 7 + gy * 13) % 5;
+      add(0, 'LINE', 8, '0', 62, k === 0 ? 1 : 7, 10, x, 20, y, 11, x + 900, 21, y + (k - 2) * 120);
+      add(0, 'LINE', 8, '0', 62, 7, 10, x, 20, y, 11, x + (k - 2) * 90, 21, y + 600); n += 2;
+      if ((gx + gy * 3) % 5 === 0) add(0, 'MTEXT', 8, '0', 62, k === 1 ? 1 : 7, 10, x + 60, 20, y + 400, 40, 120, 71, 1, 1, 'Mg0' + (gx % 9 + 1) + '0' + (gy % 9 + 1) + '\\P⑥ひびわれ-c 写真-' + (gx + gy));
+    }
+    add(0, 'ENDSEC', 0, 'EOF'); return L.join('\n');
+  }
+  $('bsample').onclick = function () { openText(window.SAMPLE_DXF, '見本(小さい図面)'); };
+  $('bheavy').onclick = function () { openText(heavy(), '重い見本(線2万本)'); };
+  $('bopen').onclick = function () { $('file').click(); };
+  $('bopen2').onclick = function () { $('file').click(); };
+
+  // ---- 道具 ----
+  function setTool(t) { tool = t; ['pen', 'eraser', 'hand'].forEach(function (k) { $('t_' + k).classList.toggle('on', k === t); }); }
+  $('t_pen').onclick = function () { setTool('pen'); }; $('t_eraser').onclick = function () { setTool('eraser'); }; $('t_hand').onclick = function () { setTool('hand'); };
+  [].forEach.call(document.querySelectorAll('[data-col]'), function (b) { b.onclick = function () { color = b.getAttribute('data-col'); setTool('pen'); [].forEach.call(document.querySelectorAll('[data-col]'), function (x) { x.classList.toggle('on', x === b); }); }; });
+  $('bfit').onclick = function () { fit(); invalidate(); };
+  $('bundo').onclick = function () { strokes.pop(); drawInk(); hud(); };
+  $('bclear').onclick = function () { strokes = []; drawInk(); hud(); };
+  $('bfinger').onclick = function () { fingerDraw = !fingerDraw; this.classList.toggle('on', fingerDraw); this.textContent = fingerDraw ? '指でも書く:入' : '指でも書く:切'; };
+  $('bhome').onclick = function () { dxf = null; $('start').style.display = ''; $('bar').style.display = 'none'; $('hud').style.display = 'none'; ctxA.clearRect(0, 0, cvA.width, cvA.height); ctxB.clearRect(0, 0, cvB.width, cvB.height); };
+
+  var noteT = 0;
+  function note(t) { var n = $('note'); n.textContent = t; n.style.opacity = '1'; clearTimeout(noteT); noteT = setTimeout(function () { n.style.opacity = '0'; }, 3500); }
+  var fpsT = performance.now(), fpsN = 0;
+  setInterval(function () { var now = performance.now(); stat.fps = Math.round((stat.frames - fpsN) * 1000 / (now - fpsT)); fpsN = stat.frames; fpsT = now; if (dxf) hud(); }, 1000);
+  function hud() {
+    $('hud').innerHTML = '<b>' + VERSION + '</b>　図形 ' + nEnt + '　描き直し 今 <b>' + Math.round(stat.last) + '</b>・平均 ' + Math.round(stat.avg) + '・最大 ' + Math.round(stat.max) + ' ミリ秒(' + stat.renders + '回)　絵の大きさ ' + cvA.width + '×' + cvA.height + '×3枚　書いた線 ' + strokes.length +
+      '　<span class="' + (stat.blank ? 'bad' : 'ok') + '">消えた回数 ' + stat.blank + '</span>';
+  }
+  $('ver').textContent = VERSION;
+  window.__t = { V: V, stat: function () { return stat; }, strokes: function () { return strokes.length; }, open: openText, heavy: heavy, canvases: function () { return [cvA.width, cvA.height, document.querySelectorAll('canvas').length]; }, transform: function () { return cvA.style.transform; }, fit: function () { fit(); invalidate(); } };
+  resize();
+})();
+
+</script>
+</body>
+</html>
