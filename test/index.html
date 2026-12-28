@@ -35,12 +35,26 @@ button:disabled{opacity:.4}
 .it{border-top:1px solid #e3e8f0;padding:7px 0 3px}.it .nm{font-size:14px;font-weight:700;margin-bottom:5px}
 .grades{display:flex;gap:6px}.grades button{flex:1;min-height:46px;font-size:17px;padding:0}
 .grades .gk{background:#1c6b3a;border-color:#1c6b3a;color:#fff}.grades .gr{background:#e00000;border-color:#e00000;color:#fff}.grades .gb{background:#1257d6;border-color:#1257d6;color:#fff}
+.hin{max-width:920px;margin:0 auto}.htop{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+#crumb{font-size:16px;margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#crumb b{font-size:18px}.lnk{border:none;background:none;padding:0 4px;color:#2a6bbf;text-decoration:underline;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:16px}
+.jcard{display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:left;padding:16px;min-height:160px;border-radius:14px;color:#16202e}.jcard .jn{font-size:17px}.jcard .kd{align-self:flex-start}.js{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;font-weight:500;font-size:14px}.js em{font-style:normal;font-size:27px;font-weight:700;color:#2a6bbf}.jo,.okt{color:#1c6b3a;font-size:12.5px}
+.bar{display:block;height:6px;background:#e3e8f0;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#1c8a47}
+.jnew{border-style:dashed;align-items:center;justify-content:center;color:#2a6bbf;font-weight:500}.plus{font-size:32px;line-height:1}
+.kd{font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:#e6eefb;color:#16467f}.kd_saitama{background:#e4f4e9;color:#1c6b3a}.kd_ibaraki{background:#fdeed3;color:#96580a}.kd_r77{background:#efe7fa;color:#5b3a94}
+.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#home .lh h2{margin:0}
+select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;border-radius:10px;padding:0 10px;background:#fff;color:#16202e}
+.rd{margin:12px 0 4px;font-size:14px}.rd summary{min-height:32px}.rt{border-collapse:collapse;font-size:13.5px;margin:6px 0;width:100%}.rt th,.rt td{border:1px solid #d9dfe9;padding:6px 9px;text-align:left;font-weight:400}.rt th{white-space:nowrap;background:#f4f6fa;width:5em}.rt i{font-style:normal;font-weight:700}.rt .r{color:#e00000}.rt .b{color:#1257d6}
+#dlg{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:20;overflow:auto;padding:calc(30px + env(safe-area-inset-top)) 16px 30px;box-sizing:border-box}.dbox{background:#fff;border-radius:16px;max-width:520px;margin:0 auto;padding:20px 22px}.dbox h2{margin:0 0 14px;font-size:18px}.dbox label{display:block;font-size:13.5px;margin-bottom:12px;color:#34405a}.dbox input,.dbox select{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:16px;min-height:46px;border:1px solid #cfd6e2;border-radius:10px;padding:0 10px;color:#16202e;-webkit-user-select:text;user-select:text}.dbox .row{display:flex;gap:10px;margin-top:14px}.dbox .end{justify-content:flex-end}.del,.msg{color:#b42318}.msg{font-size:13.5px;margin:6px 0 0}
+#wrule{font-size:11.5px;background:#eef1f5;border-radius:12px;padding:1px 8px;color:#51607a}#panel{max-height:calc(100% - 130px);overflow:auto;-webkit-overflow-scrolling:touch}.st_size{background:#dff3e6;color:#1c6b3a}
+.szrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 2px}.szb{display:flex;gap:4px;flex:none}.mini.on{background:#16467f;color:#fff}.szn b{color:#e00000}.szv{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:8px 0;font-size:16px}.szv button{min-width:50px;padding:0 8px;font-size:17px;color:#16202e}.szv button.on{background:#fff6dc;border:2px solid #e0a000;color:#16202e}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.pad button{font-size:18px}.pad button:last-child{font-size:13px}.szok{width:100%;margin-top:6px}
 #home{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;z-index:7;background:#eef1f5;padding:calc(20px + env(safe-area-inset-top)) 16px 40px;box-sizing:border-box}
-#home .card{background:#fff;border:1px solid #d5dbe5;border-radius:16px;padding:20px 22px;max-width:640px;margin:0 auto 14px;box-shadow:0 4px 18px rgba(20,40,80,.08)}
+#home .card{background:#fff;border:1px solid #d5dbe5;border-radius:16px;padding:20px 22px;margin:0 0 14px;box-shadow:0 4px 18px rgba(20,40,80,.08)}
 #home h1{margin:0 0 4px;font-size:22px}#home h2{margin:0 0 10px;font-size:15px}
 #home p{margin:6px 0 12px;font-size:14px;line-height:1.7;color:#34405a}
 #home .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.rec{display:flex;gap:8px;margin-bottom:8px}.rec .open{flex:1;text-align:left;min-height:58px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;gap:2px}.rec .open b{font-size:15.5px;color:#16202e}.rec .open span{font-size:12px;color:#51607a;font-weight:400}.rec .del{color:#b42318;font-size:12.5px;font-weight:500}
+.rec{display:flex;gap:8px;margin-bottom:8px}.rec .open{flex:1;text-align:left;min-height:60px;padding:8px 12px;display:flex;align-items:center;gap:12px;min-width:0;color:#16202e}.no{color:#51607a;font-weight:500;min-width:1.4em;text-align:right}.bn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}.pg{width:150px;flex:none}.rec .mini{min-height:44px}
 #home input{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;border-radius:10px;padding:0 10px;width:90px;box-sizing:border-box;-webkit-user-select:text;user-select:text}
 #home label{font-size:13.5px;color:#34405a;display:flex;align-items:center;gap:6px}
 </style>
@@ -64,21 +78,19 @@ button:disabled{opacity:.4}
 <button id="bout">DXF書き出し</button>
 </div>
 <div id="panel" style="display:none"></div>
-<div id="foot"><span><b id="wname"></b>　<span id="prog"></span></span><span id="hud"></span><span id="saved"></span></div>
+<div id="foot"><span><b id="wname"></b> <span id="wrule"></span>　<span id="prog"></span></span><span id="hud"></span><span id="saved"></span></div>
 </div>
 <div id="note"></div>
-<div id="home">
-<div class="card">
-<h1>野帳2 <span id="ver" class="small"></span></h1>
-<p>前回の損傷図を開いて、旗揚げを押して「前回と同じ・程度・補修済み」を選び、ペンで書き足して、DXFで持ち帰ります。図面と書き込みはこのiPadの中だけに残り、どこにも送りません。</p>
-<div class="row"><button id="bopen" class="pri" style="flex:1 1 200px;min-height:54px">損傷図(DXF)を開く</button><button id="bsample" style="flex:1 1 160px;min-height:54px">見本(架空の橋)で試す</button></div>
-</div>
-<div class="card"><h2>このiPadにある橋</h2><div id="list"></div></div>
+<div id="home"><div class="hin">
+<div class="htop"><h1>野帳 <span id="ver" class="small"></span></h1><span class="small">データはこのiPadの中だけに残り、どこにも送りません</span></div>
+<div id="crumb"></div>
+<div id="list"></div>
 <div class="card"><h2>写真ID</h2>
 <div class="row"><label>撮影者の記号 <input id="who" placeholder="例 K" autocapitalize="characters" autocomplete="off"></label><label>次の番号 <input id="nextno" type="number" inputmode="numeric" min="1"></label><span class="small">次に付く写真ID:<b id="idprev" style="font-size:15px;color:#16202e"></b></span></div>
 <p class="small" style="margin-top:10px">写真IDは「月日+記号+3けたの番号」。旗揚げで「撮った」「前回と同じ」などを押すたびに、次の番号が付きます。</p>
 </div>
-</div>
+</div></div>
+<div id="dlg" style="display:none"></div>
 <input type="file" id="file" accept=".dxf,.DXF,application/dxf,application/octet-stream,text/plain" style="display:none">
 <script>
 const CONFIG = {
@@ -2981,11 +2993,25 @@ const DOUT = (function () {
 //   書き込みの中身は「文字」ではなく「何をしたか」で持つ(旗揚げごとに 今回の程度・写真ID)。文字は見せるとき・書き出すときに作る。
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作6';
+  var VERSION = '野帳2 試作7';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
   var STROKE_LAYER = { r: { name: '野帳_損傷', color: 1 }, b: { name: '野帳_補修', color: 5 }, k: { name: '野帳_メモ', color: 7, noPlot: true } };
+
+  // ================= 業務の種類(調書作成システムと同じ並び)と、旗揚げの色の決まり =================
+  var KINDS = [['mlit', '国交省(直轄)'], ['r77', '77条様式(様式1〜3)'], ['saitama', '埼玉県様式'], ['ibaraki', '茨城県様式']];
+  var RULES = {
+    mlit: ['国交省の色', [['進行', '矢印から先だけ<i class="r">赤</i>。部材名・引出線は黒のまま。損傷の記号は<i class="r">赤</i>'], ['補修済み', '旗揚げの全文・引出線・記号が<i class="b">青</i>'], ['変わらず', '全部黒']]],
+    sai: ['埼玉県の色', [['進行', '矢印の手前(前回分)は<i class="b">青</i>、矢印から先と引出線は<i class="r">赤</i>'], ['補修済み', '手前は<i class="b">青</i>、先は<i class="r">赤で「→a(補修済み)」</i>。引出線は図面のまま'], ['変わらず', '全文<i class="b">青</i>・矢印なし。損傷の記号は図面の色のまま']]],
+    all: ['全文に色を付ける', [['進行', '旗揚げの全文・引出線・記号が<i class="r">赤</i>'], ['補修済み', '旗揚げの全文・引出線・記号が<i class="b">青</i>'], ['変わらず', '全部黒']]]
+  };
+  var JOBS = [];   // {id, name, k: 業務の種類, c: 色の決まり(空なら種類に合わせる)}
+  function kindName(k) { var x = KINDS.filter(function (y) { return y[0] === k; })[0]; return x ? x[1] : ''; }
+  function autoRule(k) { return k === 'mlit' ? 'mlit' : k === 'saitama' ? 'sai' : 'all'; }
+  function jobOf(id) { return JOBS.filter(function (j) { return j.id === id; })[0] || null; }
+  function ruleOfJob(j) { return j ? (RULES[j.c] ? j.c : autoRule(j.k)) : 'mlit'; }
+  function RULE() { return P ? ruleOfJob(jobOf(P.rec.job)) : 'mlit'; }
 
   // ================= 設定(このiPadに覚える) =================
   var SET = { who: '', next: 1, date: '' };
@@ -3025,24 +3051,53 @@ const DOUT = (function () {
     return { head: m[1], last: Z2H(m[3] || m[2]), rest: m[4] };
   }
   var isPhotoLine = function (t) { return /^\s*写真/.test(t); };
-  // 旗揚げ f と、その書き込み e(なければ元のまま)から、見せる行を作る。{t, c, rf}(rf から後ろは赤)
-  function linesFor(f, e) {
+  // 寸法([ ] の中)の場所。損傷の行 i か、その続きの行(次の損傷・部材名・写真の行の手前まで)
+  var SIZE_RE = /[\[［][^\]］]*[\]］]/;
+  function sizeOf(raw, i) {
+    for (var k = i; k < raw.length; k++) {
+      var t = raw[k];
+      if (k > i && (/^\s*[①-⑳㉑-㉟]/.test(t) || parseLine(t) || isPhotoLine(t) || (!/^\s*[\[［<＜(（]/.test(t) && /[A-Za-z]{2}\d{2,4}/.test(t)))) break;
+      var m = SIZE_RE.exec(t); if (m) return { line: k, text: m[0] };
+    }
+    return null;
+  }
+  // ひびわれの(幅・間隔)の区分は、程度が変わったら合わせる(b=小小・c=中小・d=大小・e=大大)
+  var CRK = { b: '小小', c: '中小', d: '大小', e: '大大' };
+  // 旗揚げ f と、その書き込み e(なければ元のまま)から、見せる行を作る。{t: 文字, runs: [{t, c}]}(c: k 黒・r 赤・b 青)
+  function linesFor(f, e, rule) {
+    rule = rule || RULE();
     var raw = f.raw.split('\n'), oc = f.lineColors || [], N2C = { red: 'r', blue: 'b', black: 'k' };
-    if (!e || !e.g) return raw.map(function (t, i) { return { t: t, c: N2C[oc[i]] || 'k' }; });
-    // 損傷が全部おなじ結果なら、全文(部材名・写真の行も)をその色にする。
-    // 結果が混ざっているときは、変わった損傷の矢印から先だけ色(進行=赤、補修=青)。rf から後ろが rc の色:調書作成システムは赤=進行・青=補修と読むので、変わっていない損傷まで塗ると読みまちがえる
-    var res = raw.map(function (t, i) { var p = i ? parseLine(t) : null; if (!p) return null; var n = e.g[i]; return !n ? '?' : n > p.last ? 'r' : n < p.last ? 'b' : 'k'; });
-    var set = res.filter(Boolean), whole = set.length && set[0] !== '?' && set.every(function (x) { return x === set[0]; }) ? set[0] : null, last = 'k';
+    var line = function (runs) { runs = runs.filter(function (r) { return r.t; }); return { t: runs.map(function (r) { return r.t; }).join(''), runs: runs }; };
+    var own = function (i) { return N2C[oc[i]] || 'k'; };
+    if (!e || !e.g) return raw.map(function (t, i) { return line([{ t: t, c: own(i) }]); });
+    var D = {}, sz = {}, set = [];
+    raw.forEach(function (t, i) {
+      var p = i ? parseLine(t) : null; if (!p) return;
+      var n = e.g[i], d = D[i] = { p: p, now: n, res: !n ? '?' : n > p.last ? 'r' : n < p.last ? 'b' : 'k' };
+      set.push(d.res);
+      var v = e.v && e.v[i]; if (!v || !n || n === 'a') return;
+      var o = sizeOf(raw, i);
+      if (!o) d.add = v; else if (o.text !== v) sz[o.line] = { from: o.text, to: v };
+    });
+    // 全部おなじ結果のときに、全文(部材名・写真の行も)をその色にするか。混ざっているときは、変わった損傷の矢印から先だけ
+    //   調書作成システムは赤=進行・青=補修と読むので、変わっていない損傷まで塗らない
+    var whole = set.length && set[0] !== '?' && set.every(function (x) { return x === set[0]; }) ? set[0] : null;
+    if (rule === 'sai' || (rule === 'mlit' && whole === 'r')) whole = null;
+    var base = whole || (rule === 'sai' ? 'b' : 'k');
+    // 寸法が変わった所は、赤で新しい値に
+    var paint = function (t, c, i) {
+      var q = sz[i], at = q ? t.indexOf(q.from) : -1; if (at < 0) return [{ t: t, c: c }];
+      return [{ t: t.slice(0, at), c: c }, { t: q.to, c: 'r' }, { t: t.slice(at + q.from.length), c: c }];
+    };
     return raw.map(function (t, i) {
-      var p = res[i] ? parseLine(t) : null, now = e.g[i];
-      if (p && now && !whole) {
-        last = 'k'; var head = p.head + p.last, o = { t: head + '→' + now + p.rest, c: 'k' };
-        if (res[i] !== 'k') { o.rf = head.length; o.rc = res[i]; }
-        return o;
-      }
-      if (p) last = N2C[oc[i]] || 'k';
-      else if (/[A-Za-z]{2}\d{4}/.test(t) || isPhotoLine(t)) last = 'k';   // 部材名の行・写真の行
-      return { t: p && now ? p.head + p.last + '→' + now + p.rest : t, c: whole || last };
+      var d = D[i]; if (!d) return line(paint(t, base, i));
+      if (!d.now) return line([{ t: t, c: own(i) }]);
+      var p = d.p, rest = p.rest, before = p.head + p.last, c2 = whole || (d.res === 'k' ? base : rule === 'sai' ? 'r' : d.res), tail;
+      if (rule === 'sai' && d.now === 'a' && d.res === 'b') return line([{ t: before, c: base }, { t: '→a(補修済み)', c: 'r' }]);
+      if (d.res !== 'k' && CRK[d.now] && /^\s*⑥/.test(p.head)) rest = rest.replace(/^(\s*[(（])[大中小][大小]([)）])/, '$1' + CRK[d.now] + '$2');
+      if (d.add) { var at = rest.search(/[<＜]/); if (at < 0) at = rest.length; tail = [{ t: rest.slice(0, at), c: c2 }, { t: d.add, c: 'r' }, { t: rest.slice(at), c: c2 }]; }
+      else tail = paint(rest, c2, i);
+      return line([{ t: before, c: base }, { t: rule === 'sai' && d.res === 'k' ? '' : '→' + d.now, c: c2 }].concat(tail));
     });
   }
   function statusOf(f, e) {
@@ -3051,14 +3106,14 @@ const DOUT = (function () {
     raw.forEach(function (t, i) { var p = parseLine(t); if (!p) return; any = true; var n = e.g[i]; if (!n) { all = false; return; } if (n > p.last) prog = true; else if (n < p.last) rep = true; });
     if (!any) return (e.ids && e.ids.length) ? 'same' : '';
     if (!all) return 'part';
-    return prog ? 'prog' : rep ? 'rep' : 'same';
+    return prog ? 'prog' : rep ? 'rep' : e.v ? 'size' : 'same';
   }
 
   // 旗揚げの文字(マルチテキストの中身)。画面に描くときも、DXFに書くときも同じものを使う
   function mtextEsc(t) { return String(t).replace(/\\/g, '＼').replace(/[{}]/g, function (c) { return '\\' + c; }); }
   function flagMtext(f, e) {
     var ACI = { k: 7, r: 1, b: 5 };
-    return linesFor(f, e).map(function (l) { var w = function (t, c) { return t ? '{\\C' + (ACI[c] || 7) + ';' + mtextEsc(t) + '}' : ''; }; return l.rf != null ? w(l.t.slice(0, l.rf), l.c) + w(l.t.slice(l.rf), l.rc) : w(l.t, l.c); }).join('\\P');
+    return linesFor(f, e).map(function (l) { return l.runs.map(function (r) { return '{\\C' + (ACI[r.c] || 7) + ';' + mtextEsc(r.t) + '}'; }).join(''); }).join('\\P');
   }
   // 画面の図面の文字を、今回の結果に差しかえる(元の文字は覚えておいて、元に戻せる)。こうすると文字の位置も大きさも図面のままで、引出線とずれない
   function applyTexts() {
@@ -3095,6 +3150,7 @@ const DOUT = (function () {
   }
   function openRec(rec, buf) {
     var pr;
+    CONFIG.colorScheme = ruleOfJob(jobOf(rec.job)) === 'sai' ? 'saitama' : '';   // 図面の色の読み方(埼玉県は 赤=今回分・青=前回分)
     try { pr = prepare(buf); } catch (e) { toast('この図面は読めませんでした: ' + e.message, 5000); return false; }
     var dxf = DREND.parse(pr.text), ext = DREND.extents(dxf);
     if (!ext || !(ext.x1 > ext.x0)) { toast('図面の中身が見つかりませんでした', 4000); return false; }
@@ -3103,30 +3159,38 @@ const DOUT = (function () {
     hist = [JSON.stringify(rec.edits)]; hpos = 0;
     P.byLi = {}; dxf.ents.forEach(function (d) { if (d.li != null) P.byLi[d.li] = d; });
     applyTexts();
+    P.ov0 = null; try { P.ov0 = calcColors(null); } catch (e) { }   // 何も押していないときの色(書き出しで、変わった線だけ書きかえるため)
     ovSig = null; updateColors(true);
-    P.ov0 = null; try { var fi0 = DREND.flagInfo(P.flags); P.ov0 = DREND.damageColors(dxf, fi0.flags, fi0.layers); } catch (e) { }   // 何も押していないときの色(書き出しで、変わった線だけ書きかえるため)
     $('home').style.display = 'none'; $('work').style.display = '';
-    $('wname').textContent = rec.name;
+    var jb = jobOf(rec.job); $('wname').textContent = (jb ? jb.name + ' › ' : '') + rec.name; $('wrule').textContent = RULES[RULE()][0];
     stat = { last: 0, avg: 0, n: 0, max: 0, blank: 0, renders: 0 };
     resize(); fit(); renderNow(); drawInk(); hud(); hidePanel();
     return true;
   }
-  // 引出線と、矢印の先の損傷の記号の色(進行・新規=赤、補修=青、進行なし=黒)。調書作成システムの損傷図と同じ決まり
-  function flagsForColor() {
-    return P.flags.map(function (f) {
-      var e = P.rec.edits.flags[f.key]; if (!e || !e.g) return f;
-      var items = [];
-      linesFor(f, e).forEach(function (l, i) { if (!parseLine(f.raw.split('\n')[i] || '')) return; items.push({ name: /^\s*NON/.test(l.t) ? 'NON' : 'x', color: { r: 'red', b: 'blue' }[l.rc || l.c] || 'black', prev: 'x' }); });
-      return { src: f.src, x: f.x, y: f.y, h: f.h, hEff: f.hEff, layer: f.layer, raw: f.raw, blk: { groups: [{ items: items }] } };
-    });
+  // 引出線と、矢印の先の損傷の記号の色。まだ押していない旗揚げは null(図面の色のまま)
+  function lineColors(f, e) {
+    if (!e || !e.g) return [null, null];
+    var R = false, B = false, rule = RULE(), RED = '#e00000', BLUE = '#0000e0', BLACK = '#000000';
+    f.raw.split('\n').forEach(function (t, i) { var p = i ? parseLine(t) : null, n = e.g[i]; if (!p || !n) return; if (n > p.last) R = true; else if (n < p.last) B = true; });
+    if (rule === 'sai') return [R ? RED : null, null];
+    var c = R ? RED : B ? BLUE : BLACK;
+    return [rule === 'mlit' && R ? BLACK : c, c];
+  }
+  function calcColors(edits) {
+    var fi = DREND.flagInfo(P.flags);
+    fi.flags.forEach(function (x, k) { var c = edits ? lineColors(P.flags[k], edits[P.flags[k].key]) : [null, null]; x.leader = x.color = c[0]; x.sym = c[1]; });
+    return DREND.damageColors(P.dxf, fi.flags, fi.layers);
   }
   var ovSig = null;
-  function colorSig() { var E = P.rec.edits.flags; return P.flags.map(function (f) { var e = E[f.key]; return e && e.g ? f.key + ':' + linesFor(f, e).map(function (l) { return l.rc || l.c; }).join('') : ''; }).filter(Boolean).join('|'); }
+  function colorSig() { var E = P.rec.edits.flags; return P.flags.map(function (f) { var c = lineColors(f, E[f.key]); return c[0] || c[1] ? f.key + ':' + c : ''; }).filter(Boolean).join('|'); }
   function updateColors(force) {
     if (!P) return false;
     var sig = colorSig(); if (!force && sig === ovSig) return false;
     var t0 = performance.now();
-    try { var fi = DREND.flagInfo(flagsForColor()); P.ov = DREND.damageColors(P.dxf, fi.flags, fi.layers); } catch (e) { P.ov = null; }
+    try {
+      P.ov = calcColors(P.rec.edits.flags);
+      if (RULE() === 'sai' && P.ov0) P.ov0.forEach(function (c, d) { if (c === '#000000' && P.ov.get(d) === c) P.ov.delete(d); });   // 埼玉県:凡例は図面の色のまま
+    } catch (e) { P.ov = null; }
     ovSig = sig; P.ovMs = performance.now() - t0; return true;
   }
   var saveT = 0, saving = false, dirtySave = false;
@@ -3140,11 +3204,11 @@ const DOUT = (function () {
   function saveNow() {
     if (!P || !dirtySave) return Promise.resolve();
     dirtySave = false; clearTimeout(saveT);
-    var r = P.rec, light = { id: r.id, name: r.name, edits: r.edits, shots: r.shots || [], updated: r.updated, created: r.created, nflags: P.flags.length, ndone: doneCount(), exportedAt: r.exportedAt || 0 };
+    var r = P.rec, light = { id: r.id, name: r.name, job: r.job || '', edits: r.edits, shots: r.shots || [], updated: r.updated, created: r.created, nflags: P.flags.length, ndone: doneCount(), exportedAt: r.exportedAt || 0 };
     if (memStore) { memStore[r.id] = { rec: light, buf: P.buf }; return Promise.resolve(); }
     return DB.put(light).then(function () { $('saved').textContent = '保存しました'; setTimeout(function () { $('saved').textContent = ''; }, 1200); }).catch(function (e) { $('saved').textContent = '保存できませんでした'; });
   }
-  function undo() { if (hpos > 0) { hpos--; P.rec.edits = JSON.parse(hist[hpos]); commit(true); if (P.sel) showPanel(P.sel); } }
+  function undo() { endSize(); if (hpos > 0) { hpos--; P.rec.edits = JSON.parse(hist[hpos]); commit(true); if (P.sel) showPanel(P.sel); } }
   function doneCount() { var n = 0; P.flags.forEach(function (f) { var s = statusOf(f, P.rec.edits.flags[f.key]); if (s && s !== 'part') n++; }); return n; }
   window.addEventListener('pagehide', function () { saveNow(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) saveNow(); });
@@ -3233,7 +3297,7 @@ const DOUT = (function () {
         lines.forEach(function (l) { wmax = Math.max(wmax, c.measureText(l.t).width + fs * 0.4); });
         f.raw.split('\n').forEach(function (t) { wmax = Math.max(wmax, c.measureText(t).width * 1.12 + fs * 0.4); });
         c.fillStyle = '#ffffff'; c.fillRect(x - fs * 0.25, y - 1, wmax + fs * 0.5, h + 2);
-        lines.forEach(function (l, i) { var yy = y + pitch * (i + 0.5), a = l.rf != null ? l.t.slice(0, l.rf) : l.t; c.fillStyle = COL[l.c] || COL.k; c.fillText(a, x, yy); if (l.rf != null) { var aw = c.measureText(a).width; c.fillStyle = COL[l.rc]; c.fillText(l.t.slice(l.rf), x + aw, yy); } });
+        lines.forEach(function (l, i) { var xx = x; l.runs.forEach(function (r) { c.fillStyle = COL[r.c] || COL.k; c.fillText(r.t, xx, y + pitch * (i + 0.5)); xx += c.measureText(r.t).width; }); });
       }
     }
     if (needId) {     // 写真IDの文字がもともとない旗揚げ:「写真-」の行の右に書く(書き出しでも同じ位置に足す)
@@ -3242,7 +3306,7 @@ const DOUT = (function () {
       if (fs2 >= 3.5) { c.font = fs2 + 'px ' + FONT; c.textBaseline = 'top'; c.fillStyle = COL.k; c.fillText(e.ids.join(','), sx(f.x + Math.min(25, Math.max(3, (k < L.length ? L[k].length : 3) + 2)) * hh), sy(f.y - k * hh * 1.667)); }
     }
     // 済みの印(左の縦線):進行なし=緑、進行=赤、補修=青、途中=橙
-    var mc = { same: '#1c8a47', prog: '#e00000', rep: '#1257d6', part: '#e08a00' }[st];
+    var mc = { same: '#1c8a47', size: '#1c8a47', prog: '#e00000', rep: '#1257d6', part: '#e08a00' }[st];
     if (mc) { var r = Math.max(5, Math.min(11, h * 0.11)); c.fillStyle = mc; c.beginPath(); c.arc(x - r - 4, y + r, r, 0, 6.2832); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = Math.max(1.2, r * 0.28); c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - r - 4 - r * 0.45, y + r); c.lineTo(x - r - 4 - r * 0.1, y + r + r * 0.38); c.lineTo(x - r - 4 + r * 0.5, y + r - r * 0.35); c.stroke(); }
     if (isSel) { c.strokeStyle = '#ffb300'; c.lineWidth = 2.5; c.strokeRect(x - 6, y - 4, w + 12, h + 8); }
   }
@@ -3340,9 +3404,54 @@ const DOUT = (function () {
     if (auto && !(e.ids && e.ids.length)) msg = '写真 ' + addPhoto(e) + ' を付けました';
     setEdit(f, e); if (msg) toast(msg, 2200);
   }
+  // ---- 寸法:変わらず / 変わった(数字を押して、小窓の数字ボタンで入れる) ----
+  var SZ = null;   // {i: 損傷の行, seps: [区切り], nums: [数字], k: いま入れている所, fresh: 次の数字で書きかえる, dirty}
+  function splitSize(t) { var o = { seps: [], nums: [] }; t.split(/(\d+(?:\.\d+)?)/).forEach(function (x, k) { (k % 2 ? o.nums : o.seps).push(x); }); return o; }
+  function joinSize(z) {
+    var o = '[', any = false;
+    z.nums.forEach(function (n, k) { n = n.replace(/\.$/, ''); if (!n) return; var sp = z.seps[k]; if (!any) sp = k ? sp.replace(/^[\/×,、]/, '') : sp.replace(/^[\[［]/, ''); o += sp + n; any = true; });
+    return any ? o + z.seps[z.seps.length - 1].replace(/[\]］]$/, '') + ']' : '';
+  }
+  function sizeHtml(f, i, e) {
+    if (e.g && e.g[i] === 'a') return '';
+    var o = sizeOf(f.raw.split('\n'), i), v = e.v && e.v[i], on = SZ && SZ.i === i;
+    var h = '<div class="szrow"><span class="small">寸法　' + (o ? '前回 <b>' + esc(o.text) + '</b>' : '前回の記入なし') + '</span><span class="szb"><button class="mini' + (!v && !on ? ' on' : '') + '" data-sz="keep:' + i + '">変わらず</button><button class="mini' + (v || on ? ' on' : '') + '" data-sz="edit:' + i + '">' + (o ? '変わった' : '入れる') + '</button></span></div>';
+    if (on) {
+      var more = SZ.k < SZ.nums.length - 1;
+      h += '<div class="szv">' + SZ.seps.map(function (q, k) { return '<span>' + esc(q) + '</span>' + (k < SZ.nums.length ? '<button data-sz="pick:' + k + '" class="' + (SZ.k === k ? 'on' : '') + '">' + (esc(SZ.nums[k]) || '　') + '</button>' : ''); }).join('') + '</div>' +
+        '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'].map(function (x) { return '<button data-sz="key:' + x + '">' + (x === 'del' ? '1字消す' : x) + '</button>'; }).join('') + '</div><button class="pri szok" data-sz="' + (more ? 'next' : 'ok') + '">' + (more ? '次の数字へ' : '決める') + '</button>';
+    } else if (v) h += '<div class="small szn">今回 <b>' + esc(v) + '</b></div>';
+    return h;
+  }
+  function sizeAct(f, act) {
+    var a = act.split(':'), raw = f.raw.split('\n'), copy = function () { return JSON.parse(JSON.stringify(editOf(f) || {})); }, e;
+    if (a[0] === 'keep') { SZ = null; e = copy(); if (e.v) { delete e.v[a[1]]; if (!Object.keys(e.v).length) delete e.v; return setEdit(f, e); } return showPanel(f); }
+    if (a[0] === 'edit') {
+      endSize(); e = copy(); var i = +a[1], o = sizeOf(raw, i), t = (e.v && e.v[i]) || (o && o.text), z = t && splitSize(t), hd = parseLine(raw[i]).head;
+      if (!z || !z.nums.length) z = /ひびわれ/.test(hd) ? { seps: ['[W=', '/L=', ']'], nums: ['', ''] } : /剥離/.test(hd) ? { seps: ['[', '×', '×', ']'], nums: ['', '', ''] } : { seps: ['[', '×', ']'], nums: ['', ''] };
+      SZ = { i: i, seps: z.seps, nums: z.nums, k: 0, fresh: true }; return showPanel(f);
+    }
+    if (!SZ) return;
+    if (a[0] === 'pick') { SZ.k = +a[1]; SZ.fresh = true; }
+    else if (a[0] === 'next') { SZ.k++; SZ.fresh = true; }
+    else if (a[0] === 'ok') endSize();
+    else if (a[0] === 'key') {
+      var c = SZ.fresh && a[1] !== 'del' ? '' : SZ.nums[SZ.k];
+      if (a[1] === 'del') c = c.slice(0, -1); else if (a[1] === '.') { if (c.indexOf('.') < 0) c = (c || '0') + '.'; } else if (c.length < 7) c = (c === '0' ? '' : c) + a[1];
+      SZ.nums[SZ.k] = c; SZ.fresh = false; SZ.dirty = true;
+      e = copy(); var v = joinSize(SZ), o2 = sizeOf(raw, SZ.i); e.v = e.v || {}; e.g = e.g || {};
+      if (v && !(o2 && o2.text === v)) { e.v[SZ.i] = v; if (!e.g[SZ.i]) e.g[SZ.i] = parseLine(raw[SZ.i]).last; } else delete e.v[SZ.i];   // 程度をまだ選んでいなければ「前回と同じ程度」
+      if (!Object.keys(e.v).length) delete e.v; if (!Object.keys(e.g).length) delete e.g;
+      P.rec.edits.flags[f.key] = e; commit(true);
+    }
+    showPanel(f);
+  }
+  // 数字を入れ終わったら、「1つ戻す」で まとめて1回で戻せるように区切る
+  function endSize() { var d = SZ && SZ.dirty; SZ = null; if (d) commit(); }
   function showPanel(f) {
+    if (P.sel !== f) endSize();
     P.sel = f; var e = editOf(f) || {}, items = gradeItems(f), ids = e.ids || [], st = statusOf(f, editOf(f));
-    var stLab = { same: '進行なし', prog: '進行あり', rep: '補修・軽くなった', part: '途中(程度が決まっていない損傷あり)' }[st] || 'まだ';
+    var stLab = { size: '寸法が変わった', same: '進行なし', prog: '進行あり', rep: '補修・軽くなった', part: '途中(程度が決まっていない損傷あり)' }[st] || 'まだ';
     var h = '<div class="ph"><b>' + esc(f.raw.split('\n')[0]) + '</b><span class="st st_' + (st || 'no') + '">' + stLab + '</span><button class="x" data-p="close" aria-label="閉じる">✕</button></div>';
     h += '<div class="prow"><button class="pri" data-p="photo">撮った　' + esc(nextPhotoId()) + '</button>' + (ids.length ? '<span class="ids">' + ids.map(esc).join(', ') + '</span><button class="mini" data-p="unphoto">最後の1枚を外す</button>' : '<span class="small">写真を撮ったあとに押す</span>') + '</div>';
     if (items.length) {
@@ -3350,13 +3459,13 @@ const DOUT = (function () {
       items.forEach(function (it) {
         var now = e.g && e.g[it.i];
         h += '<div class="it"><div class="nm">' + esc((it.p.head + '').replace(/[-－]\s*$/, '')) + '<span class="small">　前回 <b>' + it.p.last + '</b>' + (it.p.rest ? '　' + esc(it.p.rest) : '') + '</span></div><div class="grades">' +
-          ['a', 'b', 'c', 'd', 'e'].map(function (x) { return '<button data-pg="' + it.i + ':' + x + '" class="' + (now === x ? 'on ' + (x > it.p.last ? 'gr' : x < it.p.last ? 'gb' : 'gk') : '') + '">' + x + '</button>'; }).join('') + '</div></div>';
+          ['a', 'b', 'c', 'd', 'e'].map(function (x) { return '<button data-pg="' + it.i + ':' + x + '" class="' + (now === x ? 'on ' + (x > it.p.last ? 'gr' : x < it.p.last ? 'gb' : 'gk') : '') + '">' + x + '</button>'; }).join('') + '</div>' + sizeHtml(f, it.i, e) + '</div>';
       });
     } else h += '<div class="small" style="margin:6px 0">この旗揚げには、程度のついた損傷の行が見つかりませんでした(写真IDだけ付けられます)</div>';
     h += '<div class="prow end"><button class="mini" data-p="reset"' + (editOf(f) ? '' : ' disabled') + '>この旗揚げを元に戻す</button></div>';
-    $('panel').innerHTML = h; $('panel').style.display = ''; placePanel(); drawInk();
+    var pn = $('panel'), sc = P.shown === f ? pn.scrollTop : 0; pn.innerHTML = h; pn.style.display = ''; pn.scrollTop = sc; P.shown = f; if (SZ) { var okb = pn.querySelector('.szok'); if (okb) okb.scrollIntoView({ block: 'nearest' }); } placePanel(); drawInk();
   }
-  function hidePanel() { if (P) P.sel = null; $('panel').style.display = 'none'; if (P) drawInk(); }
+  function hidePanel() { if (P) { endSize(); P.sel = null; } $('panel').style.display = 'none'; if (P) drawInk(); }
   function placePanel() {
     var el = $('panel'); if (!P || !P.sel || el.style.display === 'none') return;
     var b = P.sel.box, x0 = sx(b.x0), x1 = sx(b.x1), y0 = sy(b.y1), pw = el.offsetWidth, ph = el.offsetHeight, top = 70, bot = CH - 44;
@@ -3365,7 +3474,9 @@ const DOUT = (function () {
   }
   $('panel').addEventListener('click', function (ev) {
     var t = ev.target.closest('button'); if (!t || !P || !P.sel) return; var f = P.sel, a = t.getAttribute('data-p'), pg = t.getAttribute('data-pg');
+    var szA = t.getAttribute('data-sz'); if (szA) return sizeAct(f, szA);
     if (a === 'close') return hidePanel();
+    endSize();
     if (a === 'photo') { var e = JSON.parse(JSON.stringify(editOf(f) || {})); addPhoto(e); return setEdit(f, e); }
     if (a === 'unphoto') { var e2 = JSON.parse(JSON.stringify(editOf(f) || {})); var id = (e2.ids || []).pop(); if (id && id === photoDate() + (SET.who || 'X') + String((SET.next || 1) - 1).padStart(3, '0')) { SET.next--; saveSet(); P.rec.shots = (P.rec.shots || []).filter(function (s) { return s.id !== id; }); } return setEdit(f, e2); }
     if (a === 'same') return applyAll(f, function (p) { return p.last; }, true);
@@ -3412,6 +3523,9 @@ const DOUT = (function () {
     P.ov.forEach(function (col, e) {
       if (e.li == null || /^(TEXT|MTEXT|ATTRIB|ATTDEF)$/.test(e.type) || !ACI[col]) return;
       if (P.ov0 && P.ov0.get(e) === col) return;
+      var own = e.color; if (own == null || own === 256 || own === 0) own = (P.dxf.layers[e.layer] || {}).color; own = Math.abs(own == null ? 7 : own);
+      var isR = own === 1 || (own >= 10 && own <= 19) || (own >= 240 && own <= 249), isB = own === 5 || (own >= 150 && own <= 179);
+      if (col === '#e00000' ? own === 1 : col === '#0000e0' ? own === 5 : !isR && !isB) return;   // もうその色なら書きかえない
       ch[e.li] = ACI[col]; n++;
     });
     if (!n) return { buf: buf, n: 0 };
@@ -3466,37 +3580,99 @@ const DOUT = (function () {
     $('prog').innerHTML = '旗揚げ <b>' + doneCount() + '</b> / ' + P.flags.length + ' 済　次の写真 <b>' + esc(nextPhotoId()) + '</b>';
     $('hud').textContent = VERSION + '　描き直し ' + Math.round(stat.last) + '・平均 ' + Math.round(stat.avg) + ' ミリ秒　線 ' + P.rec.edits.strokes.length + '　消えた回数 ' + stat.blank;
   }
-  function listRecs() { if (memStore) return Promise.resolve(Object.keys(memStore).map(function (k) { return memStore[k].rec; })); return DB.all().catch(function () { memStore = {}; return []; }); }
+  function rawRecs() { if (memStore) return Promise.resolve(Object.keys(memStore).map(function (k) { return memStore[k].rec; })); return DB.all().catch(function () { memStore = {}; return []; }); }
+  // 業務の一覧は、橋の入れ物の中に「__jobs」という1件で持つ
+  function listRecs() { return rawRecs().then(function (L) { var j = L.filter(function (r) { return r.id === '__jobs'; })[0]; if (j) JOBS = j.list || []; return L.filter(function (r) { return r.id !== '__jobs'; }); }); }
+  function saveJobs() { var r = { id: '__jobs', list: JOBS }; if (memStore) { memStore.__jobs = { rec: r }; return Promise.resolve(); } return DB.put(r); }
+  function putRec(r) { if (memStore) { memStore[r.id].rec = r; return Promise.resolve(); } return DB.put(r); }
+  var HV = null, SORT = 'last';   // HV: null=業務の一覧、業務の id、''=業務を決めていない野帳
+  function fmtD(t) { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function isOut(r) { return !!(r.exportedAt && r.exportedAt >= (r.updated || 0) - 2000); }
+  function tag(j) { return j ? '<span class="kd kd_' + esc(j.k) + '">' + esc(kindName(j.k)) + '</span>' : ''; }
+  function ruleTable(r) { return '<table class="rt">' + RULES[r][1].map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('') + '</table>'; }
+  var NOJOB = '(業務を決めていない野帳)';
   function drawHome() {
     $('who').value = SET.who || ''; $('nextno').value = SET.next || 1; $('idprev').textContent = nextPhotoId();
-    listRecs().then(function (L) {
-      L.sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
-      $('list').innerHTML = L.length ? L.map(function (r) {
-        var d = new Date(r.updated || r.created || Date.now()), ds = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-        return '<div class="rec"><button class="open" data-open="' + esc(r.id) + '"><b>' + esc(r.name) + '</b><span>旗揚げ ' + (r.ndone || 0) + ' / ' + (r.nflags || 0) + ' 済・線 ' + ((r.edits && r.edits.strokes || []).length) + ' 本・' + ds + (r.exportedAt && r.exportedAt >= (r.updated || 0) - 2000 ? '・書き出し済み' : '') + '</span></button><button class="del" data-del="' + esc(r.id) + '" aria-label="消す">消す</button></div>';
-      }).join('') : '<p class="small">まだ橋がありません。下のボタンで損傷図を開くと、ここに残ります。</p>';
+    return listRecs().then(function (L) {
+      var inJob = function (id) { return L.filter(function (r) { return (jobOf(r.job) ? r.job : '') === id; }); }, h;
+      if ((HV && !jobOf(HV)) || (HV === '' && !inJob('').length)) HV = null;
+      if (HV === null) {
+        $('crumb').innerHTML = '<b>業務(現場)の一覧</b>';
+        var js = JOBS.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ja', { numeric: true }); });
+        if (inJob('').length) js.push(null);
+        h = '<div class="cards">' + js.map(function (j) {
+          var rs = inJob(j ? j.id : ''), out = rs.filter(isOut).length, last = Math.max.apply(null, rs.map(function (r) { return r.updated || 0; }).concat([0]));
+          return '<button class="jcard" data-job="' + (j ? esc(j.id) : '') + '"><b class="jn">' + esc(j ? j.name : NOJOB) + '</b>' + tag(j) + '<span class="js"><span><em>' + rs.length + '</em> 橋</span><span class="jo">書き出し済み ' + out + ' 橋</span></span><span class="bar"><i style="width:' + (rs.length ? Math.round(out / rs.length * 100) : 0) + '%"></i></span><span class="small">' + (last ? '最後の保存 ' + fmtD(last) : 'まだ野帳がありません') + '</span></button>';
+        }).join('') + '<button class="jcard jnew" data-newjob="1"><span class="plus">＋</span><span>新しい業務(現場)を作る</span></button></div>';
+      } else {
+        var j = jobOf(HV), rs = inJob(HV);
+        rs.sort(SORT === 'name' ? function (a, b) { return a.name.localeCompare(b.name, 'ja', { numeric: true }); } : function (a, b) { return (b.updated || 0) - (a.updated || 0); });
+        $('crumb').innerHTML = '<button class="lnk" data-top="1">業務(現場)の一覧</button> › <b>' + esc(j ? j.name : NOJOB) + '</b> ' + tag(j) + (j ? '<button class="mini" data-editjob="1">業務の設定</button>' : '');
+        h = '<div class="card"><div class="row"><button class="pri" data-openfile="1" style="flex:1 1 230px;min-height:54px">＋ 損傷図(DXF)から野帳を作る</button><button data-sample="1" style="min-height:54px">見本(架空の橋)で試す</button></div>' +
+          '<details class="rd"><summary>旗揚げの色:<b>' + RULES[ruleOfJob(j)][0] + '</b></summary>' + ruleTable(ruleOfJob(j)) + '</details>' + (j ? '' : '<p class="small">業務が決まっていない野帳は、国交省の色になります。右の「変更」から業務に入れられます。</p>') + '</div>';
+        h += '<div class="card"><div class="lh"><h2>野帳の一覧</h2><select id="sortk"><option value="last">最近使った順</option><option value="name"' + (SORT === 'name' ? ' selected' : '') + '>名前順</option></select></div>' + (rs.length ? rs.map(function (r, i) {
+          var pct = r.nflags ? Math.round((r.ndone || 0) / r.nflags * 100) : 0;
+          return '<div class="rec"><button class="open" data-open="' + esc(r.id) + '"><span class="no">' + (i + 1) + '</span><span class="bn"><b>' + esc(r.name) + '</b><span class="small">' + fmtD(r.updated || r.created) + ' 保存' + (isOut(r) ? '・<span class="okt">書き出し済み</span>' : '') + '</span></span><span class="pg"><span class="bar"><i style="width:' + pct + '%"></i></span><span class="small">旗揚げ ' + (r.ndone || 0) + ' / ' + (r.nflags || 0) + ' 済</span></span></button><button class="mini" data-editrec="' + esc(r.id) + '">変更</button></div>';
+        }).join('') : '<p class="small">まだ野帳がありません。上のボタンで損傷図を開くと、ここに並びます。</p>') + '</div>';
+      }
+      $('list').innerHTML = h;
+      var sk = $('sortk'); if (sk) sk.onchange = function () { SORT = this.value; drawHome(); };
     });
   }
+  // ---- 業務を作る・変える / 野帳の名前・業務を変える ----
+  function closeDlg() { $('dlg').style.display = 'none'; $('dlg').innerHTML = ''; }
+  function opt(v, t, c) { return '<option value="' + esc(v) + '"' + (v === c ? ' selected' : '') + '>' + esc(t) + '</option>'; }
+  function jobDlg(j) {
+    var isNew = !j; j = j || { id: '', name: '', k: 'mlit', c: '' };
+    $('dlg').innerHTML = '<div class="dbox"><h2>' + (isNew ? '新しい業務(現場)を作る' : '業務の設定') + '</h2><label>業務(現場)名<input id="d_name" value="' + esc(j.name) + '" placeholder="例: C40-01 本庄" autocomplete="off"></label><label>業務の種類<select id="d_k">' + KINDS.map(function (k) { return opt(k[0], k[1], j.k); }).join('') + '</select></label>' +
+      '<label>旗揚げの色<select id="d_c">' + opt('', '業務の種類に合わせる', j.c || '') + Object.keys(RULES).map(function (r) { return opt(r, RULES[r][0], j.c || ''); }).join('') + '</select></label><div id="d_rule"></div><p class="msg" id="d_msg"></p><div class="row end">' + (isNew ? '' : '<button class="del" id="d_del">業務を消す</button><span style="flex:1"></span>') + '<button id="d_no">やめる</button><button class="pri" id="d_ok">' + (isNew ? '作る' : '決める') + '</button></div></div>';
+    $('dlg').style.display = '';
+    var show = function () { $('d_rule').innerHTML = ruleTable($('d_c').value || autoRule($('d_k').value)); }; show(); $('d_k').onchange = $('d_c').onchange = show;
+    $('d_no').onclick = closeDlg;
+    if (!isNew) $('d_del').onclick = function () { listRecs().then(function (L) { var n = L.filter(function (r) { return r.job === j.id; }).length; if (n) { $('d_msg').textContent = '野帳が ' + n + ' 橋分入っているので消せません。先に野帳を別の業務へ移すか、消してください。'; return; } JOBS = JOBS.filter(function (x) { return x.id !== j.id; }); saveJobs().then(function () { HV = null; closeDlg(); drawHome(); }); }); };
+    $('d_ok').onclick = function () {
+      var nm = $('d_name').value.trim(); if (!nm) { $('d_msg').textContent = '業務名を入れてください。'; return; }
+      if (JOBS.some(function (x) { return x.name === nm && x.id !== j.id; })) { $('d_msg').textContent = '同じ名前の業務があります。'; return; }
+      var n = { id: j.id || 'j' + Date.now().toString(36), name: nm, k: $('d_k').value, c: $('d_c').value }, turned = !isNew && ruleOfJob(n) !== ruleOfJob(j);
+      if (isNew) JOBS.push(n); else JOBS = JOBS.map(function (x) { return x.id === n.id ? n : x; });
+      saveJobs().then(function () { return turned ? listRecs().then(function (L) { return Promise.all(L.filter(function (r) { return r.job === n.id && r.exportedAt; }).map(function (r) { r.exportedAt = 0; return putRec(r); })); }) : null; })   // 色の決まりが変わったら、前に書き出したDXFは古い
+        .then(function () { HV = n.id; closeDlg(); drawHome(); }).catch(function () { $('d_msg').textContent = '保存できませんでした。'; });
+    };
+  }
+  function recDlg(r) {
+    $('dlg').innerHTML = '<div class="dbox"><h2>野帳の変更</h2><label>名前(橋の名前)<input id="d_name" value="' + esc(r.name) + '" autocomplete="off"></label><label>業務<select id="d_k">' + (jobOf(r.job) ? '' : opt('', '(決めていない)', '')) + JOBS.map(function (j) { return opt(j.id, j.name + '(' + kindName(j.k) + ')', r.job); }).join('') + '</select></label><p class="small">業務を変えると、旗揚げの色もその業務の決まりに変わります。</p><p class="msg" id="d_msg"></p><div class="row end"><button class="del" id="d_del">この野帳を消す</button><span style="flex:1"></span><button id="d_no">やめる</button><button class="pri" id="d_ok">決める</button></div></div>';
+    $('dlg').style.display = ''; $('d_no').onclick = closeDlg;
+    $('d_ok').onclick = function () { var nm = $('d_name').value.trim(), k = $('d_k').value; if (!nm) { $('d_msg').textContent = '名前を入れてください。'; return; } if (ruleOfJob(jobOf(r.job)) !== ruleOfJob(jobOf(k))) r.exportedAt = 0; r.name = nm; r.job = k; putRec(r).then(function () { closeDlg(); drawHome(); }); };
+    $('d_del').onclick = function () { if (!confirm('「' + r.name + '」の図面と書き込みを、このiPadから消します。元に戻せません。消しますか?')) return; (memStore ? (delete memStore[r.id], Promise.resolve()) : DB.del(r.id)).then(function () { closeDlg(); drawHome(); }); };
+  }
   function newRec(name, buf) {
-    var rec = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, edits: emptyEdits(), shots: [], created: Date.now(), updated: Date.now() };
+    var rec = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, job: HV || '', edits: emptyEdits(), shots: [], created: Date.now(), updated: Date.now() };
     if (!openRec(rec, buf)) return;
     var keep = function () { dirtySave = true; saveNow(); };
     if (memStore) { memStore[rec.id] = { rec: rec, buf: buf }; return; }
-    DB.putBuf(rec.id, buf).then(keep).catch(function () { memStore = {}; memStore[rec.id] = { rec: rec, buf: buf }; toast('このiPadに保存できません(開いている間だけ覚えます)', 5000); });
+    DB.putBuf(rec.id, buf).then(keep).catch(function () { memStore = { __jobs: { rec: { id: '__jobs', list: JOBS } } }; memStore[rec.id] = { rec: rec, buf: buf }; toast('このiPadに保存できません(開いている間だけ覚えます)', 5000); });
   }
-  $('list').addEventListener('click', function (e) {
-    var o = e.target.closest('[data-open]'), d = e.target.closest('[data-del]');
-    if (o) { var id = o.getAttribute('data-open'); listRecs().then(function (L) { var r = L.filter(function (x) { return x.id === id; })[0]; if (!r) return; (memStore ? Promise.resolve(memStore[id].buf) : DB.getBuf(id)).then(function (buf) { if (!buf) { toast('図面が見つかりませんでした'); return; } openRec(r, buf); }); }); }
-    if (d && confirm('この橋の図面と書き込みを、このiPadから消します。元に戻せません。消しますか?')) { var id2 = d.getAttribute('data-del'); (memStore ? (delete memStore[id2], Promise.resolve()) : DB.del(id2)).then(drawHome); }
+  $('home').addEventListener('click', function (e) {
+    var q = function (a) { var x = e.target.closest('[' + a + ']'); return x ? x.getAttribute(a) : null; }, id;
+    if (q('data-top')) { HV = null; return drawHome(); }
+    if (q('data-newjob')) return jobDlg(null);
+    if (q('data-editjob')) return jobDlg(jobOf(HV));
+    if (q('data-openfile')) return $('file').click();
+    if (q('data-sample')) return newRec('見本(架空の橋)', te.encode(window.SAMPLE_DXF).buffer);
+    if ((id = q('data-job')) !== null) { HV = id; $('home').scrollTop = 0; return drawHome(); }
+    var pick = q('data-open'), ed = q('data-editrec'); if (!pick && !ed) return;
+    listRecs().then(function (L) {
+      var r = L.filter(function (x) { return x.id === (pick || ed); })[0]; if (!r) return;
+      if (ed) return recDlg(r);
+      (memStore ? Promise.resolve(memStore[pick].buf) : DB.getBuf(pick)).then(function (buf) { if (!buf) { toast('図面が見つかりませんでした'); return; } openRec(r, buf); });
+    });
   });
   $('file').addEventListener('change', function () { var f = this.files[0]; if (!f) return; f.arrayBuffer().then(function (b) { newRec(f.name.replace(/\.dxf$/i, ''), b); }); this.value = ''; });
-  $('bopen').onclick = function () { $('file').click(); };
   var te = new TextEncoder();
-  $('bsample').onclick = function () { newRec('見本(架空の橋)', te.encode(window.SAMPLE_DXF).buffer); };
   $('who').addEventListener('input', function () { SET.who = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3); this.value = SET.who; saveSet(); $('idprev').textContent = nextPhotoId(); });
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
-  window.__y = { recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  window.__y = { jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
   drawHome();
   if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { } }
 })();
