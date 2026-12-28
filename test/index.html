@@ -2965,7 +2965,7 @@ const DOUT = (function () {
 //   書き込みの中身は「文字」ではなく「何をしたか」で持つ(旗揚げごとに 今回の程度・写真ID)。文字は見せるとき・書き出すときに作る。
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作3';
+  var VERSION = '野帳2 試作4';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3020,7 +3020,7 @@ const DOUT = (function () {
       var s = p.head + p.last + '→' + now + p.rest;
       if (now === p.last) return { t: s, c: 'k' };                        // 進行なし:黒
       if (now < p.last) return { t: s, c: 'b' };                          // 軽くなった(補修など):青
-      return { t: s, c: 'k', rf: (p.head + p.last).length };             // 進行:矢印から先が赤
+      return { t: s, c: 'r' };                                            // 進行:その損傷の行を赤
     });
   }
   function statusOf(f, e) {
@@ -3030,6 +3030,28 @@ const DOUT = (function () {
     if (!any) return (e.ids && e.ids.length) ? 'same' : '';
     if (!all) return 'part';
     return prog ? 'prog' : rep ? 'rep' : 'same';
+  }
+
+  // 旗揚げの文字(マルチテキストの中身)。画面に描くときも、DXFに書くときも同じものを使う
+  function mtextEsc(t) { return String(t).replace(/\\/g, '＼').replace(/[{}]/g, function (c) { return '\\' + c; }); }
+  function flagMtext(f, e) {
+    var ACI = { k: 7, r: 1, b: 5 };
+    return linesFor(f, e).map(function (l) { return l.t ? '{\\C' + (ACI[l.c] || 7) + ';' + mtextEsc(l.t) + '}' : ''; }).join('\\P');
+  }
+  // 画面の図面の文字を、今回の結果に差しかえる(元の文字は覚えておいて、元に戻せる)。こうすると文字の位置も大きさも図面のままで、引出線とずれない
+  function applyTexts() {
+    if (!P) return;
+    var E = P.rec.edits.flags;
+    var put = function (src, text) { var d = src && P.byLi[src.li0]; if (!d) return false; if (d._t0 === undefined) { d._t0 = d.t; d._t30 = d.t3; } d.t3 = ''; d.t = text; return true; };
+    var back = function (src) { var d = src && P.byLi[src.li0]; if (d && d._t0 !== undefined) { d.t = d._t0; d.t3 = d._t30; delete d._t0; delete d._t30; } };
+    P.flags.forEach(function (f) {
+      var e = E[f.key], labs = (f.labels || []).filter(function (l) { return l.e; });
+      f.native = false;
+      if (e && e.g && f.src[0] && f.src[0].type === 'MTEXT' && put(f.src[0], flagMtext(f, e))) { f.native = true; f.src.slice(1).forEach(function (x) { put(x, ' '); }); }
+      else f.src.forEach(back);
+      if (e && e.ids && e.ids.length && labs.length && put(labs[0].e, e.ids.join(','))) { f.nativeId = true; labs.slice(1).forEach(function (l) { put(l.e, ' '); }); }
+      else { f.nativeId = false; labs.forEach(function (l) { back(l.e); }); }
+    });
   }
 
   // ================= いま開いている橋 =================
@@ -3057,6 +3079,8 @@ const DOUT = (function () {
     rec.edits = rec.edits || emptyEdits(); rec.edits.flags = rec.edits.flags || {}; rec.edits.strokes = rec.edits.strokes || [];
     P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, sel: null };
     hist = [JSON.stringify(rec.edits)]; hpos = 0;
+    P.byLi = {}; dxf.ents.forEach(function (d) { if (d.li != null) P.byLi[d.li] = d; });
+    applyTexts();
     ovSig = null; updateColors(true);
     P.ov0 = null; try { var fi0 = DREND.flagInfo(P.flags); P.ov0 = DREND.damageColors(dxf, fi0.flags, fi0.layers); } catch (e) { }   // 何も押していないときの色(書き出しで、変わった線だけ書きかえるため)
     $('home').style.display = 'none'; $('work').style.display = '';
@@ -3088,7 +3112,7 @@ const DOUT = (function () {
     if (!P) return;
     if (!noHist) { hist = hist.slice(0, hpos + 1); hist.push(JSON.stringify(P.rec.edits)); if (hist.length > 60) hist.shift(); hpos = hist.length - 1; }
     P.rec.updated = Date.now(); dirtySave = true; clearTimeout(saveT); saveT = setTimeout(saveNow, 500);
-    if (updateColors()) renderNow();
+    applyTexts(); updateColors(); renderNow();
     drawInk(); hud();
   }
   function saveNow() {
@@ -3178,27 +3202,26 @@ const DOUT = (function () {
     var st = statusOf(f, e), b = f.box, x = sx(b.x0), y = sy(b.y1), w = (b.x1 - b.x0) * V.s, h = (b.y1 - b.y0) * V.s;
     if (x > CW + 50 || y > CH + 50 || x + w < -200 || y + h < -50) return;
     var isSel = P.sel === f;
-    if (e && (e.g || (e.ids && e.ids.length))) {
+    var needText = e && e.g && !f.native, needId = e && e.ids && e.ids.length && !f.nativeId;
+    if (needText) {   // 図面の文字を差しかえられない旗揚げ(1行文字で書いた図面など):白でかくして書き直す
       var lines = linesFor(f, e), n = lines.length, pitch = h / n, fs = Math.max(1, Math.min(pitch * 0.8, (f.h || P.hMed) * V.s * 1.25));
       if (fs >= 3.5) {
         c.font = fs + 'px ' + FONT; c.textBaseline = 'middle';
-        var ids = (e.ids || []).join(','), wmax = w;
-        lines.forEach(function (l) { var t = isPhotoLine(l.t) && ids ? '写真-' + ids : l.t; wmax = Math.max(wmax, c.measureText(t).width + fs * 0.4); });
-        f.raw.split('\n').forEach(function (t) { wmax = Math.max(wmax, c.measureText(t).width * 1.12 + fs * 0.4); });   // 元の文字が残らないように、元の文字の幅までかくす
-        if (ids) (f.lab || []).forEach(function (q) { var qh = q.h * V.s; c.fillStyle = '#ffffff'; c.fillRect(sx(q.x) - qh * 0.4, sy(q.y) - qh * 1.5, q.n * qh * 0.9 + qh, qh * 3); });   // 前の写真IDの文字
+        var wmax = w;
+        lines.forEach(function (l) { wmax = Math.max(wmax, c.measureText(l.t).width + fs * 0.4); });
+        f.raw.split('\n').forEach(function (t) { wmax = Math.max(wmax, c.measureText(t).width * 1.12 + fs * 0.4); });
         c.fillStyle = '#ffffff'; c.fillRect(x - fs * 0.25, y - 1, wmax + fs * 0.5, h + 2);
-        lines.forEach(function (l, i) {
-          var t = l.t, yy = y + pitch * (i + 0.5);
-          if (isPhotoLine(t) && ids) { c.fillStyle = COL.k; c.fillText('写真-' + ids, x, yy); return; }
-          if (l.rf != null && l.rf > 0 && l.rf < t.length) { var a = t.slice(0, l.rf); c.fillStyle = COL[l.c]; c.fillText(a, x, yy); c.fillStyle = COL.r; c.fillText(t.slice(l.rf), x + c.measureText(a).width, yy); }
-          else { c.fillStyle = COL[l.c] || COL.k; c.fillText(t, x, yy); }
-        });
-        w = wmax;
+        lines.forEach(function (l, i) { c.fillStyle = COL[l.c] || COL.k; c.fillText(l.t, x, y + pitch * (i + 0.5)); });
       }
+    }
+    if (needId) {     // 写真IDの文字がもともとない旗揚げ:「写真-」の行の右に書く(書き出しでも同じ位置に足す)
+      var L = f.raw.split('\n'), k = L.findIndex(isPhotoLine); if (k < 0) k = L.length;
+      var hh = (f.h || P.hMed), fs2 = hh * V.s * 0.85;
+      if (fs2 >= 3.5) { c.font = fs2 + 'px ' + FONT; c.textBaseline = 'top'; c.fillStyle = COL.k; c.fillText(e.ids.join(','), sx(f.x + Math.min(25, Math.max(3, (k < L.length ? L[k].length : 3) + 2)) * hh), sy(f.y - k * hh * 1.667)); }
     }
     // 済みの印(左の縦線):進行なし=緑、進行=赤、補修=青、途中=橙
     var mc = { same: '#1c8a47', prog: '#e00000', rep: '#1257d6', part: '#e08a00' }[st];
-    if (mc) { c.fillStyle = mc; c.fillRect(x - Math.max(5, h * 0.06) - 3, y, Math.max(4, Math.min(8, h * 0.06)), h); }
+    if (mc) { var r = Math.max(5, Math.min(11, h * 0.11)); c.fillStyle = mc; c.beginPath(); c.arc(x - r - 4, y + r, r, 0, 6.2832); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = Math.max(1.2, r * 0.28); c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - r - 4 - r * 0.45, y + r); c.lineTo(x - r - 4 - r * 0.1, y + r + r * 0.38); c.lineTo(x - r - 4 + r * 0.5, y + r - r * 0.35); c.stroke(); }
     if (isSel) { c.strokeStyle = '#ffb300'; c.lineWidth = 2.5; c.strokeRect(x - 6, y - 4, w + 12, h + 8); }
   }
   function drawInk() {
@@ -3330,7 +3353,6 @@ const DOUT = (function () {
   });
 
   // ================= DXFの書き出し =================
-  function mtextEsc(t) { return String(t).replace(/\\/g, '＼').replace(/[{}]/g, function (c) { return '\\' + c; }); }
   function exportRec() {
     var rc = recolor(P.buf), src = rc.buf;
     var pr = prepare(src), ed = P.rec.edits, ACI = { k: 7, r: 1, b: 5 };
@@ -3341,7 +3363,7 @@ const DOUT = (function () {
       var e = ed.flags[f.key]; if (!e) return;
       var h = f.h || pr.hMed, lines = linesFor(f, e);
       if (e.g) {
-        var txt = lines.map(function (l) { return l.rf != null && l.rf > 0 ? wrapC(l.t.slice(0, l.rf), l.c) + wrapC(l.t.slice(l.rf), 'r') : wrapC(l.t, l.c); }).join('\\P');
+        var txt = flagMtext(f, e);
         textEdits.push({ e: f.src[0], text: txt });
         f.src.slice(1).forEach(function (en) { textEdits.push({ e: en, text: ' ' }); });
       }
