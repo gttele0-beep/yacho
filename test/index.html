@@ -2965,7 +2965,7 @@ const DOUT = (function () {
 //   書き込みの中身は「文字」ではなく「何をしたか」で持つ(旗揚げごとに 今回の程度・写真ID)。文字は見せるとき・書き出すときに作る。
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作1';
+  var VERSION = '野帳2 試作2';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3057,17 +3057,37 @@ const DOUT = (function () {
     rec.edits = rec.edits || emptyEdits(); rec.edits.flags = rec.edits.flags || {}; rec.edits.strokes = rec.edits.strokes || [];
     P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, sel: null };
     hist = [JSON.stringify(rec.edits)]; hpos = 0;
+    ovSig = null; updateColors(true);
     $('home').style.display = 'none'; $('work').style.display = '';
     $('wname').textContent = rec.name;
     stat = { last: 0, avg: 0, n: 0, max: 0, blank: 0, renders: 0 };
     resize(); fit(); renderNow(); drawInk(); hud(); hidePanel();
     return true;
   }
+  // 引出線と、矢印の先の損傷の記号の色(進行・新規=赤、補修=青、進行なし=黒)。調書作成システムの損傷図と同じ決まり
+  function flagsForColor() {
+    return P.flags.map(function (f) {
+      var e = P.rec.edits.flags[f.key]; if (!e || !e.g) return f;
+      var items = [];
+      linesFor(f, e).forEach(function (l, i) { if (!parseLine(f.raw.split('\n')[i] || '')) return; items.push({ name: /^\s*NON/.test(l.t) ? 'NON' : 'x', color: l.rf != null || l.c === 'r' ? 'red' : l.c === 'b' ? 'blue' : 'black', prev: 'x' }); });
+      return { src: f.src, x: f.x, y: f.y, h: f.h, hEff: f.hEff, layer: f.layer, raw: f.raw, blk: { groups: [{ items: items }] } };
+    });
+  }
+  var ovSig = null;
+  function colorSig() { var E = P.rec.edits.flags; return P.flags.map(function (f) { var e = E[f.key]; return e && e.g ? f.key + ':' + linesFor(f, e).map(function (l) { return l.c + (l.rf != null ? '*' : ''); }).join('') : ''; }).filter(Boolean).join('|'); }
+  function updateColors(force) {
+    if (!P) return false;
+    var sig = colorSig(); if (!force && sig === ovSig) return false;
+    var t0 = performance.now();
+    try { var fi = DREND.flagInfo(flagsForColor()); P.ov = DREND.damageColors(P.dxf, fi.flags, fi.layers); } catch (e) { P.ov = null; }
+    ovSig = sig; P.ovMs = performance.now() - t0; return true;
+  }
   var saveT = 0, saving = false, dirtySave = false;
   function commit(noHist) {
     if (!P) return;
     if (!noHist) { hist = hist.slice(0, hpos + 1); hist.push(JSON.stringify(P.rec.edits)); if (hist.length > 60) hist.shift(); hpos = hist.length - 1; }
     P.rec.updated = Date.now(); dirtySave = true; clearTimeout(saveT); saveT = setTimeout(saveNow, 500);
+    if (updateColors()) renderNow();
     drawInk(); hud();
   }
   function saveNow() {
@@ -3105,7 +3125,7 @@ const DOUT = (function () {
   function renderNow() {
     if (!P) return;
     var v = { x: V.x, y: V.y, s: V.s }, t0 = performance.now();
-    try { DREND.render(P.dxf, regionOf(v), cvC, { palette: 'rbk', ctb: null }); } catch (e) { return; }
+    try { DREND.render(P.dxf, regionOf(v), cvC, { palette: 'rbk', ctb: null, override: P.ov || undefined }); } catch (e) { return; }
     ctxA.setTransform(1, 0, 0, 1, 0, 0); ctxA.drawImage(cvC, 0, 0);
     R = v; cvA.style.transform = '';
     var ms = performance.now() - t0; stat.last = ms; stat.n++; stat.avg += (ms - stat.avg) / Math.min(stat.n, 30); if (ms > stat.max) stat.max = ms; stat.renders++;
@@ -3396,7 +3416,7 @@ const DOUT = (function () {
   $('who').addEventListener('input', function () { SET.who = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3); this.value = SET.who; saveSet(); $('idprev').textContent = nextPhotoId(); });
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
-  window.__y = { state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  window.__y = { colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
   drawHome();
   if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { } }
 })();
