@@ -2981,7 +2981,7 @@ const DOUT = (function () {
 //   書き込みの中身は「文字」ではなく「何をしたか」で持つ(旗揚げごとに 今回の程度・写真ID)。文字は見せるとき・書き出すときに作る。
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作5';
+  var VERSION = '野帳2 試作6';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3030,12 +3030,17 @@ const DOUT = (function () {
     var raw = f.raw.split('\n'), oc = f.lineColors || [], N2C = { red: 'r', blue: 'b', black: 'k' };
     if (!e || !e.g) return raw.map(function (t, i) { return { t: t, c: N2C[oc[i]] || 'k' }; });
     // 損傷が全部おなじ結果なら、全文(部材名・写真の行も)をその色にする。
-    // 結果が混ざっているときは損傷ごとの色:調書作成システムは赤=進行・青=補修と読むので、変わっていない損傷まで塗ると読みまちがえる
+    // 結果が混ざっているときは、変わった損傷の矢印から先だけ色(進行=赤、補修=青)。rf から後ろが rc の色:調書作成システムは赤=進行・青=補修と読むので、変わっていない損傷まで塗ると読みまちがえる
     var res = raw.map(function (t, i) { var p = i ? parseLine(t) : null; if (!p) return null; var n = e.g[i]; return !n ? '?' : n > p.last ? 'r' : n < p.last ? 'b' : 'k'; });
     var set = res.filter(Boolean), whole = set.length && set[0] !== '?' && set.every(function (x) { return x === set[0]; }) ? set[0] : null, last = 'k';
     return raw.map(function (t, i) {
       var p = res[i] ? parseLine(t) : null, now = e.g[i];
-      if (p) last = now ? res[i] : (N2C[oc[i]] || 'k');
+      if (p && now && !whole) {
+        last = 'k'; var head = p.head + p.last, o = { t: head + '→' + now + p.rest, c: 'k' };
+        if (res[i] !== 'k') { o.rf = head.length; o.rc = res[i]; }
+        return o;
+      }
+      if (p) last = N2C[oc[i]] || 'k';
       else if (/[A-Za-z]{2}\d{4}/.test(t) || isPhotoLine(t)) last = 'k';   // 部材名の行・写真の行
       return { t: p && now ? p.head + p.last + '→' + now + p.rest : t, c: whole || last };
     });
@@ -3053,7 +3058,7 @@ const DOUT = (function () {
   function mtextEsc(t) { return String(t).replace(/\\/g, '＼').replace(/[{}]/g, function (c) { return '\\' + c; }); }
   function flagMtext(f, e) {
     var ACI = { k: 7, r: 1, b: 5 };
-    return linesFor(f, e).map(function (l) { return l.t ? '{\\C' + (ACI[l.c] || 7) + ';' + mtextEsc(l.t) + '}' : ''; }).join('\\P');
+    return linesFor(f, e).map(function (l) { var w = function (t, c) { return t ? '{\\C' + (ACI[c] || 7) + ';' + mtextEsc(t) + '}' : ''; }; return l.rf != null ? w(l.t.slice(0, l.rf), l.c) + w(l.t.slice(l.rf), l.rc) : w(l.t, l.c); }).join('\\P');
   }
   // 画面の図面の文字を、今回の結果に差しかえる(元の文字は覚えておいて、元に戻せる)。こうすると文字の位置も大きさも図面のままで、引出線とずれない
   function applyTexts() {
@@ -3111,12 +3116,12 @@ const DOUT = (function () {
     return P.flags.map(function (f) {
       var e = P.rec.edits.flags[f.key]; if (!e || !e.g) return f;
       var items = [];
-      linesFor(f, e).forEach(function (l, i) { if (!parseLine(f.raw.split('\n')[i] || '')) return; items.push({ name: /^\s*NON/.test(l.t) ? 'NON' : 'x', color: l.rf != null || l.c === 'r' ? 'red' : l.c === 'b' ? 'blue' : 'black', prev: 'x' }); });
+      linesFor(f, e).forEach(function (l, i) { if (!parseLine(f.raw.split('\n')[i] || '')) return; items.push({ name: /^\s*NON/.test(l.t) ? 'NON' : 'x', color: { r: 'red', b: 'blue' }[l.rc || l.c] || 'black', prev: 'x' }); });
       return { src: f.src, x: f.x, y: f.y, h: f.h, hEff: f.hEff, layer: f.layer, raw: f.raw, blk: { groups: [{ items: items }] } };
     });
   }
   var ovSig = null;
-  function colorSig() { var E = P.rec.edits.flags; return P.flags.map(function (f) { var e = E[f.key]; return e && e.g ? f.key + ':' + linesFor(f, e).map(function (l) { return l.c + (l.rf != null ? '*' : ''); }).join('') : ''; }).filter(Boolean).join('|'); }
+  function colorSig() { var E = P.rec.edits.flags; return P.flags.map(function (f) { var e = E[f.key]; return e && e.g ? f.key + ':' + linesFor(f, e).map(function (l) { return l.rc || l.c; }).join('') : ''; }).filter(Boolean).join('|'); }
   function updateColors(force) {
     if (!P) return false;
     var sig = colorSig(); if (!force && sig === ovSig) return false;
@@ -3228,7 +3233,7 @@ const DOUT = (function () {
         lines.forEach(function (l) { wmax = Math.max(wmax, c.measureText(l.t).width + fs * 0.4); });
         f.raw.split('\n').forEach(function (t) { wmax = Math.max(wmax, c.measureText(t).width * 1.12 + fs * 0.4); });
         c.fillStyle = '#ffffff'; c.fillRect(x - fs * 0.25, y - 1, wmax + fs * 0.5, h + 2);
-        lines.forEach(function (l, i) { c.fillStyle = COL[l.c] || COL.k; c.fillText(l.t, x, y + pitch * (i + 0.5)); });
+        lines.forEach(function (l, i) { var yy = y + pitch * (i + 0.5), a = l.rf != null ? l.t.slice(0, l.rf) : l.t; c.fillStyle = COL[l.c] || COL.k; c.fillText(a, x, yy); if (l.rf != null) { var aw = c.measureText(a).width; c.fillStyle = COL[l.rc]; c.fillText(l.t.slice(l.rf), x + aw, yy); } });
       }
     }
     if (needId) {     // 写真IDの文字がもともとない旗揚げ:「写真-」の行の右に書く(書き出しでも同じ位置に足す)
