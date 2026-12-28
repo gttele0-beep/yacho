@@ -1711,7 +1711,7 @@ const DREND = (function () {
       ends.forEach((p) => { const d = distTo(best.f, p); if (d > far) { far = d; tip = p; } });
       // 埼玉県様式:図面で赤・青に塗ってある引出線は、図面の色のまま(どの旗揚げのものかの見立てがずれても、色を変えない)
       list.forEach((sg) => { usedLeader.add(sg.e); if (dopts.leaderOnly && ownRB(sg.e)) return; ov.set(sg.e, best.f.leader); });
-      if (tip) tips.push({ x: tip[0], y: tip[1], color: best.f.sym });
+      if (tip) tips.push({ x: tip[0], y: tip[1], color: best.f.sym, tight: !!best.f.tight });
     });
     // 3. 損傷の記号(構造線・文字・引出線以外の図形)を近くのものどうしでまとめ、まとまりの中で一番近い矢印の先の色にする
     if (dopts.leaderOnly) { dxf.ents.forEach((e) => { if (isText(e.type) && /データの収集/.test(plainT(e))) ov.set(e, BLACK); }); return ov; }
@@ -1750,9 +1750,25 @@ const DREND = (function () {
       const m = h * 1.0;
       const T = tips.filter((t) => t.x >= g.bb.x0 - m && t.x <= g.bb.x1 + m && t.y >= g.bb.y0 - m && t.y <= g.bb.y1 + m);
       if (!T.length) { g.list.forEach((s) => { if (/凡例/.test(s.e.layer || '')) ov.set(s.e, BLACK); }); return; }
+      // ひびわれ以外の旗揚げは、矢印の先の記号(と、それにくっついた同じくらいの大きさの図形)だけを塗る。近くの別のひびわれまで塗らない
+      const diag = (b) => Math.hypot(b.x1 - b.x0, b.y1 - b.y0), taken = new Set();
+      T.filter((t) => t.tight).forEach((t) => {
+        let sd = null;
+        g.list.forEach((s) => { const d = Math.hypot(Math.max(s.bb.x0 - t.x, 0, t.x - s.bb.x1), Math.max(s.bb.y0 - t.y, 0, t.y - s.bb.y1)); if (d > m) return; const v = d + diag(s.bb) * 0.15; if (!sd || v < sd.v) sd = { v, s }; });
+        if (!sd) return;
+        const lim = Math.max(diag(sd.s.bb) * 1.5, h * 0.5), got = [sd.s], p2 = h * 0.3;
+        for (let q = 0; q < got.length; q++) g.list.forEach((s) => {
+          if (got.indexOf(s) >= 0 || diag(s.bb) > lim) return;
+          const b = got[q].bb; if (b.x0 - p2 > s.bb.x1 || b.x1 + p2 < s.bb.x0 || b.y0 - p2 > s.bb.y1 || b.y1 + p2 < s.bb.y0) return;
+          if (Math.hypot((s.bb.x0 + s.bb.x1) / 2 - t.x, (s.bb.y0 + s.bb.y1) / 2 - t.y) <= lim * 2.5) got.push(s);
+        });
+        got.forEach((s) => { if (taken.has(s)) return; taken.add(s); if (t.color) ov.set(s.e, t.color); });
+      });
+      const TW = T.filter((t) => !t.tight); g.list = g.list.filter((s) => !taken.has(s));
+      if (!TW.length) return;
       g.list.forEach((s) => {
         const cx = (s.bb.x0 + s.bb.x1) / 2, cy = (s.bb.y0 + s.bb.y1) / 2;
-        let best = null; T.forEach((t) => { const d = Math.hypot(t.x - cx, t.y - cy); if (!best || d < best.d) best = { d, t }; });
+        let best = null; TW.forEach((t) => { const d = Math.hypot(t.x - cx, t.y - cy); if (!best || d < best.d) best = { d, t }; });
         if (best.t.color) ov.set(s.e, best.t.color);   // 進行(null)は図面の色のまま
       });
     });
@@ -1857,7 +1873,7 @@ const DREND = (function () {
           ul = { ys, x0: e0.x, x1: e0.x + wmax * eh, h: eh };
         }
       } catch (er) { ul = null; }
-      out.push({ pts, box, color: leader, leader, sym, h, lines: String(f.raw || '').split('\n').length, ul });
+      out.push({ tight: !/ひびわれ/.test(f.raw || ''), pts, box, color: leader, leader, sym, h, lines: String(f.raw || '').split('\n').length, ul });
     });
     return { flags: out, layers };
   }
@@ -2965,7 +2981,7 @@ const DOUT = (function () {
 //   書き込みの中身は「文字」ではなく「何をしたか」で持つ(旗揚げごとに 今回の程度・写真ID)。文字は見せるとき・書き出すときに作る。
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作4';
+  var VERSION = '野帳2 試作5';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3013,14 +3029,15 @@ const DOUT = (function () {
   function linesFor(f, e) {
     var raw = f.raw.split('\n'), oc = f.lineColors || [], N2C = { red: 'r', blue: 'b', black: 'k' };
     if (!e || !e.g) return raw.map(function (t, i) { return { t: t, c: N2C[oc[i]] || 'k' }; });
+    // 損傷が全部おなじ結果なら、全文(部材名・写真の行も)をその色にする。
+    // 結果が混ざっているときは損傷ごとの色:調書作成システムは赤=進行・青=補修と読むので、変わっていない損傷まで塗ると読みまちがえる
+    var res = raw.map(function (t, i) { var p = i ? parseLine(t) : null; if (!p) return null; var n = e.g[i]; return !n ? '?' : n > p.last ? 'r' : n < p.last ? 'b' : 'k'; });
+    var set = res.filter(Boolean), whole = set.length && set[0] !== '?' && set.every(function (x) { return x === set[0]; }) ? set[0] : null, last = 'k';
     return raw.map(function (t, i) {
-      if (i === 0 || isPhotoLine(t)) return { t: t, c: 'k' };
-      var p = parseLine(t), now = e.g[i];
-      if (!p || !now) return { t: t, c: p ? (N2C[oc[i]] || 'k') : 'k' };
-      var s = p.head + p.last + '→' + now + p.rest;
-      if (now === p.last) return { t: s, c: 'k' };                        // 進行なし:黒
-      if (now < p.last) return { t: s, c: 'b' };                          // 軽くなった(補修など):青
-      return { t: s, c: 'r' };                                            // 進行:その損傷の行を赤
+      var p = res[i] ? parseLine(t) : null, now = e.g[i];
+      if (p) last = now ? res[i] : (N2C[oc[i]] || 'k');
+      else if (/[A-Za-z]{2}\d{4}/.test(t) || isPhotoLine(t)) last = 'k';   // 部材名の行・写真の行
+      return { t: p && now ? p.head + p.last + '→' + now + p.rest : t, c: whole || last };
     });
   }
   function statusOf(f, e) {
