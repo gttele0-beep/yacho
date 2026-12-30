@@ -26,6 +26,7 @@ button:disabled{opacity:.4}
 #cols{display:flex;gap:2px;background:#e6eaf1;border-radius:12px;padding:2px}#cols .col{border:none;background:none}#cols .col.on{background:#fff;border:2px solid #16467f}
 #fb2{position:fixed;left:0;right:0;top:calc(114px + env(safe-area-inset-top));z-index:5;background:#fff;border-bottom:1px solid #c3ccda;display:flex;flex-wrap:wrap;gap:4px;padding:5px 10px;align-items:center}#fb2 button{padding:0 9px;font-size:13.5px}
 #more{position:fixed;right:8px;top:calc(54px + env(safe-area-inset-top));z-index:12;background:#fff;border:1px solid #c3ccda;border-radius:14px;box-shadow:0 8px 28px rgba(20,40,80,.25);padding:6px;display:flex;flex-direction:column;min-width:230px}#more button{display:flex;align-items:center;gap:12px;border:none;background:none;text-align:left;font-size:15px;font-weight:500;color:#16202e;min-height:50px}#more button.on{color:#16467f;background:#e6eefb}
+#spn{position:absolute;left:12px;bottom:46px;z-index:6;background:#e07a00;color:#fff;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px;border:0;min-height:36px;opacity:1}#spn:disabled{pointer-events:none}#spn.ask{background:#16467f}.spg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.spg .on{background:#16467f;color:#fff}#spn.ok{background:#1c8a47}#spp{position:fixed;z-index:14;width:290px;background:#fff;border:1px solid #c9d1de;border-radius:14px;box-shadow:0 8px 28px rgba(20,30,50,.28);padding:12px;box-sizing:border-box}.sph{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}.sph>div{flex:1}.sph b{display:block;font-size:17px}.sph .x{min-width:44px;padding:0}#spp>.pri{width:100%;min-height:52px;font-size:16px;margin-bottom:8px}#spp .prow{margin:0}#spp .prow .mini{flex:1}#bsp.on{background:#fff1de;color:#a85a00}
 #ce{position:fixed;inset:0;z-index:28;background:#0d1420;color:#fff;display:flex;flex-direction:column;padding:calc(6px + env(safe-area-inset-top)) 0 calc(6px + env(safe-area-inset-bottom))}#ce button{background:#26324a;color:#fff;border-color:#3b4a66}#ce button.on,#ce .pri{background:#2a6bbf;border-color:#2a6bbf}#ceb{flex:1;min-height:0;margin:8px;display:flex;align-items:center;justify-content:center}#cec{touch-action:none}
 #ce input{font:inherit;font-size:16px;min-height:44px;border:1px solid #3b4a66;border-radius:10px;padding:0 12px;background:#fff;color:#16202e;box-sizing:border-box;-webkit-user-select:text;user-select:text}#cen{flex:1;min-width:0}#cei{display:flex;flex-wrap:wrap;gap:8px;padding:6px 14px;align-items:center}#cet{width:190px}#ceq{display:flex;gap:6px;flex-wrap:wrap}.cet{display:flex;gap:8px;align-items:center;padding:4px 14px;flex-wrap:wrap}.cet>button{min-width:62px}#ce .col{min-width:44px;padding:0}#ce .col.on{background:#fff;border:3px solid #2a6bbf}#ceh{font-size:13.5px;color:#c9d3e4}
 .ffg{position:relative;margin-bottom:6px}.ckf small{display:block;font-size:11.5px;font-weight:500}.fch{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.fch i.fc{position:static;display:inline-block;width:13px;height:11px;margin-right:5px;vertical-align:-1px}.fc.c_todo.f_St,i.f_St{background:#e6def4;border-color:#a792cc}.fc.c_todo.f_Ll,.fc.c_todo.f_Lu,i.f_Ll,i.f_Lu{background:#dcefe4;border-color:#8dbb9f}.fc.c_todo.f_Cf,i.f_Cf{background:#cfe6ea!important;border-color:#7fb0b9!important}.fbd{display:flex;flex-wrap:wrap;gap:6px 16px}.fgr{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.fgr .mini{display:none}.fgr .cke{height:30px;min-width:0;padding:0 7px;font-size:11.5px;font-weight:500;border-width:1.5px;border-radius:5px}
@@ -122,7 +123,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <div id="tr2"><div id="tr"><div id="tw" class="tg">
 <button id="t_sel" data-ic="sel" class="tb on"><span>選ぶ</span></button><button id="t_pen" data-ic="pen" class="tb"><span>ペン</span></button>
 <span id="cols"><button class="col on" data-col="r" aria-label="赤"><i style="background:#e00000"></i></button><button class="col" data-col="k" aria-label="黒"><i style="background:#111111"></i></button><button class="col" data-col="b" aria-label="青"><i style="background:#1257d6"></i></button></span>
-<button id="t_eraser" data-ic="er" class="tb"><span>消しゴム</span></button><span class="sep"></span><button id="bcm" data-ic="cam" class="tb"><span>写真メモ</span></button><button id="bpp" data-ic="photo" class="tb"><span>前回の写真</span></button></div>
+<button id="t_eraser" data-ic="er" class="tb"><span>消しゴム</span></button><span class="sep"></span><button id="bsp" data-ic="pin" class="tb"><span>状況写真</span></button><button id="bcm" data-ic="cam" class="tb"><span>写真メモ</span></button><button id="bpp" data-ic="photo" class="tb"><span>前回の写真</span></button></div>
 <div id="fbar" class="tg" style="display:none"><span class="tg" id="fb1"></span></div>
 <div class="tg tr"><span id="pgn" style="display:none"><button id="pgp" aria-label="前のページ">‹</button><span id="pgt"></span><button id="pgx" aria-label="次のページ">›</button></span><button id="bfit" data-ic="fit" class="tb"><span>全体</span></button><span class="tg" id="fb3"></span></div></div></div></div>
 <div id="fb2" style="display:none"></div>
@@ -132,6 +133,8 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <div id="fp" style="display:none"></div>
 <div id="foot"><span id="hint"></span><span id="saved"></span><span><span id="wrule"></span>　<span id="prog"></span></span><span id="hud" style="display:none"></span></div>
 </div>
+<button id="spn" style="display:none"></button>
+<div id="spp" style="display:none"></div>
 <div id="note"></div>
 <div id="home"><div class="hin">
 <div class="htop"><h1>野帳 <span id="ver" class="small"></span></h1><span class="small">データはこのiPadの中だけに残り、どこにも送りません</span></div>
@@ -1786,6 +1789,7 @@ const DREND = (function () {
       ends.forEach((p) => { const d = distTo(best.f, p); if (d > far) { far = d; tip = p; } });
       // 埼玉県様式:図面で赤・青に塗ってある引出線は、図面の色のまま(どの旗揚げのものかの見立てがずれても、色を変えない)
       list.forEach((sg) => { usedLeader.add(sg.e); if (dopts.leaderOnly && ownRB(sg.e)) return; ov.set(sg.e, best.f.leader); });
+      if (tip) (best.f.tips = best.f.tips || []).push(tip);
       if (tip) tips.push({ x: tip[0], y: tip[1], color: best.f.sym, tight: !!best.f.tight });
     });
     // 3. 損傷の記号(構造線・文字・引出線以外の図形)を近くのものどうしでまとめ、まとまりの中で一番近い矢印の先の色にする
@@ -3354,7 +3358,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作19';
+  var VERSION = '野帳2 試作20';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3519,7 +3523,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     if (!ext || !(ext.x1 > ext.x0)) { toast('図面の中身が見つかりませんでした', 4000); return false; }
     ulPanel(false);
     rec.edits = rec.edits || emptyEdits(); rec.edits.flags = rec.edits.flags || {}; rec.edits.strokes = rec.edits.strokes || [];
-    P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, ext0: ext, sel: null, A: pr.A }; ulExt(); $('ck').style.display = 'none'; $('pv').style.display = 'none'; $('ce').style.display = 'none'; CE = null; CMP = null; puClear(); if (FIN) finOn(false); trOpen(); setTool('sel');
+    P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, ext0: ext, sel: null, A: pr.A }; ulExt(); $('ck').style.display = 'none'; $('pv').style.display = 'none'; $('ce').style.display = 'none'; CE = null; CMP = null; $('spp').style.display = $('spn').style.display = 'none'; SPM = SPX = null; SPW = {}; puClear(); if (FIN) finOn(false); trOpen(); setTool('sel');
     hist = [JSON.stringify(rec.edits)]; hpos = 0;
     P.byLi = {}; dxf.ents.forEach(function (d) { if (d.li != null) P.byLi[d.li] = d; });
     applyTexts();
@@ -3543,7 +3547,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function calcColors(edits) {
     var fi = DREND.flagInfo(P.flags);
     fi.flags.forEach(function (x, k) { var c = edits ? lineColors(P.flags[k], edits[P.flags[k].key]) : [null, null]; x.leader = x.color = c[0]; x.sym = c[1]; });
-    return DREND.damageColors(P.dxf, fi.flags, fi.layers);
+    var sv = DREND.damageColors(P.dxf, fi.flags, fi.layers); if (!P.tips) { P.tips = []; fi.flags.forEach(function (g, i) { if (P.A.flags[i]) (g.tips || []).forEach(function (t) { P.tips.push({ x: t[0], y: t[1], raw: String(P.A.flags[i].raw || '') }); }); }); } return sv;
   }
   var ovSig = null;
   function colorSig() { var E = P.rec.edits.flags; return P.flags.map(function (f) { var c = lineColors(f, E[f.key]); return c[0] || c[1] ? f.key + ':' + c : ''; }).filter(Boolean).join('|'); }
@@ -3684,7 +3688,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     var hs = P.rec.hs || 0; ctxB.globalAlpha = FIN && hs === 1 ? 0.3 : 1; if (!(FIN && hs === 2)) for (var i = 0; i < E.strokes.length; i++) strokePath(ctxB, E.strokes[i]); ctxB.globalAlpha = 1;
     finDraw(ctxB);
     if (cur) strokePath(ctxB, cur);
-    ulFrame(ctxB); cmDraw(ctxB);
+    ulFrame(ctxB); spDraw(ctxB); cmDraw(ctxB);
   }
   function eraseAt(px, py) {
     var X = wx(px), Y = wy(py), r = 14 / V.s, S = P.rec.edits.strokes, hit = -1;
@@ -3745,7 +3749,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function draws(e) { if (tool !== 'pen' && tool !== 'eraser') return false; return e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0) || (e.pointerType === 'touch' && fingerDraw); }
   wrap.addEventListener('pointerdown', function (e) {
     if (!P) return; e.preventDefault(); try { wrap.setPointerCapture(e.pointerId); } catch (x) { }
-    var p = pos(e);
+    var p = pos(e); spClose();
     if (draws(e) && !pinch) {
       if (tool === 'eraser') { drawing = 'erase'; erased = false; eraseAt(p[0], p[1]); return; }
       drawing = true; cur = { c: color, p: [[wx(p[0]), wy(p[1])]] }; holdStart(p); return;
@@ -3796,6 +3800,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     if (ids.length < 2) pinch = null;
     if (ids.length === 1) { panId = +ids[0]; panLast = pts[ids[0]]; }
     if (!ids.length) { panId = null; panLast = null; gesture = false; invalidate(); pgShow(); }
+    if (wasTap && !FIN && !CMP && spTap(tap.x, tap.y)) { tap = null; return; }
     if (wasTap && (CMP || !FIN) && cmTap(tap.x, tap.y)) { tap = null; return; }
     if (wasTap && FIN) { finTap(tap.x, tap.y); tap = null; return; }
     if (wasTap) { var f = flagAt(tap.x, tap.y); if (f) showPanel(f); else hidePanel(); }
@@ -4286,8 +4291,8 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   // ---- ページ(枠)の行き来 ----
   function pgNow() { var L = P.rec.pg || [], X = wx(CW / 2), b = 0, bd = Infinity; L.forEach(function (q, i) { var d = Math.abs((q.x0 + q.x1) / 2 - X); if (d < bd) { bd = d; b = i; } }); return b; }
   function pgGo(i) { var L = P.rec.pg || []; if (!L[i]) return; fit(L[i]); invalidate(); pgShow(i); }
-  function pgShow(i) { var L = (P && P.rec.pg) || []; $('pgn').style.display = L.length > 1 ? '' : 'none'; if (L.length > 1) { if (i == null) i = pgNow(); $('pgt').textContent = (i + 1) + ' / ' + L.length; $('pgp').disabled = i <= 0; $('pgx').disabled = i >= L.length - 1; } }
-  $('pgp').onclick = function () { pgGo(pgNow() - 1); }; $('pgx').onclick = function () { pgGo(pgNow() + 1); };
+  function pgShow(i) { spHud(); var L = (P && P.rec.pg) || []; $('pgn').style.display = L.length > 1 ? '' : 'none'; if (L.length > 1) { if (i == null) i = pgNow(); $('pgt').textContent = (i + 1) + ' / ' + L.length; $('pgp').disabled = i <= 0; $('pgx').disabled = i >= L.length - 1; } }
+  $('pgp').onclick = function () { spClose(); pgGo(pgNow() - 1); }; $('pgx').onclick = function () { spClose(); pgGo(pgNow() + 1); };
 
   // ---- 簡易スケッチの小窓 ----
   function sketchDlg() {
@@ -4851,14 +4856,14 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   // ================= 画面の枠:上の1段目=場面、2段目=その場面の道具 =================
   var ICO = {
     back: 'M15 5l-7 7 7 7', undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3', more: 'M5 12h.01M12 12h.01M19 12h.01', sel: 'M6 3l13 9-6 1.2L10 20z', pen: 'M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4', er: 'M8 20l-5-5L14 4l7 7-9 9zM8.5 9.5l6.5 6.5M8 20h13', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', flag: 'M5 21V4h12l-2.5 4L17 12H5', line: 'M4 19L20 5M3 20h2v-2H3zM19 6h2V4h-2z', table: 'M4 5h16v14H4zM4 10h16M4 14.5h16M12 5v14', trace: 'M4 18c4-1 3-9 8-9s4 5 8 3M4 5h5M4 9h2', cut: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M9 9l6 6M15 9l-6 6',
-    photo: 'M4 6h16v13H4zM4 16l5-5 4 4 2.500-2.500L20 17M15.500 10h.01', cam: 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z', grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', chk: 'M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7', gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', layer: 'M12 4l9 5-9 5-9-5zM3 14l9 5 9-5', fing: 'M9 12V5a2 2 0 0 1 4 0v6l5 1a2 2 0 0 1 2 2c0 4-2 7-6 7h-2c-2 0-3-1-6-6 1-1.500 2-1.500 3 0', down: 'M12 4v11M7 11l5 5 5-5M4 20h16', ink: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', plus: 'M12 5v14M5 12h14'
+    photo: 'M4 6h16v13H4zM4 16l5-5 4 4 2.500-2.500L20 17M15.500 10h.01', pin: 'M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', cam: 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z', grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', chk: 'M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7', gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', layer: 'M12 4l9 5-9 5-9-5zM3 14l9 5 9-5', fing: 'M9 12V5a2 2 0 0 1 4 0v6l5 1a2 2 0 0 1 2 2c0 4-2 7-6 7h-2c-2 0-3-1-6-6 1-1.500 2-1.500 3 0', down: 'M12 4v11M7 11l5 5 5-5M4 20h16', ink: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', plus: 'M12 5v14M5 12h14'
   };
   function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICO[n] + '"/></svg>'; }
   [].forEach.call(document.querySelectorAll('[data-ic]'), function (e) { e.insertAdjacentHTML('afterbegin', ic(e.getAttribute('data-ic'))); });
   function scene() { return $('ck').style.display !== 'none' ? 'p' : FIN ? 'c' : 'w'; }
   function barDraw() {
     if (!P) return; var s = scene(); $('sc_w').classList.toggle('on', s === 'w'); $('bck').classList.toggle('on', s === 'p'); $('bfin').classList.toggle('on', s === 'c'); $('tw').style.display = s === 'w' ? '' : 'none'; $('fbar').style.display = s === 'c' ? '' : 'none'; $('tr').style.display = s === 'p' ? 'none' : ''; $('tr2').style.visibility = s === 'p' ? 'hidden' : '';
-    $('cols').style.display = tool === 'pen' ? '' : 'none'; $('bcm').lastElementChild.textContent = '写真メモ' + ((P.rec.cm || []).length ? ' ' + P.rec.cm.length : ''); $('bpp').style.display = (P.rec.pp || []).length || (P.rec.gp || []).length ? '' : 'none'; $('fb2').style.display = s === 'c' && FT === 'fsym' ? '' : 'none'; $('more').style.display = 'none'; var bh = $('fb2').offsetHeight || 0; $('fp').style.marginTop = bh + 'px'; $('fp').style.maxHeight = bh ? 'calc(100% - ' + (172 + bh) + 'px)' : '';
+    $('cols').style.display = tool === 'pen' ? '' : 'none'; (function () { var L = P.rec.edits.ck ? ckLeft().ph.length : null; $('bsp').lastElementChild.textContent = L == null ? '状況写真' : L ? '状況写真 ' + L : '状況写真 ✓'; $('bsp').classList.toggle('on', !!P.rec.edits.ck && !P.spOff); })(); spHud(); $('bcm').lastElementChild.textContent = '写真メモ' + ((P.rec.cm || []).length ? ' ' + P.rec.cm.length : ''); $('bpp').style.display = (P.rec.pp || []).length || (P.rec.gp || []).length ? '' : 'none'; $('fb2').style.display = s === 'c' && FT === 'fsym' ? '' : 'none'; $('more').style.display = 'none'; var bh = $('fb2').offsetHeight || 0; $('fp').style.marginTop = bh + 'px'; $('fp').style.maxHeight = bh ? 'calc(100% - ' + (172 + bh) + 'px)' : '';
     $('hint').textContent = s === 'c' ? { fsel: '手書きの線・記号・旗揚げをタップで選びます。選んだものは動かせます', fflag: '損傷の場所(矢印の先)をタップすると、旗揚げができます', fsym: '描いて止めると、きれいな形になります', fline: 'ペンで引くと、まっすぐな構造線になります', ftr: '図の部分をペンで四角く囲むと、下敷きの線をCADの線にします', fdel: '消したい所をペンで四角く囲みます(元の図面は消えません)' }[FT] : s === 'w' ? { sel: P.flags.length ? '旗揚げをタップすると、程度や写真を入れられます' : '指で動かす・2本指で拡大', pen: '描いて止めると、丸・四角・直線になります', eraser: '消したい線をこすります' }[tool] : '';
   }
   function setScene(k) { if (!P) return; if (k !== 'p' && $('ck').style.display !== 'none') ckClose(); if (k !== 'c' && FIN) finOn(false); if (k === 'c' && !FIN) finOn(true); if (k === 'p') ckOpen(); barDraw(); }
@@ -4940,6 +4945,99 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     ckGrid(C, 1).forEach(function (m) { memEach(m, function (e) { L.push({ k: m.s + e, sym: m.s, el: e, st: 'todo' }); }); });;
     var u = Math.max(5, Math.min(13, 170 / (2 * C.g + 1))), n = function (s) { return L.filter(function (e) { return e.sym === s; }).length; }; el.innerHTML = ckFig(L, u, true).h + '<div class="fkey">' + [['Mg', '主桁'], ['Ds', '床版'], ['Cr', '横桁'], ['Bh', '支承']].filter(function (k) { return n(k[0]); }).map(function (k) { return '<span><i class="fc f_' + k[0] + '"></i>' + k[1] + ' ' + n(k[0]) + '</span>'; }).join('') + '<span>橋台・翼壁などは両はし</span></div>';
   }
+
+  // ================= 図面の上の状況写真ボタン(撮り忘れ防止) =================
+  // 図の名前(桁下面・橋面・A1橋台・P1橋脚…)と径間から、撮る場所の近くに置く。記録は「状況写真」のリストと同じ(edits.ck.ph)。動かした場所は edits.ck.pos
+  var SPM = null, SPX = null, SPW = {};   // 動かしている札 / いま見ている図 / 知らせた残りの数
+  function spCat(t) { t = String(t || '').normalize('NFKC').replace(/\s/g, ''); var m = t.match(/([AP]\d{1,2})/); if (/健全|凡例/.test(t)) return ['none', '']; if (m) return ['sub', m[1]]; if (/橋台|橋脚|下部工/.test(t)) return ['sub', '']; if (/階段/.test(t)) return ['stair', '']; if (/側面/.test(t)) return ['side', '']; if (/桁下|下面|床組|見上/.test(t)) return ['under', '']; if (/橋面|路面|上面|舗装|通路/.test(t)) return ['deck', '']; return ['', '']; }
+  // Excel・PDFの図は画像で名前が読めないので、選んでもらった名前(edits.ck.pn = {図の場所: [名前, 径間の番号(0=全部)]})を使う
+  function spKey(f) { return Math.round(f.x0) + '_' + Math.round(f.y0); }
+  function spFrames() {
+    var pn = (P.rec.edits.ck && P.rec.edits.ck.pn) || {}, pk = JSON.stringify(pn), pg = (P.rec.pg || []).length; if (P.spf && P.spfk === pk) return P.spf; P.spfk = pk; P.spc = null; var F = ((P.A && P.A.frames) || []).filter(function (f) { return !f.noFrame; }); if (!F.length) F = (P.rec.pg || []).map(function (b) { return { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, title: b.title || b.n || '' }; });
+    if (!F.length && P.ext) F = [{ x0: P.ext.x0, y0: P.ext.y0, x1: P.ext.x1, y1: P.ext.y1, title: '' }];
+    return (P.spf = F.map(function (f) {
+      var nm = pg && pn[spKey(f)], c = nm ? spCat(nm[0]) : spCat(f.title), o = { x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1, b: pg ? (nm && nm[1]) || 0 : f.block || 1, c: c[0], s: c[1], t: nm ? nm[0] : String(f.title || '').trim(), ask: !!pg && !c[0] && !nm, nm: !!nm };
+      if (nm && !o.c) o.c = 'none'; if (!o.c && !pg) { var n = { deck: 0, under: 0, sub: 0 }; P.flags.forEach(function (g) { var x = (g.box.x0 + g.box.x1) / 2, y = (g.box.y0 + g.box.y1) / 2; if (x < o.x0 || x > o.x1 || y < o.y0 || y > o.y1) return; if (/(Gf|Pm|Ej|Ra|Dr|Fg)\d{4}/.test(g.raw)) n.deck++; if (/(Mg|Ds|Cr|Cf|Bh)\d{4}/.test(g.raw)) n.under++; if (/(Ac|Ap|Aw|Pw|Pb)\d{4}/.test(g.raw)) n.sub++; }); var k = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; })[0]; if (n[k]) o.c = k; }   // 名前のない図は、旗揚げの部材から見当を付ける
+      return o;
+    }).sort(function (a, b) { return pg ? a.x0 - b.x0 : 0; }));
+  }
+  // 旗揚げの矢印の先(=部材のある場所)から、橋の絵がどこにあるかを見る
+  function spBody(f) { if (f.body !== undefined) return f.body; var T = (P.tips || []).filter(function (t) { return t.x > f.x0 && t.x < f.x1 && t.y > f.y0 && t.y < f.y1; }); f.tp = T; if (T.length < 3) return (f.body = null); var b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }; T.forEach(function (t) { b.x0 = Math.min(b.x0, t.x); b.x1 = Math.max(b.x1, t.x); b.y0 = Math.min(b.y0, t.y); b.y1 = Math.max(b.y1, t.y); }); if (b.x1 - b.x0 < (f.x1 - f.x0) * 0.08 && b.y1 - b.y0 < (f.y1 - f.y0) * 0.08) return (f.body = null); return (f.body = b); }
+  function spNear(x, f) {   // その部材の旗揚げがあれば、その矢印の先
+    var g = { '支承': 'Bh|Ba|Bm|Bc', 'A1橋台': 'Ac|Ap|Aw', 'A2橋台': 'Ac|Ap|Aw', '橋脚': 'Pw|Pb', '伸縮装置': 'Ej' }[x.tag]; if (!g) return null; spBody(f); var re = new RegExp('(' + g + ')\\d{2}0' + (/^A1/.test(x.memo) ? '1' : '2')), T = f.tp.filter(function (t) { return re.test(t.raw); }); return T.length ? T[0] : null;
+  }
+  function spWant(x, i, n) {   // [[図の種類, 下部工の名前, 横の位置, 縦の位置(上が0)], …]
+    var t = x.tag, m = x.memo, s = (m.match(/^([AP]\d+)/) || [])[1] || '', left = s === 'A1', u = left ? 0.03 : 0.97;
+    if (/^正面/.test(t)) return [['deck', '', 0.05, 0.5]]; if (/^側面/.test(t)) return [['side', '', /右に/.test(m) ? 0.7 : 0.5, 0.9, 'under', /右に/.test(m) ? 0.7 : 0.5, 0.97]]; if (t === '橋面' || t === '通路' || t === '舗装') return [['deck', '', 0.25, 0.5]]; if (t === '床組') return [['under', '', 0.14, 0.5]];
+    if (/橋台|橋脚/.test(t)) return [['sub', s, 0.5, 0.06], ['under', '', u, 0.25]]; if (t === '支承') return [['sub', s, 0.2, 0.06], ['under', '', u, 0.72]]; if (t === '伸縮装置') return [['deck', '', u, 0.2]];
+    if (t === '箱桁内部') return [['under', '', 0.5, /G2/.test(m) ? 0.62 : 0.42]]; if (t === '橋歴板') return [['under', '', 0.25, 0.04]]; if (t === '塗装歴表') return [['under', '', 0.45, 0.04]]; if (t === '橋名板' || t === '銘板') return [['deck', '', t === '銘板' ? 0.2 : 0.05, 0.96]]; if (t === '竣工歴板') return [['deck', '', 0.25, 0.96]];
+    if (/階段/.test(t)) return [['stair', '', /終点/.test(m) ? 0.97 : 0.03, 0.1, 'under', /終点/.test(m) ? 0.97 : 0.03, 0.5]]; var body = { '頂版': [0.5, 0.3], '側壁': [0.5, /S1/.test(m) ? 0.1 : 0.9], '隅角部': [0.25, /S1/.test(m) ? 0.2 : 0.8], '底版': [0.5, 0.6], '屋根部': [0.3, 0.1], '袖擁壁': [0.8, /S1/.test(m) ? 0.1 : 0.9] }[t];
+    return body ? [['any', t, body[0], body[1]]] : null;   // 点検状況・規制状況・KYなど、場所の決まらない物は図に出さない
+  }
+  function spLab(x) { var m = x.memo.split('\n'); return m[0].replace('本体', '').replace('全景', '') + (/起点を右/.test(m[1] || '') ? '(右)' : ''); }
+  function spWide(t) { var w = 0; t.split('').forEach(function (c) { w += c.charCodeAt(0) < 256 ? 8 : 13; }); return w + 34; }
+  function spFit(f) { return Math.min(CW / (f.x1 - f.x0), Math.max(200, CH - 160) / (f.y1 - f.y0)); }
+  function spList() {   // [{u, k: 札の名前, x, y, t, f}]
+    var C = P.rec.edits.ck; if (!C) return []; var key = JSON.stringify([C.kind, C.n, C.box, C.labs, C.pos, C.pn, CW > CH]); if (P.spc && P.spc.key === key) return P.spc.L;
+    var F0 = spFrames(), pg = (P.rec.pg || []).length, F = F0.filter(function (f) { return f.c !== 'none' && !(pg && !f.c); }), bl = [], sp = ckSpans(C), L = []; F.forEach(function (f) { if (bl.indexOf(f.b) < 0) bl.push(f.b); }); bl.sort(function (a, b) { return a - b; }); if (!F.length) return [];
+    ckItems(C).forEach(function (x) {
+      var i = sp.indexOf(x.span), W = spWant(x, i, C.n), one = !pg && bl.length < C.n; if (!W || x.ex) return; var G = F.filter(function (f) { return pg ? !f.b || f.b === i + 1 : f.b === (one ? bl[0] : bl[i]); }), done = [];
+      W.forEach(function (w, wi) {
+        var pick = function (c, s, px) { var q = G.filter(function (f) { return f.c === c; }); if (c === 'sub') { var e = q.filter(function (f) { return f.s === s; }); if (e.length) return e[0]; q = q.filter(function (f) { return !f.s; }); return q.length ? (s === 'A1' ? q[0] : q[q.length - 1]) : null; } if (c === 'any') return G.filter(function (f) { return f.t.indexOf(s) >= 0; })[0] || null; return q.length ? (px > 0.8 ? q[q.length - 1] : q[0]) : null; };
+        var px = w[2], py = w[3], f = pick(w[0], w[1], px); if (!f && w[4]) { px = w[5]; py = w[6]; f = pick(w[4], '', px); } if (!f && wi < W.length - 1) return; if (!f && !done.length && F0.some(function (z) { return z.ask; })) return; if (!f && !done.length) f = pick('under', '', px) || (pg ? null : G[0]); if (!f || done.indexOf(f) >= 0) return; done.push(f);
+        if ((one || (pg && !f.b && C.n > 1)) && f.c !== 'sub') px = (i + px) / C.n; var k = x.u + '#' + wi, pos = (C.pos || {})[k]; L.push({ u: x.u, k: k, it: x, t: spLab(x), f: f, px: px, py: py, x: pos && pos[0], y: pos && pos[1], fix: !!pos });
+      });
+    });
+    // 旗揚げやほかの札とかさならない所へ、少しずらす(その図を画面いっぱいに見たときの大きさで)
+    L.forEach(function (q, n) {
+      if (q.fix) return; var f = q.f, s = spFit(f), w = spWide(q.t) / s, h = 34 / s, fw = f.x1 - f.x0, fh = f.y1 - f.y0, tx = f.x0 + Math.max(w / 2 + 4 / s, Math.min(fw - w / 2 - 4 / s, q.px * fw)), ty = f.y1 - Math.max(h / 2 + 4 / s, Math.min(fh - h / 2 - 4 / s, q.py * fh)), nb = spNear(q.it, f), bd = spBody(f), best = Infinity, bx = tx, by = ty;
+      if (nb) { tx = nb.x; ty = nb.y + 30 / s; } else if (bd) { tx = q.px < 0.1 ? bd.x0 - w / 2 : q.px > 0.9 ? bd.x1 + w / 2 : bd.x0 + q.px * (bd.x1 - bd.x0); ty = q.py < 0.1 ? bd.y1 + 34 / s : q.py > 0.89 ? bd.y0 - 34 / s : bd.y1 - q.py * (bd.y1 - bd.y0); } bx = tx; by = ty;
+      var O = L.filter(function (o, j) { return j !== n && o.f === f && o.x != null && (j < n || o.fix); }), B = P.flags.filter(function (g) { return g.box.x1 > f.x0 && g.box.x0 < f.x1 && g.box.y1 > f.y0 && g.box.y0 < f.y1; });
+      for (var a = -14; a <= 14; a++) for (var b = -12; b <= 12; b++) { var x = tx + a * 26 / s, y = ty + b * h * 0.6; if (x - w / 2 < f.x0 || x + w / 2 > f.x1 || y - h / 2 < f.y0 || y + h / 2 > f.y1) continue; var c = Math.hypot((x - tx) * s, (y - ty) * s); if (bd && !nb && (q.py < 0.1 || q.py > 0.89) && y + h / 2 > bd.y0 && y - h / 2 < bd.y1 && x + w / 2 > bd.x0 && x - w / 2 < bd.x1) c += 150;
+        O.forEach(function (o) { var ow = spWide(o.t) / s; if (Math.abs(o.x - x) < (ow + w) / 2 + 3 / s && Math.abs(o.y - y) < h + 3 / s) c += 5000; }); B.forEach(function (g) { var ox = Math.min(x + w / 2, g.box.x1) - Math.max(x - w / 2, g.box.x0), oy = Math.min(y + h / 2, g.box.y1) - Math.max(y - h / 2, g.box.y0); if (ox > 0 && oy > 0) c += 60 + 500 * ox * oy / (w * h); }); f.tp.forEach(function (t) { if (Math.abs(t.x - x) < w / 2 + 6 / s && Math.abs(t.y - y) < h / 2 + 6 / s) c += 45; }); if (c < best) { best = c; bx = x; by = y; } }
+      q.x = bx; q.y = by;
+    });
+    P.spc = { key: key, L: L }; return L;
+  }
+  function spOn() { return P && !P.spOff && !FIN && P.rec.edits.ck; }
+  function spDraw(c) {
+    if (!spOn()) return; var C = P.rec.edits.ck; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    spList().forEach(function (q) {
+      var v = C.ph[q.u]; if (v === 'x') return; var x = sx(q.x), y = sy(q.y), w = spWide(q.t), small = V.s < spFit(q.f) * 0.55; if (x < -w || y < -30 || x > CW + w || y > CH + 30) return; c.lineWidth = 2; c.strokeStyle = '#fff';
+      if (small || v) { c.beginPath(); c.arc(x, y, small ? 6 : 12, 0, 6.3); c.fillStyle = v ? '#1c8a47' : '#e07a00'; c.fill(); c.stroke(); if (v && !small) { c.beginPath(); c.moveTo(x - 5, y); c.lineTo(x - 1.5, y + 4); c.lineTo(x + 5.5, y - 4.5); c.lineWidth = 2.6; c.stroke(); } return; }
+      c.beginPath(); if (c.roundRect) c.roundRect(x - w / 2, y - 16, w, 32, 16); else c.rect(x - w / 2, y - 16, w, 32); c.fillStyle = SPM === q.k ? '#1f6fd6' : 'rgba(224,122,0,.94)'; c.fill(); c.stroke();
+      var ix = x - w / 2 + 17; c.lineWidth = 1.7; c.strokeRect(ix - 7, y - 4, 14, 9.5); c.beginPath(); c.arc(ix, y + 0.8, 2.6, 0, 6.3); c.moveTo(ix - 3, y - 4); c.lineTo(ix - 1.5, y - 6.5); c.lineTo(ix + 1.5, y - 6.5); c.lineTo(ix + 3, y - 4); c.stroke(); c.font = 'bold 13px ' + FONT; c.textAlign = 'left'; c.fillStyle = '#fff'; c.fillText(q.t, ix + 11, y + 0.5);
+    });
+  }
+  function spTap(px, py) {
+    if (!spOn()) return false; if (SPM) { var C = P.rec.edits.ck; C.pos = C.pos || {}; C.pos[SPM] = [Math.round(wx(px) * 100) / 100, Math.round(wy(py) * 100) / 100]; SPM = null; ckCommit(); drawInk(); barDraw(); return true; }
+    var L = spList(), ph = P.rec.edits.ck.ph; for (var i = L.length - 1; i >= 0; i--) { var q = L[i], v = ph[q.u]; if (v === 'x' || V.s < spFit(q.f) * 0.55) continue; var w = v ? 16 : spWide(q.t) / 2 + 3; if (Math.abs(sx(q.x) - px) <= w && Math.abs(sy(q.y) - py) <= 21) { spPop(q); return true; } } spClose(); return false;
+  }
+  function spClose() { $('spp').style.display = 'none'; }
+  function spPop(q) {
+    hidePanel(); var v = P.rec.edits.ck.ph[q.u], m = q.it.memo.split('\n'), g = gpFor(q.it), el = $('spp'), n = ckSpans(P.rec.edits.ck).length;
+    el.innerHTML = '<div class="sph"><div><b>' + esc(m[0]) + '</b><span class="small">' + (n > 1 ? '第' + esc(q.it.span) + '径間　' : '') + esc(m[1] || '') + (v ? '　✓ ' + v.map(esc).join('、') : '') + '</span></div>' + (g ? '<button class="mini ckg1" data-pv="' + g.id + '" aria-label="前回の写真"><img data-pi="' + g.id + '" alt="前回"></button>' : '') + '<button class="x" data-sp="close" aria-label="閉じる">✕</button></div>' +
+      (v ? '<div class="prow"><button data-sp="more" style="flex:1">もう1枚撮った</button><button data-sp="undo" class="del">取り消す</button></div>' : '<button class="pri" data-sp="shot">撮った　' + esc(nextPhotoId()) + '</button><div class="prow"><button class="mini" data-sp="none">この橋にはない</button><button class="mini" data-sp="move">場所を動かす</button></div>');
+    el.style.display = ''; var W = el.offsetWidth, H = el.offsetHeight, r = wrap.getBoundingClientRect(), x = r.left + sx(q.x) - W / 2, y = r.top + sy(q.y) + 24; if (y + H > window.innerHeight - 50) y = r.top + sy(q.y) - H - 24; el.style.left = Math.max(8, Math.min(window.innerWidth - W - 8, x)) + 'px'; el.style.top = Math.max(r.top + 4, y) + 'px'; el._q = q; if (g) ppFill(el);
+  }
+  $('spp').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-sp]'); if (!b || !P) return; var a = b.getAttribute('data-sp'), q = $('spp')._q, C = P.rec.edits.ck; spClose(); if (a === 'close') return;
+    if (a === 'move') { SPM = q.k; drawInk(); $('hint').textContent = '「' + q.t + '」を置く場所をタップしてください'; return toast('置く場所を、図面の上でタップしてください', 3500); }
+    if (a === 'shot') C.ph[q.u] = [ckShot()]; else if (a === 'more') C.ph[q.u].push(ckShot()); else if (a === 'none') C.ph[q.u] = 'x'; else if (a === 'undo') { var o = C.ph[q.u]; delete C.ph[q.u]; o.slice().reverse().forEach(ckDrop); }
+    ckCommit(); drawInk(); barDraw(); spHud(); if (a === 'shot' || a === 'more') toast('写真 ' + C.ph[q.u][C.ph[q.u].length - 1] + ' = ' + q.it.memo.replace('\n', ' '), 2200);
+  });
+  function spLeftIn(f) { var ph = P.rec.edits.ck.ph, s = {}; return spList().filter(function (q) { if (q.f !== f || ph[q.u] || s[q.u]) return false; s[q.u] = 1; return true; }); }
+  function spHud() {   // いま見ている図の残り。残したまま別の図へ移ったら知らせる
+    var el = $('spn'); if (!spOn()) { el.style.display = 'none'; SPX = null; return; } var X = wx(CW / 2), Y = wy(CH / 2), f = spFrames().filter(function (z) { return X >= z.x0 && X <= z.x1 && Y >= z.y0 && Y <= z.y1; })[0] || null; if (f && ((f.c === 'none' && !f.nm) || V.s < spFit(f) * 0.55)) f = null;
+    if (SPX && SPX !== f && spFrames().indexOf(SPX) >= 0) { var R = spLeftIn(SPX), id = SPX.x0 + '_' + SPX.y0; if (R.length && SPW[id] !== R.length) { SPW[id] = R.length; toast('「' + (SPX.t || '前の図') + '」に、まだ撮っていない状況写真が ' + R.length + ' 枚あります: ' + R.map(function (q) { return q.t; }).join('・'), 6000); } }
+    SPX = f; var n = f ? spLeftIn(f).length : 0; el.style.display = f && (f.ask || f.nm || spList().some(function (q) { return q.f === f; })) ? '' : 'none'; el.className = f && f.ask ? 'ask' : n ? '' : 'ok'; if (f) el.disabled = !f.ask && !f.nm, el.textContent = f.ask ? 'この図の名前を選ぶ ▸' : (f.t || 'この図') + '　状況写真 ' + (n ? 'あと ' + n + ' 枚' : '✓');
+  }
+  $('spn').onclick = function () {
+    var f = SPX, C = P && P.rec.edits.ck; if (!f || !C || !(f.ask || f.nm)) return; var k = spKey(f), cur = (C.pn || {})[k] || ['', 0], N = C.kind === 'ped' ? ['下面', '通路', '側面', '階段'] : ['桁下面', '橋面', '側面']; N.push('A1橋台'); for (var i = 1; i < C.n && i < 10; i++) N.push('P' + i + '橋脚'); N.push('A2橋台', '健全部・その他');
+    $('dlg').innerHTML = '<div class="dbox"><h2>この図は何の図?</h2>' + (C.n > 1 ? '<label>径間<select id="d_sp">' + opt('0', '全部の径間が入っている', String(cur[1])) + ckSpans(C).map(function (s, j) { return opt(String(j + 1), '第' + s + '径間だけ', String(cur[1])); }).join('') + '</select></label>' : '') + '<div class="spg">' + N.map(function (t) { return '<button data-n="' + t + '" class="' + (t === cur[0] ? 'on' : '') + '">' + t + '</button>'; }).join('') + '</div><div class="row end"><button id="d_no">やめる</button></div></div>'; $('dlg').style.display = ''; $('d_no').onclick = closeDlg;
+    [].forEach.call($('dlg').querySelectorAll('[data-n]'), function (b) { b.onclick = function () { C.pn = C.pn || {}; C.pn[k] = [b.getAttribute('data-n'), $('d_sp') ? +$('d_sp').value : 0]; closeDlg(); SPX = null; ckCommit(); drawInk(); spHud(); }; });
+  };
+  $('bsp').onclick = function () { if (!P) return; spClose(); if (!P.rec.edits.ck) { toast('はじめに橋の種類と径間の数を決めると、図面にボタンが出ます', 4000); return setScene('p'); } P.spOff = !P.spOff; drawInk(); barDraw(); spHud(); if (P.spOff) toast('図面の状況写真ボタンをかくしました。もう一度押すと出ます', 2500); };
 
   // ================= 写真メモ(iPadで撮って、寸法を書き込む) =================
   // rec.cm = [{id: 絵, x, y: 図面の場所, n: 名前, w, h, t, an: [{k:'dim', c, a:[x,y], b:[x,y], t} | {k:'pen', c, p:[[x,y]…]} | {k:'txt', c, a:[x,y], t}]}](場所は写真の中の割合 0〜1)
@@ -5062,7 +5160,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('who').addEventListener('input', function () { SET.who = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3); this.value = SET.who; saveSet(); $('idprev').textContent = nextPhotoId(); });
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
-  window.__y = { rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  window.__y = { spList: spList, spFrames: spFrames, rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function (b) { fit(b); invalidate(); pgShow(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
   // ================= 電波なしで開けるようにする(sw.js が本体とPDFの部品を保存する) =================
   (function () {
     var off = $('off'), say = function (t, c) { off.textContent = t; off.className = 'small ' + (c || ''); };
