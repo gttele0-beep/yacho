@@ -53,6 +53,17 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 .szrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 2px}.szb{display:flex;gap:4px;flex:none}.mini.on{background:#16467f;color:#fff}.szn b{color:#e00000}.szv{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:8px 0;font-size:16px}.szv button{min-width:50px;padding:0 8px;font-size:17px;color:#16202e}.szv button.on{background:#fff6dc;border:2px solid #e0a000;color:#16202e}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.pad button{font-size:18px}.pad button:last-child{font-size:13px}.szok{width:100%;margin-top:6px}
 #upd{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff6dc;border:1px solid #e0b64a;border-radius:12px;padding:8px 8px 8px 16px;margin-bottom:12px;font-size:15px}#off{margin:-6px 0 14px}#off.ok{color:#1c6b3a}#off.ng{color:#b42318}
+#ck{position:fixed;inset:0;z-index:8;background:#eef1f5;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.ckh{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #cfd6e2;flex-wrap:wrap}.ckt{display:flex;gap:6px;flex:1;justify-content:center}.cki{font-size:13px;color:#51607a;white-space:nowrap}.cki b{font-size:16px;color:#16202e}
+.ckn{display:inline-block;min-width:20px;padding:1px 6px;margin-left:6px;border-radius:12px;background:#d9480f;color:#fff;font-size:12.5px;line-height:18px;text-align:center;box-sizing:border-box}.ckn.ok{background:#1c8a47}
+.ckb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 40px}.ckb>*{max-width:1000px;margin-left:auto;margin-right:auto}.ckb h3{font-size:15px;margin-top:14px;margin-bottom:8px}.cks{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.ckg{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}.ckc{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border:2px solid #d5dbe5;border-radius:14px;padding:8px;align-content:space-between}.ckc.nx{border-color:#e08a00;background:#fffaf0}.ckc.ok{border-color:#1c8a47;background:#eaf7ee}.ckc.no{background:#e6e9ee;opacity:.8}
+.ckm{flex:1 1 100%;min-height:84px;border:none;background:none;text-align:left;padding:4px 6px;color:#16202e;display:flex;flex-direction:column;gap:3px;font-size:16px}.ckv{margin-top:auto;font-size:13px;color:#51607a;font-weight:500}.ok .ckv{color:#1c6b3a;font-weight:700}.nx .ckv{color:#a65f00;font-weight:700}.ckc .mini{min-height:44px;flex:1}
+.ckadd{display:block;width:100%;margin-top:14px;border-style:dashed;color:#2a6bbf;font-weight:500}
+.ckr{display:flex;gap:12px;background:#fff;border:1px solid #d5dbe5;border-radius:12px;padding:8px;margin-bottom:8px}.cksy{flex:0 0 150px;text-align:left;display:flex;flex-direction:column;justify-content:center;padding:4px 10px;font-size:14px}.ckes{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;overflow-x:auto}.ckes>div{display:flex;gap:5px}.ckes.flat{flex-direction:row;flex-wrap:wrap}
+.cke{flex:none;min-width:56px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #cfd6e2;border-radius:9px;font-size:15px;font-weight:600;background:#fff;touch-action:none;box-sizing:border-box}.c_n{background:#1c8a47;border-color:#1c8a47;color:#fff}.c_f{background:#fdecea;border-color:#f0b5ae;color:#b42318}.c_d{background:#e0483a;border-color:#e0483a;color:#fff}.c_x{background:#e6e9ee;color:#8a94a5;text-decoration:line-through}.cke.pick{outline:4px solid #2a6bbf;outline-offset:-1px}
+.ckleg{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}.ckleg .cke{height:32px;font-size:12px;padding:0 8px}.ckf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #cfd6e2}.ckf button{min-height:52px;flex:1 1 auto}.ckf b{min-width:3.4em}
+.ckbig{font-size:20px;font-weight:700;margin-top:10px}.ckbig.ok{color:#1c6b3a}.ckbig.ng{color:#c2410c}.ckl{display:flex;gap:12px;width:100%;text-align:left;margin-bottom:8px;color:#16202e;font-weight:500;padding:10px 14px;line-height:1.6}.ckl b{white-space:nowrap}.ckfin{display:block;width:100%;min-height:56px;font-size:17px;margin-top:20px}.mt td{white-space:nowrap}.mt input{width:64px!important;display:inline-block!important;min-height:44px}.lft{color:#c2410c}
 #pgn{display:inline-flex;gap:2px;align-items:center;font-size:14px;font-weight:700}#pgt{min-width:3.4em;text-align:center}
 #ulp{position:fixed;right:10px;top:calc(70px + env(safe-area-inset-top));z-index:6;width:330px;max-width:92vw;max-height:60%;overflow:auto;background:#fff;border:1px solid #c3ccda;border-radius:14px;box-shadow:0 8px 28px rgba(20,40,80,.25);padding:10px 12px;box-sizing:border-box}
 #ulp .ph{display:flex;align-items:center;font-size:15px}#ulp .ph b{flex:1}#ulp .x{min-height:36px;min-width:36px;padding:0;border:none;font-size:18px;color:#51607a}.ulop{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:8px 0}.ulop input{flex:1;min-height:36px}
@@ -87,6 +98,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <button id="bundo">1つ戻す</button>
 <button id="bfit">全体</button>
 <span id="pgn" style="display:none"><button id="pgp" aria-label="前のページ">‹</button><span id="pgt"></span><button id="pgx" aria-label="次のページ">›</button></span>
+<button id="bck">撮る物</button>
 <button id="bul">下敷き</button>
 <button id="bfinger">指で書く:切</button>
 <span class="sep"></span>
@@ -108,6 +120,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <p class="small" style="margin-top:10px">写真IDは「月日+記号+3けたの番号」。旗揚げで「撮った」「前回と同じ」などを押すたびに、次の番号が付きます。</p>
 </div>
 </div></div>
+<div id="ck" style="display:none"></div>
 <div id="dlg" style="display:none"></div>
 <input type="file" id="pfile" accept="application/pdf,image/*" multiple style="display:none">
 <input type="file" id="file" accept=".dxf,.DXF,application/dxf,application/octet-stream,text/plain" style="display:none">
@@ -3310,7 +3323,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作9';
+  var VERSION = '野帳2 試作10';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3474,7 +3487,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     if (!ext || !(ext.x1 > ext.x0)) { toast('図面の中身が見つかりませんでした', 4000); return false; }
     ulPanel(false);
     rec.edits = rec.edits || emptyEdits(); rec.edits.flags = rec.edits.flags || {}; rec.edits.strokes = rec.edits.strokes || [];
-    P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, ext0: ext, sel: null }; ulExt();
+    P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, ext0: ext, sel: null, A: pr.A }; ulExt(); $('ck').style.display = 'none';
     hist = [JSON.stringify(rec.edits)]; hpos = 0;
     P.byLi = {}; dxf.ents.forEach(function (d) { if (d.li != null) P.byLi[d.li] = d; });
     applyTexts();
@@ -3523,11 +3536,11 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function saveNow() {
     if (!P || !dirtySave) return Promise.resolve();
     dirtySave = false; clearTimeout(saveT);
-    var r = P.rec, light = { id: r.id, name: r.name, job: r.job || '', fd: r.fd || '', ul: r.ul || [], pg: r.pg || [], edits: r.edits, shots: r.shots || [], updated: r.updated, created: r.created, nflags: P.flags.length, ndone: doneCount(), nst: r.edits.strokes.length, exportedAt: r.exportedAt || 0 };
+    var r = P.rec, light = { id: r.id, name: r.name, job: r.job || '', fd: r.fd || '', ul: r.ul || [], pg: r.pg || [], sk: r.sk || null, fin: r.fin || 0, left: ckNum(), edits: r.edits, shots: r.shots || [], updated: r.updated, created: r.created, nflags: P.flags.length, ndone: doneCount(), nst: r.edits.strokes.length, exportedAt: r.exportedAt || 0 };
     if (memStore) { memStore[r.id] = { rec: light, buf: P.buf }; return Promise.resolve(); }
     return DB.put(light).then(function () { $('saved').textContent = '保存しました'; setTimeout(function () { $('saved').textContent = ''; }, 1200); }).catch(function (e) { $('saved').textContent = '保存できませんでした'; });
   }
-  function undo() { endSize(); if (hpos > 0) { hpos--; P.rec.edits = JSON.parse(hist[hpos]); commit(true); if (P.sel) showPanel(P.sel); } }
+  function undo() { endSize(); if (hpos > 0) { var was = ckIds(); hpos--; P.rec.edits = JSON.parse(hist[hpos]); ckAfterUndo(was); commit(true); if (P.sel) showPanel(P.sel); } }
   function doneCount() { var n = 0; P.flags.forEach(function (f) { var s = statusOf(f, P.rec.edits.flags[f.key]); if (s && s !== 'part') n++; }); return n; }
   window.addEventListener('pagehide', function () { saveNow(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) saveNow(); });
@@ -3835,7 +3848,8 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
       }
     });
     ed.strokes.forEach(function (s) { var L = STROKE_LAYER[s.c] || STROKE_LAYER.r; need[L.name] = L.color; if (s.p.length > 1) extra.push({ type: 'LWPOLYLINE', layer: L.name, pts: [].concat.apply([], s.p), color: 0 }); });
-    var info = ['YACHO1']; (P.rec.shots || []).forEach(function (x) { info.push('T ' + x.id + ' ' + Math.round(x.t / 1000)); });
+    var info = ['YACHO1']; ckExport(pr, info, extra, need);
+    (P.rec.shots || []).forEach(function (x) { info.push('T ' + x.id + ' ' + Math.round(x.t / 1000)); });
     if (info.length > 1) { var fr0 = (pr.A.frames || [])[0] || { x0: P.ext.x0, y0: P.ext.y0 }; need['野帳_情報'] = 8; extra.push({ type: 'MTEXT', layer: '野帳_情報', x: fr0.x0, y: fr0.y0 - pr.hMed * 2, h: pr.hMed * 0.5, text: info.join('\\P'), color: 0 }); }
     var newLayers = Object.keys(need).map(function (n) { var L = { name: n, color: need[n] }; if (n === '野帳_メモ' || n === '野帳_情報') L.noPlot = true; return L; });
     var flags = pr.flags.map(function (f) { return Object.assign({}, f, { rewrite: false }); });
@@ -3898,11 +3912,12 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('bundo').onclick = undo;
   $('bfinger').onclick = function () { fingerDraw = !fingerDraw; this.classList.toggle('on', fingerDraw); this.textContent = fingerDraw ? '指で書く:入' : '指で書く:切'; };
   $('bout').onclick = doExport;
-  $('bhome').onclick = function () { saveNow().then(function () { ulPanel(false); P = null; UL = {}; $('work').style.display = 'none'; $('home').style.display = ''; drawHome(); }); };
+  $('bhome').onclick = function () { saveNow().then(function () { ulPanel(false); var lf = ckNum(), fn = P.rec.fin; $('ck').style.display = 'none'; if (lf && !fn) toast('「' + P.rec.name + '」は、撮る物がまだ ' + lf + ' 件残っています', 4000); P = null; UL = {}; $('work').style.display = 'none'; $('home').style.display = ''; drawHome(); }); };
   var toastT = 0;
   function toast(t, ms) { var n = $('note'); n.textContent = t; n.style.opacity = '1'; clearTimeout(toastT); toastT = setTimeout(function () { n.style.opacity = '0'; }, ms || 2800); }
   function hud() {
     if (!P) return;
+    ckBtn();
     $('prog').innerHTML = (P.flags.length ? '旗揚げ <b>' + doneCount() + '</b> / ' + P.flags.length + ' 済' : '書き込み <b>' + P.rec.edits.strokes.length + '</b> 本') + '　次の写真 <b>' + esc(nextPhotoId()) + '</b>';
     $('hud').textContent = VERSION + '　描き直し ' + Math.round(stat.last) + '・平均 ' + Math.round(stat.avg) + ' ミリ秒　線 ' + P.rec.edits.strokes.length + '　消えた回数 ' + stat.blank;
   }
@@ -3941,7 +3956,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
         if (j) h += '<div class="folds">' + kids(HV, HF).map(function (f) { var c = cnt(f.id), o = c.filter(isOut).length, on = S && S.f[f.id]; return '<div class="fold' + (on ? ' sel' : '') + '"><button class="fo" data-fold="' + f.id + '">' + (S ? '<span class="ck">✓</span>' : '') + foldSvg(f.c) + '<span class="bn"><b>' + esc(f.name) + '</b><span class="small">' + c.length + ' 橋' + (o ? '・<span class="okt">書き出し済み ' + o + '</span>' : '') + '</span></span></button>' + (S ? '' : '<button class="fe" data-editfold="' + f.id + '" aria-label="フォルダの変更">⋯</button>') + '</div>'; }).join('') + (S ? '' : '<button class="newf" data-newfold="1">＋ フォルダを作る</button>') + '</div>';
         h += '<div class="card"><div class="lh"><h2>野帳の一覧</h2><div class="selbar">' + (S ? '<b>' + nS + ' 件</b><button class="pri" data-domove="1"' + (nS ? '' : ' disabled') + '>移す先を選ぶ</button><button data-selmode="0">やめる</button>' : (rs.length || kids(HV || '-', HF).length) && JOBS.length ? '<button data-selmode="1">選んで移す</button>' : '') + '<select id="sortk"><option value="last">最近使った順</option><option value="name"' + (SORT === 'name' ? ' selected' : '') + '>名前順</option></select></div></div>' + (rs.length ? rs.map(function (r, i) {
           var pct = r.nflags ? Math.round((r.ndone || 0) / r.nflags * 100) : 0;
-          return '<div class="rec' + (S && S.r[r.id] ? ' sel' : '') + '"><button class="open" data-open="' + esc(r.id) + '">' + (S ? '<span class="ck">✓</span>' : '<span class="no">' + (i + 1) + '</span>') + '<span class="bn"><b>' + esc(r.name) + '</b><span class="small">' + fmtD(r.updated || r.created) + ' 保存' + (isOut(r) ? '・<span class="okt">書き出し済み</span>' : '') + '</span></span><span class="pg">' + (r.nflags ? '<span class="bar"><i style="width:' + pct + '%"></i></span><span class="small">旗揚げ ' + (r.ndone || 0) + ' / ' + r.nflags + ' 済</span>' : '<span class="small">書き込み ' + (r.nst || 0) + ' 本</span>') + '</span></button>' + (S ? '' : '<button class="mini" data-editrec="' + esc(r.id) + '">変更</button>') + '</div>';
+          return '<div class="rec' + (S && S.r[r.id] ? ' sel' : '') + '"><button class="open" data-open="' + esc(r.id) + '">' + (S ? '<span class="ck">✓</span>' : '<span class="no">' + (i + 1) + '</span>') + '<span class="bn"><b>' + esc(r.name) + '</b><span class="small">' + fmtD(r.updated || r.created) + ' 保存' + (isOut(r) ? '・<span class="okt">書き出し済み</span>' : '') + (r.fin ? '・<span class="okt">点検おわり' + (r.left ? '(残り ' + r.left + ')' : '') + '</span>' : r.left ? '・<span class="lft">撮る物 残り ' + r.left + '</span>' : '') + '</span></span><span class="pg">' + (r.nflags ? '<span class="bar"><i style="width:' + pct + '%"></i></span><span class="small">旗揚げ ' + (r.ndone || 0) + ' / ' + r.nflags + ' 済</span>' : '<span class="small">書き込み ' + (r.nst || 0) + ' 本</span>') + '</span></button>' + (S ? '' : '<button class="mini" data-editrec="' + esc(r.id) + '">変更</button>') + '</div>';
         }).join('') : '<p class="small">' + (HF ? 'このフォルダには、まだ野帳がありません。' : all.length ? 'フォルダに入っていない野帳はありません。' : 'まだ野帳がありません。上のボタンで作ると、ここに並びます。') + '</p>') + '</div>';
       }
       $('list').innerHTML = h;
@@ -3975,7 +3990,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     $('d_del').onclick = function () { if (!confirm('「' + r.name + '」の図面と書き込みを、このiPadから消します。元に戻せません。消しますか?')) return; delImgs(r).catch(function () { }); (memStore ? (delete memStore[r.id], Promise.resolve()) : DB.del(r.id)).then(function () { closeDlg(); drawHome(); }); };
   }
   function newRec(name, buf, ex) {
-    var rec = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, job: HV || '', fd: HF || '', ul: (ex && ex.ul) || [], pg: (ex && ex.pg) || [], edits: emptyEdits(), shots: [], created: Date.now(), updated: Date.now() };
+    var rec = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, job: HV || '', fd: HF || '', ul: (ex && ex.ul) || [], pg: (ex && ex.pg) || [], sk: (ex && ex.sk) || null, edits: emptyEdits(), shots: [], created: Date.now(), updated: Date.now() };
     if (!openRec(rec, buf)) return;
     var keep = function () { dirtySave = true; saveNow(); };
     if (memStore) { memStore[rec.id] = { rec: rec, buf: buf }; return; }
@@ -4201,8 +4216,228 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     $('d_ok').onclick = function () {
       var nm = $('d_name').value.trim(), g = function (id, mn) { var n = parseInt($(id).value, 10); return n >= mn && n <= 20 ? n : -1; }, o = { s: g('d_s', 1), g: g('d_g', 1), c: g('d_c', 0), v: v };
       if (!nm) { $('d_msg').textContent = '名前を入れてください。'; return; } if (o.s < 0 || o.g < 0 || o.c < 0) { $('d_msg').textContent = '数は 1〜20(横桁は 0〜20)で入れてください。'; return; } if (!v.length) { $('d_msg').textContent = '作る図を1つ以上選んでください。'; return; }
-      var b = baseDxf(sketchFigs(o)); closeDlg(); newRec(nm, b.buf, { pg: b.boxes });
+      var b = baseDxf(sketchFigs(o)); closeDlg(); newRec(nm, b.buf, { pg: b.boxes, sk: { s: o.s, g: o.g, c: o.c } });
     };
+  }
+
+  // ================= 撮る物リスト(状況写真・NON-a・帰る前チェック) =================
+  // edits.ck = { kind, n: 径間数, box, g: 桁, m: 主桁を縦にいくつに分けるか, c: 横桁, src: 'dxf'(図面にある要素)|'grid'(桁の本数から),
+  //   ph: {枠: [写真ID…] | 'x'(ない)}, ex: [{u, span, memo}](足した枠), mem: {径間: [{s: 記号, r: 上2けたの最大, a, b: 下2けたの範囲}]}, el: {'径間|Mg0101': {s: 'n'(NON-aを撮った)|'d'(損傷あり)|'x'(ない), id}} }
+  var CKK = [['bridge', '橋梁'], ['ped', '歩道橋'], ['culvert', 'カルバート(ボックス)'], ['underpass', '地下道(階段・屋根付き)']];
+  // 枠の並びは、調書作成システムの現地状況写真のテンプレートと同じ
+  function ckPerSpan(k, i, n, box) {
+    var body = [['正面', '正面\n起点側から'], ['側面', '側面\n起点を左に'], ['側面', '側面\n起点を右に'], ['橋面', '橋面\n起点側から'], ['頂版', '頂版'], ['側壁', 'S1側壁'], ['側壁', 'S2側壁'], ['隅角部', '頂版(隅角部)\nS1側壁側'], ['隅角部', '頂版(隅角部)\nS2側壁側'], ['底版', '底版']], L, d;
+    if (k === 'culvert') return body;
+    if (k === 'underpass') { if (i === 1) return body; d = i === 2 ? '終点側から' : '起点側から'; return [['階段部', '正面(階段部)\n' + d], ['側面', '側面\n' + d], ['屋根部', '屋根部\n' + d], ['袖擁壁', 'S1側袖擁壁\n' + d], ['袖擁壁', 'S2側袖擁壁\n' + d], ['舗装', '舗装\n' + d]]; }
+    if (k === 'ped') { L = [['正面', '正面\n起点側から'], ['側面', '側面\n起点を左に'], ['通路', '通路\n起点側から'], ['床組', '床組\n起点側から']]; if (i === 1) L.push(['起点側階段', '起点側階段']); if (i === n) L.push(['終点側階段', '終点側階段']); if (i < n) L.push(['橋脚', 'P' + i + '橋脚']); return L; }
+    L = [['正面全景', '正面全景\n起点側から'], ['側面全景', '側面全景\n起点を左に'], ['橋面', '橋面\n起点側から'], ['床組', '床組\n起点側から']];
+    if (i === 1) L.push(['A1橋台', 'A1橋台']); L.push(i < n ? ['橋脚', 'P' + i + '橋脚'] : ['A2橋台', 'A2橋台']);
+    if (i === 1) L.push(['支承', 'A1支承本体\n終点側から']); L.push(['支承', (i < n ? 'P' + i : 'A2') + '支承本体\n起点側から']);
+    if (i === 1) L.push(['伸縮装置', 'A1伸縮装置\n起点を左に']); if (i === n) L.push(['伸縮装置', 'A2伸縮装置\n起点を左に']);
+    if (box) L.push(['箱桁内部', 'G1箱桁内部\n起点側から'], ['箱桁内部', 'G2箱桁内部\n起点側から']); return L;
+  }
+  function ckFirst(k, box) {
+    var L = k === 'culvert' || k === 'underpass' ? [['橋名板', '橋名板'], ['銘板', '銘板']] : [['橋歴板', '橋歴板'], ['竣工歴板', '竣工歴板'], ['塗装歴表', '塗装記録表'], ['橋名板', '橋名板']];
+    L.push(['点検状況', '点検状況']); if (k === 'bridge' && box) L.push(['酸素濃度', '酸素濃度計測状況']); L.push(['規制状況', '規制状況'], ['KY状況', 'KY状況']); return L;
+  }
+  function ckLab(C, i) { return C.kind === 'underpass' ? '1-' + i : (C.labs && C.labs[i - 1]) || String(i); }
+  function ckSpans(C) { var o = []; for (var i = 1; i <= C.n; i++) o.push(ckLab(C, i)); return o; }
+  function ckItems(C) {   // [{u: 枠の名前, span, tag, memo, first}]
+    var o = [], cnt = {}, add = function (t, sp, f) { var k = sp + '|' + t[0]; cnt[k] = (cnt[k] || 0) + 1; o.push({ u: 'std|' + k + '|' + cnt[k], span: sp, tag: t[0], memo: t[1], first: f }); };
+    for (var i = 1; i <= C.n; i++) { var sp = ckLab(C, i); if (i === 1) ckFirst(C.kind, C.box).forEach(function (t) { add(t, sp, true); }); ckPerSpan(C.kind, i, C.n, C.box).forEach(function (t) { add(t, sp, false); }); }
+    (C.ex || []).forEach(function (x) { o.push({ u: x.u, span: x.span, tag: 'その他', memo: x.memo, ex: true }); }); return o;
+  }
+  var SYM = { Mg: '主桁', Gb: 'ゲルバー部', Cr: '横桁', St: '縦桁', Ds: '床版', Cf: '対傾構', Lu: '上横構', Ll: '下横構', Rg: 'ラーメン主構(桁)', Rp: 'ラーメン主構(脚)', Cn: 'PC定着部', Co: '外ケーブル', Pw: '柱部・壁部', Pb: '梁部', Pc: '隅角部・接合部', Ap: '胸壁', Ac: '竪壁', Aw: '翼壁', Ff: 'フーチング', Bh: '支承本体', Ba: 'アンカーボルト', Bm: '沓座モルタル', Bc: '台座コンクリート', Ss: '落橋防止構造', Sd: '横変位拘束構造', Se: '落橋防止その他', Ra: '高欄', Gf: '防護柵', Fg: '地覆', Me: '中央分離帯', Ej: '伸縮装置', Si: '遮音施設', Cu: '縁石', Pm: '舗装', Dr: '排水ます', Dp: '排水管', Ip: '点検施設', Ut: '添架物', Ww: '袖擁壁', Ct: '頂版', Sw: '側壁', Cb: '底版', Iw: '隔壁', Jo: '断面方向連結部', Lj: '縦断方向連結部', Eg: '目地部', Sg: '周辺地盤', Rd: '路上' };
+  var SYMO = Object.keys(SYM);
+  // 桁の本数などから、要素の数の目安を作る。番号の付け方は要領の付録-1(主桁=上2けたが桁、横桁・下部工=下2けた、01=起点側・02=終点側。第2径間からの下部工は02だけ)
+  function ckGrid(C, i) {
+    var L = [], n = C.n, g = C.g, p = function (s, r, a, b) { if (r > 0 && b >= a) L.push({ s: s, r: r, a: a, b: b }); }, a0 = i === 1 ? 1 : 2;
+    if (C.kind === 'culvert' || (C.kind === 'underpass' && i === 1)) { p('Ct', 1, 1, 1); p('Sw', 2, 1, 1); p('Cb', 1, 1, 1); p('Aw', 2, 1, 2); p('Eg', 1, 1, 1); p('Gf', 2, 1, 1); p('Fg', 2, 1, 1); p('Pm', 1, 1, 1); return L; }
+    if (C.kind === 'underpass') { p('Ww', 2, 1, 1); p('Pm', 1, 1, 1); return L; }
+    p('Mg', g, 1, C.m); if (g > 1) { p('Cr', g - 1, 1, C.c); p('Ds', g + 1, 1, C.m); }
+    if (i === 1) { p('Ap', 1, 1, n === 1 ? 2 : 1); p('Ac', 1, 1, n === 1 ? 2 : 1); p('Aw', 2, 1, n === 1 ? 2 : 1); } else if (i === n) { p('Ap', 1, 2, 2); p('Ac', 1, 2, 2); p('Aw', 2, 2, 2); }
+    if (i < n) { p('Pw', 1, 2, 2); p('Pb', 1, 2, 2); }
+    p('Bh', g, 1, 2); p('Ba', g, 1, 2); p('Bm', g, 1, 2); p(C.kind === 'ped' ? 'Ra' : 'Gf', 2, 1, 1); p('Fg', 2, 1, 1); p('Ej', 1, a0, 2); p('Pm', C.kind === 'ped' ? 1 : 2, 1, 1); p('Dr', 2, 1, 1); return L;
+  }
+  // 図面(前回の損傷図)に書いてある要素:損傷のある要素と、NON-a の要素
+  function ckDxf() {
+    if (P.ckd) return P.ckd; var o = {}, F = (P.A && P.A.frames) || [], C = P.rec.edits.ck, bl = [];
+    F.forEach(function (f) { var b = f.block || 1; if (bl.indexOf(b) < 0) bl.push(b); }); bl.sort(function (a, b) { return a - b; });
+    ((P.A && P.A.rows) || []).forEach(function (r) {
+      if (!SYM[r.symbol] && !/^[A-Z][a-z]$/.test(r.symbol || '') || !/^\d{4}$/.test(r.element || '')) return; var f = F.filter(function (x) { return x.no === r.frameNo; })[0] || F[r.frameNo - 1], i = Math.max(0, bl.indexOf((f && f.block) || 1)) + 1, k = i + '|' + r.symbol + r.element;
+      if (r.dmgName === 'NON') { if (!o[k]) o[k] = 'non'; } else o[k] = 'dmg'; if (!SYM[r.symbol]) { SYM[r.symbol] = r.name || r.symbol; SYMO.push(r.symbol); }
+    });
+    P.ckd = { el: o, n: (P.rec.pg || []).length ? 1 : bl.length || 1, non: Object.keys(o).filter(function (k) { return o[k] === 'non'; }).length, all: Object.keys(o).length }; return P.ckd;
+  }
+  // 要素の一覧 [{k: '径間|Mg0101', span, sym, el, st: 'todo'|'n'|'d'|'x'|'f'(図面に損傷の旗揚げがある), id}]
+  function ckEls(C) {
+    var D = ckDxf(), o = [], seen = {}; ckSpans(C).forEach(function (sp, i) {
+      var put = function (s, e, dm) { var k = sp + '|' + s + e; if (seen[k]) return; seen[k] = 1; var v = C.el[k], fl = D.el[(i + 1) + '|' + s + e] === 'dmg'; o.push({ k: k, span: sp, sym: s, el: e, st: v ? v.s : fl ? 'f' : 'todo', id: v && v.id }); };
+      Object.keys(D.el).forEach(function (k) { var a = k.split('|'); if (+a[0] === i + 1 && (C.off || []).indexOf(sp + '|' + a[1].slice(0, 2)) < 0) put(a[1].slice(0, 2), a[1].slice(2)); });
+      ((C.mem || {})[sp] || []).forEach(function (m) { for (var r = 1; r <= m.r; r++) for (var c = m.a; c <= m.b; c++) put(m.s, String(r).padStart(2, '0') + String(c).padStart(2, '0')); });
+    }); return o;
+  }
+  function ckLeft() {   // 残り:{ph: [枠], el: [要素], fl: [まだの旗揚げ]}
+    var C = P.rec.edits.ck; if (!C) return null;
+    return { ph: ckItems(C).filter(function (x) { return !C.ph[x.u]; }), el: ckEls(C).filter(function (e) { return e.st === 'todo'; }), fl: P.flags.filter(function (f) { var s = statusOf(f, P.rec.edits.flags[f.key]); return (!s || s === 'part') && !/NON/.test(f.raw); }) };
+  }
+  function ckNum() { var L = ckLeft(); return L ? L.ph.length + L.el.length + L.fl.length : null; }
+  function ckBtn() { if (!P) return; var n = ckNum(); $('bck').innerHTML = '撮る物' + (n == null ? '' : n ? '<b class="ckn">' + n + '</b>' : '<b class="ckn ok">✓</b>'); }
+  // 書き込みと同じ「1つ戻す」に乗せて保存する(図面は描き直さない)
+  function ckCommit() { hist = hist.slice(0, hpos + 1); hist.push(JSON.stringify(P.rec.edits)); if (hist.length > 60) hist.shift(); hpos = hist.length - 1; P.rec.fin = 0; P.rec.updated = Date.now(); dirtySave = true; clearTimeout(saveT); saveT = setTimeout(saveNow, 400); ckDraw(); hud(); }
+
+  var CKT = 'ph', CKS = '', CKP = {};   // いまのタブ / 見ている径間 / 選んでいる要素
+  function ckOpen(tab) { hidePanel(); ulPanel(false); if (tab) CKT = tab; CKP = {}; $('ck').style.display = ''; if (!P.rec.edits.ck) return ckSetup(); ckDraw(); }
+  function ckClose() { $('ck').style.display = 'none'; CKP = {}; if (P) { drawInk(); hud(); } }
+  function ckCompact(els) {   // ['0101','0102',…] を「0101〜0104・0201」に
+    var o = []; els.slice().sort().forEach(function (e) { var l = o[o.length - 1]; if (l && l.b.slice(0, 2) === e.slice(0, 2) && +e === +l.b + 1) l.b = e; else o.push({ a: e, b: e }); });
+    return o.map(function (x) { return x.a === x.b ? x.a : +x.b === +x.a + 1 ? x.a + '・' + x.b : x.a + '〜' + x.b; }).join('・');
+  }
+  function lastId() { var S = P.rec.shots || []; return S.length ? S[S.length - 1].id : ''; }
+  function ckDraw() {
+    if (!P || $('ck').style.display === 'none') return; var C = P.rec.edits.ck; if (!C) return; ckBtn();
+    var L = ckLeft(), nl = L.ph.length + L.el.length + L.fl.length, sp = ckSpans(C); if (sp.indexOf(CKS) < 0) CKS = sp[0];
+    var tab = function (k, t, n) { return '<button data-ct="' + k + '" class="' + (CKT === k ? 'on' : '') + '">' + t + '<b class="ckn' + (n ? '' : ' ok') + '">' + (n || '✓') + '</b></button>'; };
+    var h = '<div class="ckh"><button data-ca="close">‹ 図面へ</button><div class="ckt">' + tab('ph', '状況写真', L.ph.length) + tab('el', 'NON-a', L.el.length) + tab('end', '帰る前チェック', nl) + '</div><span class="cki">次の写真 <b>' + esc(nextPhotoId()) + '</b></span><button data-ca="undo"' + (hpos > 0 ? '' : ' disabled') + '>1つ戻す</button><button data-ca="set">設定</button></div><div class="ckb" id="ckb">';
+    var spt = function (f) { return sp.length > 1 ? '<div class="cks">' + sp.map(function (s) { var n = f(s); return '<button data-cs="' + esc(s) + '" class="' + (CKS === s ? 'on' : '') + '">第' + esc(s) + '径間<b class="ckn' + (n ? '' : ' ok') + '">' + (n || '✓') + '</b></button>'; }).join('') + '</div>' : ''; };
+    if (CKT === 'ph') {
+      var it = ckItems(C).filter(function (x) { return x.span === CKS; }), next = it.filter(function (x) { return !C.ph[x.u]; })[0];
+      h += spt(function (s) { return L.ph.filter(function (x) { return x.span === s; }).length; });
+      var grp = function (t, G) { return G.length ? '<h3>' + t + '</h3><div class="ckg">' + G.map(function (x) {
+        var v = C.ph[x.u], m = x.memo.split('\n'), on = v && v !== 'x';
+        return '<div class="ckc' + (on ? ' ok' : v ? ' no' : x === next ? ' nx' : '') + '"><button class="ckm" data-cp="' + esc(x.u) + '"><b>' + esc(m[0]) + '</b>' + (m[1] ? '<span class="small">' + esc(m[1]) + '</span>' : '') + '<span class="ckv">' + (on ? '✓ ' + v.map(esc).join('、') : v ? 'なし' : x === next ? '次はこれ(撮ったら押す)' : '撮ったら押す') + '</span></button>' +
+          (v ? (on ? '<button class="mini" data-c2="' + esc(x.u) + '">もう1枚</button>' : '') + '<button class="mini" data-cx="' + esc(x.u) + '">取り消す</button>' : '<button class="mini" data-cn="' + esc(x.u) + '">' + (x.ex ? 'いらない' : 'なし') + '</button>') + '</div>';
+      }).join('') + '</div>' : ''; };
+      h += grp('1径間目だけ', it.filter(function (x) { return x.first; })) + grp(sp.length > 1 ? '第' + esc(CKS) + '径間' : '橋の写真', it.filter(function (x) { return !x.first && !x.ex; })) + grp('足した写真', it.filter(function (x) { return x.ex; }));
+      h += '<button class="ckadd" data-ca="addph">＋ ほかの状況写真を足す</button>';
+    } else if (CKT === 'el') {
+      var E = ckEls(C).filter(function (e) { return e.span === CKS; }), by = {}; E.forEach(function (e) { (by[e.sym] = by[e.sym] || []).push(e); });
+      h += spt(function (s) { return L.el.filter(function (x) { return x.span === s; }).length; }) + '<p class="small">写真に写っている要素を、指でなぞるかタップで選んでから、下のボタンを押します。部材名を押すと、残りをまとめて選べます。</p>';
+      h += Object.keys(by).sort(function (a, b) { return SYMO.indexOf(a) - SYMO.indexOf(b); }).map(function (s) {
+        var es = by[s].sort(function (a, b) { return a.el < b.el ? -1 : 1; }), t = es.filter(function (e) { return e.st === 'todo'; }).length, rows = {}; es.forEach(function (e) { (rows[e.el.slice(0, 2)] = rows[e.el.slice(0, 2)] || []).push(e); });
+        var wide = Object.keys(rows).some(function (r) { return rows[r].length > 1; });
+        return '<div class="ckr"><button class="cksy" data-cy="' + s + '"><b>' + esc(SYM[s] || s) + ' ' + s + '</b><span class="small">' + (t ? '残り ' + t + ' / ' + es.length : '✓ ' + es.length) + '</span></button><div class="ckes' + (wide ? '' : ' flat') + '">' + Object.keys(rows).sort().map(function (r) { return '<div>' + rows[r].map(function (e) { return '<span class="cke c_' + e.st + (CKP[e.k] ? ' pick' : '') + '" data-ce="' + esc(e.k) + '">' + e.el + '</span>'; }).join('') + '</div>'; }).join('') + '</div></div>';
+      }).join('') || '<p>要素がありません。下の「部材を足す・数を直す」から作れます。</p>';
+      h += '<button class="ckadd" data-ca="mem">部材を足す・数を直す(第' + esc(CKS) + '径間)</button><div class="ckleg"><span class="cke c_todo">まだ</span><span class="cke c_n">撮った</span><span class="cke c_f">旗揚げあり</span><span class="cke c_d">損傷あり</span><span class="cke c_x">ない</span></div>';
+    } else {
+      var go = function (t, s) { return ' data-cg="' + t + '|' + esc(s) + '"'; };
+      h += nl ? '<p class="ckbig ng">まだ ' + nl + ' 件残っています</p>' : '<p class="ckbig ok">✓ 撮り忘れはありません</p>';
+      if (L.ph.length) h += '<h3>状況写真 ' + L.ph.length + '</h3>' + sp.map(function (s) { var a = L.ph.filter(function (x) { return x.span === s; }); return a.length ? '<button class="ckl"' + go('ph', s) + '><b>第' + esc(s) + '径間</b><span>' + a.map(function (x) { return esc(x.memo.replace('\n', '(') + (x.memo.indexOf('\n') > 0 ? ')' : '')); }).join('、') + '</span></button>' : ''; }).join('');
+      if (L.el.length) h += '<h3>NON-a ' + L.el.length + '</h3>' + sp.map(function (s) { var g = {}; L.el.forEach(function (e) { if (e.span === s) (g[e.sym] = g[e.sym] || []).push(e.el); }); return Object.keys(g).length ? '<button class="ckl"' + go('el', s) + '><b>第' + esc(s) + '径間</b><span>' + Object.keys(g).sort(function (a, b) { return SYMO.indexOf(a) - SYMO.indexOf(b); }).map(function (k) { return esc(SYM[k] || '') + k + ' ' + ckCompact(g[k]); }).join('<br>') + '</span></button>' : ''; }).join('');
+      if (L.fl.length) h += '<h3>前回の旗揚げで、まだ押していないもの ' + L.fl.length + '</h3>' + L.fl.slice(0, 80).map(function (f) { return '<button class="ckl" data-cf="' + esc(f.key) + '"><span>' + esc(f.raw.split('\n').slice(0, 2).join(' / ')) + '</span></button>'; }).join('') + (L.fl.length > 80 ? '<p class="small">ほか ' + (L.fl.length - 80) + ' 件</p>' : '');
+      h += '<button class="pri ckfin" data-ca="fin">' + (nl ? '残りがあるけど、この橋を終わる' : 'この橋を終わる') + '</button>';
+    }
+    h += '</div>';
+    if (CKT === 'el') { var np = Object.keys(CKP).length, li = lastId(); h += '<div class="ckf"><b>' + np + ' 個</b><button class="pri" data-cz="n"' + (np ? '' : ' disabled') + '>撮った ' + esc(nextPhotoId()) + '</button><button data-cz="p"' + (np && li ? '' : ' disabled') + '>前と同じ写真' + (li ? ' ' + esc(li) : '') + '</button><button data-cz="d"' + (np ? '' : ' disabled') + '>損傷あり</button><button data-cz="x"' + (np ? '' : ' disabled') + '>ない要素</button><button data-cz="r"' + (np ? '' : ' disabled') + '>まだに戻す</button></div>'; }
+    var ob = $('ckb'), sc = ob && P.ckk === CKT + CKS ? ob.scrollTop : 0; $('ck').innerHTML = h; $('ckb').scrollTop = sc; P.ckk = CKT + CKS;
+  }
+  function ckShot() { var o = {}; addPhoto(o); return o.ids[0]; }
+  function ckDrop(id) {   // 取り消した写真IDが最後の1枚なら、番号を戻す(ほかの所で使っていないときだけ)
+    var E = P.rec.edits, C = E.ck, used = Object.keys(C.ph).some(function (u) { return C.ph[u] !== 'x' && C.ph[u].indexOf(id) >= 0; }) || Object.keys(C.el).some(function (k) { return C.el[k].id === id; }) || Object.keys(E.flags).some(function (k) { return (E.flags[k].ids || []).indexOf(id) >= 0; });
+    if (used) return; P.offT = P.offT || {}; P.rec.shots = (P.rec.shots || []).filter(function (s) { if (s.id !== id) return true; P.offT[id] = s.t; return false; });
+    if (id === photoDate() + (SET.who || 'X') + String((SET.next || 1) - 1).padStart(3, '0')) { SET.next--; saveSet(); }
+  }
+  function ckIds() { var C = P.rec.edits.ck, o = {}; if (C) { Object.keys(C.ph).forEach(function (u) { if (C.ph[u] !== 'x') C.ph[u].forEach(function (i) { o[i] = 1; }); }); Object.keys(C.el).forEach(function (k) { if (C.el[k].id) o[C.el[k].id] = 1; }); } return Object.keys(o).sort(); }
+  // 「1つ戻す」のあと:なくなった写真IDは番号を戻し、よみがえった写真IDとは番号がかぶらないようにする
+  function ckAfterUndo(was) {
+    var now = ckIds(); if (P.rec.edits.ck) was.filter(function (i) { return now.indexOf(i) < 0; }).reverse().forEach(ckDrop);
+    var pre = photoDate() + (SET.who || 'X'), mx = 0, see = function (i) { if (i.indexOf(pre) === 0) mx = Math.max(mx, parseInt(i.slice(pre.length), 10) || 0); };
+    now.forEach(see); now.forEach(function (i) { if (P.offT && P.offT[i] && !(P.rec.shots || []).some(function (s) { return s.id === i; })) P.rec.shots.push({ id: i, t: P.offT[i] }); }); P.rec.shots = (P.rec.shots || []).sort(function (a, b) { return a.t - b.t; });
+    Object.keys(P.rec.edits.flags).forEach(function (k) { (P.rec.edits.flags[k].ids || []).forEach(see); }); if (mx >= (SET.next || 1)) { SET.next = mx + 1; saveSet(); }
+  }
+  $('bck').onclick = function () { ckOpen(); };
+  $('ck').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || !P) return; var g = function (a) { return b.getAttribute(a); }, C = P.rec.edits.ck, a = g('data-ca'), v;
+    if (a === 'close') return ckClose(); if (a === 'set') return ckSetup(); if (a === 'mem') return memDlg();
+    if (a === 'undo') { undo(); CKP = {}; if (P.rec.edits.ck) ckDraw(); else ckClose(); return; }
+    if ((v = g('data-ct'))) { CKT = v; CKP = {}; return ckDraw(); } if ((v = g('data-cs'))) { CKS = v; CKP = {}; return ckDraw(); }
+    if ((v = g('data-cp'))) { if (C.ph[v]) return; C.ph[v] = [ckShot()]; return ckCommit(); }
+    if ((v = g('data-c2'))) { C.ph[v].push(ckShot()); return ckCommit(); }
+    if ((v = g('data-cn'))) { if ((C.ex || []).some(function (x) { return x.u === v; })) C.ex = C.ex.filter(function (x) { return x.u !== v; }); else C.ph[v] = 'x'; return ckCommit(); }
+    if ((v = g('data-cx'))) { var o = C.ph[v]; delete C.ph[v]; if (o !== 'x') o.slice().reverse().forEach(ckDrop); return ckCommit(); }
+    if (a === 'addph') { var t = prompt('足す状況写真の名前(例: 添架物、河川の状況)', ''); t = t && t.trim().slice(0, 40); if (!t) return; C.ex = C.ex || []; C.ex.push({ u: 'std|' + CKS + '|その他|1x' + Date.now(), span: CKS, memo: t }); return ckCommit(); }
+    if ((v = g('data-cy'))) { var L = ckEls(C).filter(function (e) { return e.span === CKS && e.sym === v && e.st === 'todo'; }), all = L.length && L.every(function (e) { return CKP[e.k]; }); L.forEach(function (e) { if (all) delete CKP[e.k]; else CKP[e.k] = 1; }); return ckDraw(); }
+    if ((v = g('data-cz'))) {
+      var ks = Object.keys(CKP), old = []; if (!ks.length) return; var id = v === 'n' ? ckShot() : v === 'p' ? lastId() : '';
+      ks.forEach(function (k) { if (C.el[k] && C.el[k].id && C.el[k].id !== id) old.push(C.el[k].id); if (v === 'r') delete C.el[k]; else C.el[k] = v === 'n' || v === 'p' ? { s: 'n', id: id } : { s: v }; });
+      old.filter(function (x, i) { return old.indexOf(x) === i; }).sort().reverse().forEach(ckDrop); CKP = {}; ckCommit(); if (id) toast('写真 ' + id + ' に ' + ks.length + ' 個の要素を入れました', 2200); return;
+    }
+    if ((v = g('data-cg'))) { var q = v.split('|'); CKT = q[0]; CKS = q[1]; return ckDraw(); }
+    if ((v = g('data-cf'))) { var f = P.flags.filter(function (x) { return x.key === v; })[0]; ckClose(); if (f) { var w = Math.max((f.box.x1 - f.box.x0) * 3, P.hMed * 60); fit({ x0: (f.box.x0 + f.box.x1) / 2 - w / 2, x1: (f.box.x0 + f.box.x1) / 2 + w / 2, y0: f.box.y0 - w / 5, y1: f.box.y1 + w / 5 }); invalidate(); setTool('sel'); showPanel(f); } return; }
+    if (a === 'fin') { var n = ckNum(); if (n && !confirm('まだ ' + n + ' 件残っています。このまま終わりますか?')) return; P.rec.fin = Date.now(); dirtySave = true; ckClose(); $('bhome').click(); }
+  });
+  // 要素をなぞって選ぶ
+  var ckDrag = null;
+  function ckPick(el) { var k = el && el.getAttribute && el.getAttribute('data-ce'); if (!k || ckDrag.seen[k]) return; ckDrag.seen[k] = 1; if (ckDrag.n++ && /c_[fdx]/.test(el.className)) return; if (ckDrag.on) CKP[k] = 1; else delete CKP[k]; el.classList.toggle('pick', ckDrag.on); }   // なぞったときは、旗揚げあり・損傷あり・ない は飛ばす
+  $('ck').addEventListener('pointerdown', function (e) { var c = e.target.closest('[data-ce]'); if (!c) return; ckDrag = { on: !CKP[c.getAttribute('data-ce')], seen: {}, n: 0 }; ckPick(c); e.preventDefault(); if (c.releasePointerCapture) try { c.releasePointerCapture(e.pointerId); } catch (x) { } });
+  $('ck').addEventListener('pointermove', function (e) { if (!ckDrag) return; var el = document.elementFromPoint(e.clientX, e.clientY); ckPick(el && el.closest && el.closest('[data-ce]')); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, function () { if (ckDrag) { ckDrag = null; ckDraw(); } }); });
+
+  function ckNo(id, t, val, mn, mx) { return '<label>' + t + '<input id="' + id + '" type="number" inputmode="numeric" min="' + mn + '" max="' + mx + '" value="' + val + '"></label>'; }
+  function ckSetup() {
+    var C = P.rec.edits.ck, D = ckDxf(), S = P.rec.sk || {}, nm = P.rec.name, dx = D.non > 0;   // NON-aの要素が図面に書いてないときは「図面にある要素だけ」にしない(残り0に見えて、撮り忘れに気づけないため)
+    var o = C || { kind: /歩道橋/.test(nm) ? 'ped' : /地下道|地下歩道/.test(nm) ? 'underpass' : /カルバート|溝橋|ボックス/.test(nm) || Object.keys(D.el).some(function (k) { return /\|(Ct|Sw|Cb)/.test(k); }) ? 'culvert' : 'bridge', n: Math.max(S.s || 1, D.n), box: false, g: S.g || 4, m: (S.c == null ? 1 : S.c) + 1, c: (S.c == null ? 1 : S.c) + 2, src: dx ? 'dxf' : 'grid' };
+    $('dlg').innerHTML = '<div class="dbox"><h2>撮る物リスト' + (C ? 'の設定' : 'を作る') + '</h2><label>橋の種類<select id="d_k">' + CKK.map(function (k) { return opt(k[0], k[1], o.kind); }).join('') + '</select></label><div class="n3">' + ckNo('d_n', '<span id="d_nl">径間の数</span>', o.n, 1, 30) + '<label id="d_bl">箱桁の内部<select id="d_b">' + opt('', '撮らない', o.box ? '1' : '') + opt('1', '撮る', o.box ? '1' : '') + '</select></label></div>' +
+      '<label>NON-aの要素の作り方<select id="d_s">' + (D.non ? opt('dxf', '図面にある要素だけ(NON-a ' + D.non + ' 個・損傷あり ' + (D.all - D.non) + ' 個)', o.src) : '') + opt('grid', '桁の本数などから作る' + (D.all ? '(図面の損傷も入れる)' : ''), o.src) + '</select></label><div id="d_gr"><div class="n3">' + ckNo('d_g', '桁の本数', o.g, 1, 30) + ckNo('d_m', '主桁1本を分ける数', o.m, 1, 30) + ckNo('d_c', '横桁の数(両端も入れて)', o.c, 0, 30) + '</div><p class="small">要素の数は目安です。あとから部材ごとに、足す・減らすができます。</p></div>' +
+      '<p class="msg" id="d_msg"></p><div class="row end"><button id="d_no">やめる</button><button class="pri" id="d_ok">' + (C ? '決める' : '作る') + '</button></div></div>';
+    $('dlg').style.display = '';
+    var show = function () { var k = $('d_k').value; $('d_gr').style.display = $('d_s').value === 'grid' && (k === 'bridge' || k === 'ped') ? '' : 'none'; $('d_bl').style.display = k === 'bridge' ? '' : 'none'; $('d_nl').textContent = k === 'underpass' ? '区分の数(本体+階段)' : '径間の数'; }; show();
+    $('d_k').onchange = function () { if (this.value === 'underpass' && +$('d_n').value < 3) $('d_n').value = 3; show(); }; $('d_s').onchange = show;
+    $('d_no').onclick = function () { closeDlg(); if (!P.rec.edits.ck) ckClose(); };
+    $('d_ok').onclick = function () {
+      var num = function (id, mn) { var x = parseInt($(id).value, 10); return x >= mn && x <= 30 ? x : -1; }, N = { kind: $('d_k').value, n: num('d_n', 1), box: $('d_b').value === '1' && $('d_k').value === 'bridge', g: num('d_g', 1), m: num('d_m', 1), c: num('d_c', 0), src: $('d_s').value };
+      if ([N.n, N.g, N.m, N.c].some(function (x) { return x < 0; })) { $('d_msg').textContent = '数は 1〜30(横桁は 0〜30)で入れてください。'; return; }
+      var R = C ? JSON.parse(JSON.stringify(C)) : { ph: {}, el: {}, ex: [], mem: {}, off: [] }, same = C && ['kind', 'n', 'g', 'm', 'c', 'src'].every(function (k) { return C[k] === N[k]; });
+      if (C && !same && Object.keys(C.mem).length && N.src === 'grid' && !confirm('要素の一覧を作り直します。部材ごとに直した数は、最初の目安に戻ります(撮った記録は残ります)。いいですか?')) return;
+      Object.assign(R, N); if (!same) { R.mem = {}; R.off = []; if (N.src === 'grid') ckSpans(R).forEach(function (sp, i) { R.mem[sp] = ckGrid(R, i + 1); }); }
+      P.rec.edits.ck = R; closeDlg(); $('ck').style.display = ''; ckCommit();
+    };
+  }
+  // 部材ごとの要素の数を直す
+  function memDlg() {
+    var C = P.rec.edits.ck, sp = CKS, i0 = ckSpans(C).indexOf(sp) + 1, D = ckDxf(), M = JSON.parse(JSON.stringify(C.mem[sp] || [])), off = (C.off || []).slice(), ns = ckSpans(C).length;
+    var draw = function () {
+      var have = M.map(function (m) { return m.s; }), ds = {}; Object.keys(D.el).forEach(function (k) { var a = k.split('|'); if (+a[0] === i0) { var s = a[1].slice(0, 2); ds[s] = (ds[s] || 0) + 1; } });
+      $('dlg').innerHTML = '<div class="dbox wide" style="max-width:640px"><h2>部材と要素の数(第' + esc(sp) + '径間)</h2><p class="small">要素番号は「上2けた+下2けた」。主桁なら 上2けた=桁の番号、下2けた=縦に分けた番号。橋台・支承などは 下2けたの 01=起点側・02=終点側。</p>' +
+        '<table class="rt mt"><tr><th>部材</th><th>上2けた</th><th>下2けた</th><th></th></tr>' + M.map(function (m, i) { var n = function (f, v) { return '<input type="number" inputmode="numeric" min="1" max="60" data-f="' + i + ':' + f + '" value="' + v + '">'; }; return '<tr><td>' + esc(SYM[m.s] || '') + ' ' + m.s + '</td><td>01〜' + n('r', m.r) + '</td><td>' + n('a', m.a) + '〜' + n('b', m.b) + '</td><td><button class="mini del" data-d="' + i + '">外す</button></td></tr>'; }).join('') +
+        Object.keys(ds).map(function (s) { var x = off.indexOf(sp + '|' + s) >= 0; return '<tr><td>' + esc(SYM[s] || '') + ' ' + s + '</td><td colspan="2" class="small">図面から ' + ds[s] + ' 個' + (x ? '(外しています)' : '') + '</td><td><button class="mini' + (x ? '' : ' del') + '" data-o="' + s + '">' + (x ? '入れる' : '外す') + '</button></td></tr>'; }).join('') + '</table>' +
+        '<label style="margin-top:10px">部材を足す<select id="d_add"><option value="">選ぶ</option>' + SYMO.filter(function (s) { return have.indexOf(s) < 0; }).map(function (s) { return opt(s, SYM[s] + ' ' + s, ''); }).join('') + '</select></label><p class="msg" id="d_msg"></p><div class="row end">' + (ns > 1 ? '<button id="d_cp">ほかの径間にも同じ数で入れる</button><span style="flex:1"></span>' : '') + '<button id="d_no">やめる</button><button class="pri" id="d_ok">決める</button></div></div>';
+      $('dlg').style.display = '';
+      [].forEach.call($('dlg').querySelectorAll('[data-f]'), function (x) { x.oninput = function () { var a = x.getAttribute('data-f').split(':'); M[+a[0]][a[1]] = parseInt(x.value, 10) || 0; }; });
+      [].forEach.call($('dlg').querySelectorAll('[data-d]'), function (x) { x.onclick = function () { M.splice(+x.getAttribute('data-d'), 1); draw(); }; });
+      [].forEach.call($('dlg').querySelectorAll('[data-o]'), function (x) { x.onclick = function () { var k = sp + '|' + x.getAttribute('data-o'), i = off.indexOf(k); if (i >= 0) off.splice(i, 1); else off.push(k); draw(); }; });
+      $('d_add').onchange = function () { if (this.value) { M.push({ s: this.value, r: 1, a: 1, b: 1 }); draw(); } };
+      $('d_no').onclick = closeDlg;
+      var ok = function (all) {
+        if (M.some(function (m) { return !(m.r >= 1 && m.r <= 60 && m.a >= 1 && m.b >= m.a && m.b <= 60); })) { $('d_msg').textContent = '数は 1〜60 で、下2けたは「小さい数〜大きい数」にしてください。'; return; }
+        if (all && !confirm('第' + sp + '径間の部材と数を、ほかの全部の径間にも入れます。橋台・橋脚など径間でちがう部材は、あとで直してください。いいですか?')) return;
+        C.off = off; (all ? ckSpans(C) : [sp]).forEach(function (s) { C.mem[s] = JSON.parse(JSON.stringify(M)); }); closeDlg(); CKP = {}; ckCommit();
+      };
+      $('d_ok').onclick = function () { ok(false); }; if ($('d_cp')) $('d_cp').onclick = function () { ok(true); };
+    }; draw();
+  }
+  // DXFに入れる分:野帳_情報の行(調書作成システムが読む)と、健全部の枠に書く NON-a の旗揚げ
+  function ckExport(pr, info, extra, need) {
+    var C = P.rec.edits.ck; if (!C) return; var sp = ckSpans(C), nos = function (t) { return String(t).replace(/\n/g, '／').replace(/\s/g, ''); };
+    ckEls(C).forEach(function (e) { if (e.st === 'n') info.push('N ' + e.span + ' ' + e.sym + e.el + ' +'); });
+    ckItems(C).forEach(function (x) { var v = C.ph[x.u]; if (v && v !== 'x') v.forEach(function (id, i) { info.push('G ' + x.u + (i ? (x.ex ? '' : 'x') + (i + 1) : '') + ' ' + id + ' - ' + nos(x.memo)); }); });
+    var F = pr.A.frames.filter(function (f) { return !f.noFrame; }), bl = []; F.forEach(function (f) { if (bl.indexOf(f.block || 1) < 0) bl.push(f.block || 1); }); bl.sort(function (a, b) { return a - b; });
+    var h = pr.hMed, lh = h * 1.667, X = null, E0 = P.ext0;
+    sp.forEach(function (s, i) {
+      var by = {}, ord = []; ckEls(C).forEach(function (e) { if (e.span !== s || e.st !== 'n') return; if (!by[e.id]) { by[e.id] = {}; ord.push(e.id); } (by[e.id][e.sym] = by[e.id][e.sym] || []).push(e.el); }); if (!ord.length) return;
+      // 置く場所:その径間の図のいちばん下。径間が図面で分かれていないときは、図面の下に横へ並べる
+      var own = !(P.rec.pg || []).length && bl.length === sp.length && bl.length > 1 ? F.filter(function (f) { return (f.block || 1) === bl[i]; }) : null, x0, y1;
+      if (own) { x0 = Math.min.apply(null, own.map(function (f) { return f.x0; })); y1 = Math.min.apply(null, own.map(function (f) { return f.y0; })) - h * 8; } else { x0 = X == null ? (F.length ? Math.min.apply(null, F.map(function (f) { return f.x0; })) : E0.x0) : X; y1 = (F.length ? Math.min.apply(null, F.map(function (f) { return f.y0; })) : E0.y0) - h * 8; }
+      ord.sort(); var cw = h * 34, x = x0 + h * 3, y = y1 - h * 6, col = 0, low = y, per = 0;
+      ord.forEach(function (id) {
+        var ls = Object.keys(by[id]).sort(function (a, b) { return SYMO.indexOf(a) - SYMO.indexOf(b); }).map(function (k) { return (SYM[k] || '') + k + by[id][k].sort().join(','); }).concat(['NON-a', '写真-']), hh = lh * (ls.length + 1.2), wm = Math.max.apply(null, ls.map(function (l) { return l.length; })); cw = Math.max(cw, wm * h * 0.95);
+        if (per >= 6) { col++; per = 0; x += cw + h * 3; y = y1 - h * 6; cw = Math.max(h * 34, wm * h * 0.95); } per++;
+        extra.push({ type: 'MTEXT', layer: 'DMG-HTXT', x: x, y: y, h: h, text: ls.map(mtextEsc).join('\\P'), color: 7 }); extra.push({ type: 'MTEXT', layer: CONFIG.layerPhoto, x: x + h * 6, y: y - (ls.length - 1) * lh, h: h, text: id, color: 0 }); y -= hh; low = Math.min(low, y);
+      });
+      var x1 = x + cw + h * 2; extra.push({ type: 'LWPOLYLINE', layer: CONFIG.layerFrame, pts: [x0, y1, x1, y1, x1, low - h, x0, low - h, x0, y1], color: 0 });
+      extra.push({ type: 'MTEXT', layer: CONFIG.layerView, x: x0 + h, y: y1 - h, h: h * 1.4, text: '健全部' + (sp.length > 1 ? '(第' + s + '径間)' : ''), color: 0 }); X = x1 + h * 8;
+      need['DMG-HTXT'] = 7; need[CONFIG.layerPhoto] = 3; need[CONFIG.layerFrame] = 7; need[CONFIG.layerView] = 7;
+    });
   }
 
   // ================= フォルダ(業務の中を、好きな階層に分ける) =================
@@ -4257,7 +4492,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('who').addEventListener('input', function () { SET.who = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3); this.value = SET.who; saveSet(); $('idprev').textContent = nextPhotoId(); });
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
-  window.__y = { folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  window.__y = { ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
   // ================= 電波なしで開けるようにする(sw.js が本体とPDFの部品を保存する) =================
   (function () {
     var off = $('off'), say = function (t, c) { off.textContent = t; off.className = 'small ' + (c || ''); };
