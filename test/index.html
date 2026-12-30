@@ -3332,7 +3332,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作11';
+  var VERSION = '野帳2 試作12';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3621,6 +3621,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function strokePath(c, st) {
     var p = st.p; if (!p.length) return;
     c.beginPath(); c.moveTo(sx(p[0][0]), sy(p[0][1]));
+    if (st.s) { for (var j = 1; j < p.length; j++) c.lineTo(sx(p[j][0]), sy(p[j][1])); c.strokeStyle = COL[st.c] || COL.r; c.lineWidth = 2.2; c.lineCap = c.lineJoin = 'round'; c.stroke(); return; }   // 形に直した線は、角を丸めない
     if (p.length === 1) c.lineTo(sx(p[0][0]) + 0.1, sy(p[0][1]));
     for (var i = 1; i < p.length - 1; i++) { var mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; c.quadraticCurveTo(sx(p[i][0]), sy(p[i][1]), sx(mx), sy(my)); }
     if (p.length > 1) c.lineTo(sx(p[p.length - 1][0]), sy(p[p.length - 1][1]));
@@ -3665,13 +3666,54 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   }
   function eraseAt(px, py) {
     var X = wx(px), Y = wy(py), r = 14 / V.s, S = P.rec.edits.strokes, hit = -1;
-    for (var i = S.length - 1; i >= 0 && hit < 0; i--) { var p = S[i].p; for (var j = 0; j < p.length; j++) if (Math.abs(p[j][0] - X) < r && Math.abs(p[j][1] - Y) < r) { hit = i; break; } }
+    for (var i = S.length - 1; i >= 0 && hit < 0; i--) { var p = S[i].p; for (var j = 0; j < p.length; j++) { var q = p[j + 1] || p[j], dx = q[0] - p[j][0], dy = q[1] - p[j][1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((X - p[j][0]) * dx + (Y - p[j][1]) * dy) / L)) : 0; if (Math.hypot(p[j][0] + dx * t - X, p[j][1] + dy * t - Y) < r) { hit = i; break; } } }
     if (hit >= 0) { S.splice(hit, 1); erased = true; drawInk(); }
   }
   function flagAt(px, py) {
     var X = wx(px), Y = wy(py), pad = 10 / V.s, best = null, bd = Infinity;
     P.flags.forEach(function (f) { var b = f.box; if (X < b.x0 - pad || X > b.x1 + pad || Y < b.y0 - pad || Y > b.y1 + pad) return; var d = Math.hypot(X - (b.x0 + b.x1) / 2, Y - (b.y0 + b.y1) / 2); if (d < bd) { bd = d; best = f; } });
     return best;
+  }
+
+  // ================= 書いて止めると、きれいな形にする(直線・円/だ円・四角) =================
+  // ペンを置いたまま 0.5 秒ほど止めると、書いた線を形に置きかえる。そのままペンを動かすと、直線は先が動き、丸と四角は大きさが変わる
+  var HOLD_MS = 500, holdT = 0, holdA = null, SNAP = null;
+  function holdStart(p) { holdEnd(); SNAP = null; holdA = p; holdT = setTimeout(holdFire, HOLD_MS); }
+  function holdMove(p) { if (!holdA) return; if (Math.hypot(p[0] - holdA[0], p[1] - holdA[1]) > 5) { holdA = p; clearTimeout(holdT); holdT = setTimeout(holdFire, HOLD_MS); } }
+  function holdEnd() { clearTimeout(holdT); holdA = null; }
+  function holdSrc() { return drawing === true && cur ? cur : FD && FD.t === 'pen' && FK !== 'crack' ? FD : null; }
+  function holdFire() {
+    var o = holdSrc(), at = holdA; if (!o || !P || SNAP) return;
+    var g = shapeOf(o.p.map(function (q) { return [sx(q[0]), sy(q[1])]; }), o === FD); if (!g) return;
+    SNAP = { g: g, at: at, d0: g.k === 'line' ? 0 : Math.max(8, Math.hypot(at[0] - g.cx, at[1] - g.cy)) }; o.s = 1; holdPut(o, g); if (navigator.vibrate) try { navigator.vibrate(10); } catch (e) { }
+  }
+  function holdPut(o, g) { o.p = shapePts(g).map(function (q) { return [wx(q[0]), wy(q[1])]; }); drawInk(); }
+  // 形になったあとの動き。true=形を直しているので、線は足さない
+  function holdDrag(p) {
+    if (!SNAP) return false; var o = holdSrc(), g = SNAP.g; if (!o) return true;
+    if (!SNAP.go && Math.hypot(p[0] - SNAP.at[0], p[1] - SNAP.at[1]) < 8) return true; SNAP.go = 1;   // ペンを上げるときの小さいぶれでは変えない
+    if (g.k === 'line') { g.b = flatEnd(g.a, p); } else { var k = Math.max(0.1, Math.hypot(p[0] - g.cx, p[1] - g.cy) / SNAP.d0); g = Object.assign({}, g, { w: g.w * k, h: g.h * k }); }
+    holdPut(o, g); return true;
+  }
+  function flatEnd(a, b) { var dx = b[0] - a[0], dy = b[1] - a[1]; if (Math.abs(dy) < Math.abs(dx) * 0.06) return [b[0], a[1]]; if (Math.abs(dx) < Math.abs(dy) * 0.06) return [a[0], b[1]]; return b.slice(); }   // ほぼ水平・垂直なら、ぴったりにする
+  function shapePts(g) {
+    if (g.k === 'line') return [g.a, g.b]; var o = [], c = Math.cos(g.t), s = Math.sin(g.t), put = function (x, y) { o.push([g.cx + x * c - y * s, g.cy + x * s + y * c]); };
+    if (g.k === 'rect') [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].forEach(function (q) { put(q[0] * g.w / 2, q[1] * g.h / 2); });
+    else for (var i = 0; i <= 48; i++) { var a = i / 48 * 6.283185; put(g.w / 2 * Math.cos(a), g.h / 2 * Math.sin(a)); } return o;
+  }
+  // 画面の点の列 → 形({k:'line',a,b} | {k:'rect'|'ell',cx,cy,w,h,t: 傾き})。形に見えないとき(ひびわれのような線・文字)は null
+  function shapeOf(q, loopOnly) {
+    var p = [q[0]], i, L = 0; for (i = 1; i < q.length; i++) { var l = p[p.length - 1], d = Math.hypot(q[i][0] - l[0], q[i][1] - l[1]); if (d < 2) continue; var n = Math.ceil(d / 4); for (var j = 1; j <= n; j++) p.push([l[0] + (q[i][0] - l[0]) * j / n, l[1] + (q[i][1] - l[1]) * j / n]); L += d; }
+    if (L < 28 || p.length < 5) return null; var a = p[0], b = p[p.length - 1], ch = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (ch > L * 0.88) { if (loopOnly) return null; var dv = 0; p.forEach(function (z) { dv = Math.max(dv, Math.abs((z[0] - a[0]) * (b[1] - a[1]) - (z[1] - a[1]) * (b[0] - a[0])) / ch); }); return dv < Math.max(5, ch * 0.07) ? { k: 'line', a: a, b: flatEnd(a, b) } : null; }
+    var ext = function (t) { var c = Math.cos(t), s = Math.sin(t), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; p.forEach(function (z) { var x = z[0] * c + z[1] * s, y = -z[0] * s + z[1] * c; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }); return { t: t, w: x1 - x0, h: y1 - y0, x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; };
+    var E = ext(0), dg = Math.hypot(E.w, E.h); if (ch > dg * 0.3 || L > dg * 4.2 || Math.min(E.w, E.h) < 10) return null;   // 閉じていない・ぐるぐる書いた・細すぎる
+    var B = E; for (i = -44; i <= 45; i++) { var e = ext(i * Math.PI / 180); if (e.w * e.h < B.w * B.h) B = e; } if (Math.abs(B.t) < 0.16 || E.w * E.h < B.w * B.h * 1.08) B = E;   // 少しの傾きは、まっすぐに直す
+    var c = Math.cos(B.t), s = Math.sin(B.t), er = 0, ee = 0, m = Math.min(B.w, B.h);
+    p.forEach(function (z) { var x = Math.abs(z[0] * c + z[1] * s - B.x), y = Math.abs(-z[0] * s + z[1] * c - B.y); er += Math.min(Math.abs(B.w / 2 - x), Math.abs(B.h / 2 - y)); var r = Math.hypot(x / (B.w / 2), y / (B.h / 2)); ee += Math.abs(r - 1) * Math.hypot(x, y) / Math.max(r, 0.01); }); er /= p.length; ee /= p.length;
+    if (Math.min(er, ee) > m * 0.13) return null; var g = { k: er < ee ? 'rect' : 'ell', cx: B.x * c - B.y * s, cy: B.x * s + B.y * c, w: B.w, h: B.h, t: B.t }, ra = m / Math.max(B.w, B.h);
+    if (g.k === 'ell' && ra > 0.8) { g.w = g.h = (B.w + B.h) / 2; g.t = 0; } if (g.k === 'rect' && ra > 0.93) g.w = g.h = (B.w + B.h) / 2;   // 丸に近ければ正円、正方形に近ければ正方形
+    return g;
   }
 
   // ---- 指・ペン・マウス ----
@@ -3684,18 +3726,19 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     var p = pos(e);
     if (draws(e) && !pinch) {
       if (tool === 'eraser') { drawing = 'erase'; erased = false; eraseAt(p[0], p[1]); return; }
-      drawing = true; cur = { c: color, p: [[wx(p[0]), wy(p[1])]] }; return;
+      drawing = true; cur = { c: color, p: [[wx(p[0]), wy(p[1])]] }; holdStart(p); return;
     }
     pts[e.pointerId] = p; var ids = Object.keys(pts);
     if (ids.length > 1) { ulDrag = null; if (FD) { if (FD.t === 'move' && FD.go) { var fo = fsGet(FD.o.id); if (fo) Object.assign(fo, FD.o); } FD = null; } }
     if (FIN && ids.length === 1 && finDown(p, e)) { gesture = true; tap = { x: p[0], y: p[1], t: performance.now(), ok: true, fin: 1 }; panId = e.pointerId; return; }
     if (ids.length === 1 && ulGrab(p, e.pointerId)) { gesture = true; tap = null; return; }
     if (ids.length === 1) { panId = e.pointerId; panLast = p; tap = { x: p[0], y: p[1], t: performance.now(), ok: true }; gesture = true; invalidate(); }
-    else if (ids.length === 2) { tap = null; if (drawing === true) { cur = null; drawing = false; drawInk(); } var a = pts[ids[0]], b = pts[ids[1]]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2 }; gesture = true; invalidate(); }
+    else if (ids.length === 2) { tap = null; holdEnd(); SNAP = null; if (drawing === true) { cur = null; drawing = false; drawInk(); } var a = pts[ids[0]], b = pts[ids[1]]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2 }; gesture = true; invalidate(); }
   });
   wrap.addEventListener('pointermove', function (e) {
     if (!P) return; var p = pos(e);
     if (drawing === true && cur) {
+      if (holdDrag(p)) return; holdMove(p);
       var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; if (!evs.length) evs = [e];
       ctxB.setTransform(dpr, 0, 0, dpr, 0, 0); ctxB.strokeStyle = COL[cur.c]; ctxB.lineWidth = 2.2; ctxB.lineCap = 'round'; ctxB.beginPath();
       var last = cur.p[cur.p.length - 1]; ctxB.moveTo(sx(last[0]), sy(last[1]));
@@ -3716,7 +3759,8 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   });
   function up(e) {
     if (!P) return;
-    if (drawing === true && cur) {
+    holdEnd(); if (drawing === true && cur) {
+      if (cur.s) { cur.p = cur.p.map(function (a) { return [Math.round(a[0] * 1000) / 1000, Math.round(a[1] * 1000) / 1000]; }); P.rec.edits.strokes.push(cur); cur = null; drawing = false; SNAP = null; commit(); return; }
       // 図面の単位で 0.05 文字ぶんより細かい点はまびく(保存を軽くする)
       var step = P.hMed * 0.05, q = [cur.p[0]]; for (var i = 1; i < cur.p.length; i++) { var l = q[q.length - 1]; if (i === cur.p.length - 1 || Math.hypot(cur.p[i][0] - l[0], cur.p[i][1] - l[1]) >= step) q.push(cur.p[i]); }
       cur.p = q.map(function (a) { return [Math.round(a[0] * 1000) / 1000, Math.round(a[1] * 1000) / 1000]; });
@@ -4604,19 +4648,19 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     var X = wx(p[0]), Y = wy(p[1]), pen = e.pointerType === 'pen' || (e.pointerType === 'mouse' && e.button === 0) || fingerDraw;
     if (FT === 'fsel') { var o = FS && FS.id && fsGet(FS.id); if (!o) return false; if (o.k === 'flag' && Math.hypot(sx(o.ax) - p[0], sy(o.ay) - p[1]) < 24) { FD = { t: 'move', tip: 1, X: X, Y: Y, o: JSON.parse(JSON.stringify(o)), pid: e.pointerId }; return true; } var b = fsBox(o), pad = 12 / V.s; if (X < b[0] - pad || X > b[2] + pad || Y < b[1] - pad || Y > b[3] + pad) return false; FD = { t: 'move', X: X, Y: Y, o: JSON.parse(JSON.stringify(o)), pid: e.pointerId }; return true; }
     if (FT === 'fflag' || !pen) return false;
-    FD = { t: FT === 'fline' ? 'line' : FT === 'ftr' || FT === 'fdel' ? 'rect' : FK !== 'crack' && FO === 'ell' ? 'ell' : 'pen', p: [[X, Y]], q: [X, Y], pid: e.pointerId }; return true;
+    FD = { t: FT === 'fline' ? 'line' : FT === 'ftr' || FT === 'fdel' ? 'rect' : FK !== 'crack' && FO === 'ell' ? 'ell' : 'pen', p: [[X, Y]], q: [X, Y], pid: e.pointerId }; if (FD.t === 'pen') holdStart(p); return true;
   }
   function finMove(p, e) {
-    var X = wx(p[0]), Y = wy(p[1]); if (FD.t !== 'move') { FD.q = [X, Y]; if (FD.t === 'pen') { var ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (ev.length ? ev : [e]).forEach(function (z) { var w = pos(z); FD.p.push([wx(w[0]), wy(w[1])]); }); } return drawInk(); }
+    var X = wx(p[0]), Y = wy(p[1]); if (FD.t !== 'move') { if (FD.t === 'pen') { if (holdDrag(p)) return; holdMove(p); } FD.q = [X, Y]; if (FD.t === 'pen') { var ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (ev.length ? ev : [e]).forEach(function (z) { var w = pos(z); FD.p.push([wx(w[0]), wy(w[1])]); }); } return drawInk(); }
     var o = fsGet(FD.o.id), s = FD.o, dx = X - FD.X, dy = Y - FD.Y; if (!o) return; if (Math.hypot(dx, dy) * V.s > 5) FD.go = 1; if (!FD.go) return;
     if (FD.tip) { o.ax = s.ax + dx; o.ay = s.ay + dy; } else if (o.p) o.p = s.p.map(function (q) { return [q[0] + dx, q[1] + dy]; }); else { o.x = s.x + dx; o.y = s.y + dy; } drawInk();
   }
   function finUp() {
-    var d = FD, w; FD = null; if (d.t === 'move') { if (d.go) commit(); return; }
-    var x0 = Math.min(d.p[0][0], d.q[0]), x1 = Math.max(d.p[0][0], d.q[0]), y0 = Math.min(d.p[0][1], d.q[1]), y1 = Math.max(d.p[0][1], d.q[1]); w = Math.max(x1 - x0, y1 - y0) * V.s;
+    var d = FD, w; FD = null; SNAP = null; if (d.t === 'move') { if (d.go) commit(); return; }
+    var x0 = Math.min(d.p[0][0], d.q[0]), x1 = Math.max(d.p[0][0], d.q[0]), y0 = Math.min(d.p[0][1], d.q[1]), y1 = Math.max(d.p[0][1], d.q[1]); w = Math.max(x1 - x0, y1 - y0) * V.s; if (d.s) w = 99;
     if (d.t === 'line') { if (w > 8) { var a = d.p[0], q = d.q.slice(); if (Math.abs(q[1] - a[1]) < Math.abs(q[0] - a[0]) * 0.035) q[1] = a[1]; if (Math.abs(q[0] - a[0]) < Math.abs(q[1] - a[1]) * 0.035) q[0] = a[0]; fsL().push({ id: fid(), k: 'line', p: [rd(a), rd(q)] }); commit(); } return drawInk(); }
     if (d.t === 'rect') { if (w < 12) return drawInk(); return FT === 'ftr' ? trace(x0, y0, x1, y1) : eraseBox(x0, y0, x1, y1); }
-    var p = d.t === 'ell' ? (w > 8 ? ellP(x0, y0, x1, y1).map(rd) : null) : FK === 'crack' ? thin(d.p, P.hMed * 0.3) : loopP(d.p); if (!p || p.length < (FK === 'crack' ? 2 : 3)) return drawInk();
+    var p = d.t === 'ell' ? (w > 8 ? ellP(x0, y0, x1, y1).map(rd) : null) : FK === 'crack' ? thin(d.p, P.hMed * 0.3) : d.s ? d.p.slice(0, -1).map(rd) : loopP(d.p); if (!p || p.length < (FK === 'crack' ? 2 : 3)) return drawInk();
     addSym(FK, FC, p);
   }
   function addSym(k, c, p) { var o = { id: fid(), k: 'sym', s: k, c: c, p: p }; fsL().push(o); FS = { id: o.id }; commit(); finPanel(); }
@@ -4669,7 +4713,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('fp').addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-f]'); if (!b || !P || !FS) return; var a = b.getAttribute('data-f').split(':'), o = FS.id && fsGet(FS.id), S = P.rec.edits.strokes, it = o && o.it && o.it[+a[1]];
     if (a[0] === 'close') { FS = null; $('fp').style.display = 'none'; return drawInk(); }
-    if (FS.st != null) { var s = S[FS.st]; if (!s) return; if (a[0] === 'to') { var p = a[1] === 'crack' ? thin(s.p, P.hMed * 0.3) : loopP(s.p); if (p.length < (a[1] === 'crack' ? 2 : 3)) return toast('この線は短すぎて、記号にできません'); S.splice(FS.st, 1); return addSym(a[1], s.c, p); } if (a[0] === 'del') { S.splice(FS.st, 1); FS = null; $('fp').style.display = 'none'; commit(); } return; }
+    if (FS.st != null) { var s = S[FS.st]; if (!s) return; if (a[0] === 'to') { var p = s.s ? (a[1] === 'crack' || s.p.length < 4 ? s.p : s.p.slice(0, -1)) : a[1] === 'crack' ? thin(s.p, P.hMed * 0.3) : loopP(s.p); if (p.length < (a[1] === 'crack' ? 2 : 3)) return toast('この線は短すぎて、記号にできません'); S.splice(FS.st, 1); return addSym(a[1], s.c, p); } if (a[0] === 'del') { S.splice(FS.st, 1); FS = null; $('fp').style.display = 'none'; commit(); } return; }
     if (!o) return;
     if (a[0] === 'del') { P.rec.edits.fs = fsL().filter(function (x) { return x !== o; }); FS = null; $('fp').style.display = 'none'; return commit(); }
     if (a[0] === 'kind') { o.s = a[1]; } else if (a[0] === 'col') o.c = a[1]; else if (a[0] === 'big') o.h *= +a[1];
@@ -4747,7 +4791,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('who').addEventListener('input', function () { SET.who = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3); this.value = SET.who; saveSet(); $('idprev').textContent = nextPhotoId(); });
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
-  window.__y = { fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  window.__y = { shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
   // ================= 電波なしで開けるようにする(sw.js が本体とPDFの部品を保存する) =================
   (function () {
     var off = $('off'), say = function (t, c) { off.textContent = t; off.className = 'small ' + (c || ''); };
