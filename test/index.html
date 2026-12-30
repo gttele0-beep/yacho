@@ -26,6 +26,8 @@ button:disabled{opacity:.4}
 #cols{display:flex;gap:2px;background:#e6eaf1;border-radius:12px;padding:2px}#cols .col{border:none;background:none}#cols .col.on{background:#fff;border:2px solid #16467f}
 #fb2{position:fixed;left:0;right:0;top:calc(114px + env(safe-area-inset-top));z-index:5;background:#fff;border-bottom:1px solid #c3ccda;display:flex;flex-wrap:wrap;gap:4px;padding:5px 10px;align-items:center}#fb2 button{padding:0 9px;font-size:13.5px}
 #more{position:fixed;right:8px;top:calc(54px + env(safe-area-inset-top));z-index:12;background:#fff;border:1px solid #c3ccda;border-radius:14px;box-shadow:0 8px 28px rgba(20,40,80,.25);padding:6px;display:flex;flex-direction:column;min-width:230px}#more button{display:flex;align-items:center;gap:12px;border:none;background:none;text-align:left;font-size:15px;font-weight:500;color:#16202e;min-height:50px}#more button.on{color:#16467f;background:#e6eefb}
+/* まだ撮っていない状況写真の光:パッとついて、ふわっと消える。入れ物ごと1つの動きにして軽くする */
+#glo{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;will-change:opacity;animation:glow 1.7s linear infinite}#glo:empty{animation:none}#glo i{position:absolute;left:0;top:0;border-radius:999px;background:rgba(255,236,170,.13);box-shadow:0 0 0 4px rgba(255,176,32,.75),0 0 20px 12px rgba(255,150,0,.6)}@keyframes glow{0%{opacity:0}7%{opacity:1}28%{opacity:.92}50%{opacity:.5}72%{opacity:.14}86%,100%{opacity:0}}@media(prefers-reduced-motion:reduce){#glo{animation:none;opacity:.7}}
 #spn{position:absolute;left:12px;bottom:46px;z-index:6;background:#e07a00;color:#fff;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px;border:0;min-height:36px;opacity:1}#spn:disabled{pointer-events:none}#spn.ask{background:#16467f}.spg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.spg .on{background:#16467f;color:#fff}#spn.ok{background:#1c8a47}#spp{position:fixed;z-index:14;width:290px;background:#fff;border:1px solid #c9d1de;border-radius:14px;box-shadow:0 8px 28px rgba(20,30,50,.28);padding:12px;box-sizing:border-box}.sph{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}.sph>div{flex:1}.sph b{display:block;font-size:17px}.sph .x{min-width:44px;padding:0}#spp>.pri{width:100%;min-height:52px;font-size:16px;margin-bottom:8px}#spp .prow{margin:0}#spp .prow .mini{flex:1}#bsp.on{background:#fff1de;color:#a85a00}
 #ce{position:fixed;inset:0;z-index:28;background:#0d1420;color:#fff;display:flex;flex-direction:column;padding:calc(6px + env(safe-area-inset-top)) 0 calc(6px + env(safe-area-inset-bottom))}#ce button{background:#26324a;color:#fff;border-color:#3b4a66}#ce button.on,#ce .pri{background:#2a6bbf;border-color:#2a6bbf}#ceb{flex:1;min-height:0;margin:8px;display:flex;align-items:center;justify-content:center}#cec{touch-action:none}
 #ce input{font:inherit;font-size:16px;min-height:44px;border:1px solid #3b4a66;border-radius:10px;padding:0 12px;background:#fff;color:#16202e;box-sizing:border-box;-webkit-user-select:text;user-select:text}#cen{flex:1;min-width:0}#cei{display:flex;flex-wrap:wrap;gap:8px;padding:6px 14px;align-items:center}#cet{width:190px}#ceq{display:flex;gap:6px;flex-wrap:wrap}.cet{display:flex;gap:8px;align-items:center;padding:4px 14px;flex-wrap:wrap}.cet>button{min-width:62px}#ce .col{min-width:44px;padding:0}#ce .col.on{background:#fff;border:3px solid #2a6bbf}#ceh{font-size:13.5px;color:#c9d3e4}
@@ -115,7 +117,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 </head>
 <body>
 <div id="work" style="display:none">
-<div id="wrap"><canvas id="cvA"></canvas><canvas id="cvB"></canvas></div>
+<div id="wrap"><canvas id="cvA"></canvas><canvas id="cvB"></canvas><div id="glo"></div></div>
 <div id="top"><div id="tr1">
 <button id="bhome" data-ic="back" class="ib" aria-label="橋の一覧へ">一覧</button><b id="wname"></b>
 <div id="scn"><button id="sc_w" class="on">書く</button><button id="bck">状況/NON-a</button><button id="bfin">CAD仕上げ</button></div>
@@ -127,7 +129,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <div id="fbar" class="tg" style="display:none"><span class="tg" id="fb1"></span></div>
 <div class="tg tr"><span id="pgn" style="display:none"><button id="pgp" aria-label="前のページ">‹</button><span id="pgt"></span><button id="pgx" aria-label="次のページ">›</button></span><button id="bfit" data-ic="fit" class="tb"><span>全体</span></button><span class="tg" id="fb3"></span></div></div></div></div>
 <div id="fb2" style="display:none"></div>
-<div id="more" style="display:none"><button id="bul" data-ic="layer"><span>下敷き(PDF・写真)</span></button><button id="bpa" data-ic="photo"><span>前回の写真を入れる</span></button><button id="bfinger" data-ic="fing"><span>指で書く:切</span></button><button id="bout" data-ic="down"><span>DXF書き出し</span></button></div>
+<div id="more" style="display:none"><button id="bul" data-ic="layer"><span>下敷き(PDF・写真)</span></button><button id="bpa" data-ic="photo"><span>前回の写真を入れる</span></button><button id="bfinger" data-ic="fing"><span>指で書く:切</span></button><button id="bglo" data-ic="pin"><span>状況写真を光らせる:入</span></button><button id="bout" data-ic="down"><span>DXF書き出し</span></button></div>
 <div id="panel" style="display:none"></div>
 <div id="ulp" style="display:none"></div>
 <div id="fp" style="display:none"></div>
@@ -3358,7 +3360,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作20';
+  var VERSION = '野帳2 試作21';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3523,7 +3525,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     if (!ext || !(ext.x1 > ext.x0)) { toast('図面の中身が見つかりませんでした', 4000); return false; }
     ulPanel(false);
     rec.edits = rec.edits || emptyEdits(); rec.edits.flags = rec.edits.flags || {}; rec.edits.strokes = rec.edits.strokes || [];
-    P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, ext0: ext, sel: null, A: pr.A }; ulExt(); $('ck').style.display = 'none'; $('pv').style.display = 'none'; $('ce').style.display = 'none'; CE = null; CMP = null; $('spp').style.display = $('spn').style.display = 'none'; SPM = SPX = null; SPW = {}; puClear(); if (FIN) finOn(false); trOpen(); setTool('sel');
+    P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, ext0: ext, sel: null, A: pr.A }; ulExt(); $('ck').style.display = 'none'; $('pv').style.display = 'none'; $('ce').style.display = 'none'; CE = null; CMP = null; $('spp').style.display = $('spn').style.display = 'none'; SPM = SPX = null; SPW = {}; spGlow([]); puClear(); if (FIN) finOn(false); trOpen(); setTool('sel');
     hist = [JSON.stringify(rec.edits)]; hpos = 0;
     P.byLi = {}; dxf.ents.forEach(function (d) { if (d.li != null) P.byLi[d.li] = d; });
     applyTexts();
@@ -3999,7 +4001,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('bfit').onclick = function () { fit(); invalidate(); pgShow(); };
   $('bfinger').onclick = function () { fingerDraw = !fingerDraw; this.classList.toggle('on', fingerDraw); this.lastChild.textContent = fingerDraw ? '指で書く:入' : '指で書く:切'; };
   $('bout').onclick = doExport;
-  $('bhome').onclick = function () { saveNow().then(function () { ulPanel(false); var lf = ckNum(), fn = P.rec.fin; $('ck').style.display = 'none'; $('more').style.display = 'none'; if (FIN) finOn(false); if (lf && !fn) toast('「' + P.rec.name + '」は、撮る物がまだ ' + lf + ' 件残っています', 4000); P = null; UL = {}; $('work').style.display = 'none'; $('home').style.display = ''; drawHome(); }); };
+  $('bhome').onclick = function () { spGlow([]); saveNow().then(function () { ulPanel(false); var lf = ckNum(), fn = P.rec.fin; $('ck').style.display = 'none'; $('more').style.display = 'none'; if (FIN) finOn(false); if (lf && !fn) toast('「' + P.rec.name + '」は、撮る物がまだ ' + lf + ' 件残っています', 4000); P = null; UL = {}; $('work').style.display = 'none'; $('home').style.display = ''; drawHome(); }); };
   var toastT = 0;
   function toast(t, ms) { var n = $('note'); n.textContent = t; n.style.opacity = '1'; clearTimeout(toastT); toastT = setTimeout(function () { n.style.opacity = '0'; }, ms || 2800); }
   function hud() {
@@ -5000,14 +5002,21 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     P.spc = { key: key, L: L }; return L;
   }
   function spOn() { return P && !P.spOff && !FIN && P.rec.edits.ck; }
+  var GLO = true; try { GLO = localStorage.getItem('yacho2_glo') !== '0'; } catch (e) { }
+  function gloLab() { $('bglo').classList.toggle('on', GLO); $('bglo').lastChild.textContent = '状況写真を光らせる:' + (GLO ? '入' : '切'); }
+  function spGlow(L) {   // L: [[x, y, 幅, 高さ]](画面の中の位置)
+    var g = $('glo'), k = g.children; while (k.length > L.length) g.removeChild(g.lastChild); while (k.length < L.length) g.appendChild(document.createElement('i'));
+    L.forEach(function (q, i) { var s = k[i].style; if (k[i]._w !== q[2]) { k[i]._w = q[2]; s.width = q[2] + 'px'; s.height = q[3] + 'px'; } s.transform = 'translate(' + (q[0] - q[2] / 2).toFixed(1) + 'px,' + (q[1] - q[3] / 2).toFixed(1) + 'px)'; });
+  }
+  $('bglo').onclick = function () { GLO = !GLO; try { localStorage.setItem('yacho2_glo', GLO ? '1' : '0'); } catch (e) { } gloLab(); drawInk(); }; setTimeout(gloLab, 0);
   function spDraw(c) {
-    if (!spOn()) return; var C = P.rec.edits.ck; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    var G = []; if (!spOn()) return spGlow(G); var C = P.rec.edits.ck; c.textBaseline = 'middle'; c.lineJoin = 'round';
     spList().forEach(function (q) {
-      var v = C.ph[q.u]; if (v === 'x') return; var x = sx(q.x), y = sy(q.y), w = spWide(q.t), small = V.s < spFit(q.f) * 0.55; if (x < -w || y < -30 || x > CW + w || y > CH + 30) return; c.lineWidth = 2; c.strokeStyle = '#fff';
+      var v = C.ph[q.u]; if (v === 'x') return; var x = sx(q.x), y = sy(q.y), w = spWide(q.t), small = V.s < spFit(q.f) * 0.55; if (x < -w || y < -30 || x > CW + w || y > CH + 30) return; if (!v && GLO) G.push(small ? [x, y, 12, 12] : [x, y, w, 32]); c.lineWidth = 2; c.strokeStyle = '#fff';
       if (small || v) { c.beginPath(); c.arc(x, y, small ? 6 : 12, 0, 6.3); c.fillStyle = v ? '#1c8a47' : '#e07a00'; c.fill(); c.stroke(); if (v && !small) { c.beginPath(); c.moveTo(x - 5, y); c.lineTo(x - 1.5, y + 4); c.lineTo(x + 5.5, y - 4.5); c.lineWidth = 2.6; c.stroke(); } return; }
       c.beginPath(); if (c.roundRect) c.roundRect(x - w / 2, y - 16, w, 32, 16); else c.rect(x - w / 2, y - 16, w, 32); c.fillStyle = SPM === q.k ? '#1f6fd6' : 'rgba(224,122,0,.94)'; c.fill(); c.stroke();
       var ix = x - w / 2 + 17; c.lineWidth = 1.7; c.strokeRect(ix - 7, y - 4, 14, 9.5); c.beginPath(); c.arc(ix, y + 0.8, 2.6, 0, 6.3); c.moveTo(ix - 3, y - 4); c.lineTo(ix - 1.5, y - 6.5); c.lineTo(ix + 1.5, y - 6.5); c.lineTo(ix + 3, y - 4); c.stroke(); c.font = 'bold 13px ' + FONT; c.textAlign = 'left'; c.fillStyle = '#fff'; c.fillText(q.t, ix + 11, y + 0.5);
-    });
+    }); spGlow(G);
   }
   function spTap(px, py) {
     if (!spOn()) return false; if (SPM) { var C = P.rec.edits.ck; C.pos = C.pos || {}; C.pos[SPM] = [Math.round(wx(px) * 100) / 100, Math.round(wy(py) * 100) / 100]; SPM = null; ckCommit(); drawInk(); barDraw(); return true; }
