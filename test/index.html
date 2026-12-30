@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="野帳2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>野帳2 試作</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#e9edf2;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#16202e;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
@@ -49,6 +52,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 #wrule{font-size:11.5px;background:#eef1f5;border-radius:12px;padding:1px 8px;color:#51607a}#panel{max-height:calc(100% - 130px);overflow:auto;-webkit-overflow-scrolling:touch}.st_size{background:#dff3e6;color:#1c6b3a}
 .szrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 2px}.szb{display:flex;gap:4px;flex:none}.mini.on{background:#16467f;color:#fff}.szn b{color:#e00000}.szv{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:8px 0;font-size:16px}.szv button{min-width:50px;padding:0 8px;font-size:17px;color:#16202e}.szv button.on{background:#fff6dc;border:2px solid #e0a000;color:#16202e}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.pad button{font-size:18px}.pad button:last-child{font-size:13px}.szok{width:100%;margin-top:6px}
+#upd{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff6dc;border:1px solid #e0b64a;border-radius:12px;padding:8px 8px 8px 16px;margin-bottom:12px;font-size:15px}#off{margin:-6px 0 14px}#off.ok{color:#1c6b3a}#off.ng{color:#b42318}
 #pgn{display:inline-flex;gap:2px;align-items:center;font-size:14px;font-weight:700}#pgt{min-width:3.4em;text-align:center}
 #ulp{position:fixed;right:10px;top:calc(70px + env(safe-area-inset-top));z-index:6;width:330px;max-width:92vw;max-height:60%;overflow:auto;background:#fff;border:1px solid #c3ccda;border-radius:14px;box-shadow:0 8px 28px rgba(20,40,80,.25);padding:10px 12px;box-sizing:border-box}
 #ulp .ph{display:flex;align-items:center;font-size:15px}#ulp .ph b{flex:1}#ulp .x{min-height:36px;min-width:36px;padding:0;border:none;font-size:18px;color:#51607a}.ulop{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:8px 0}.ulop input{flex:1;min-height:36px}
@@ -95,6 +99,8 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <div id="note"></div>
 <div id="home"><div class="hin">
 <div class="htop"><h1>野帳 <span id="ver" class="small"></span></h1><span class="small">データはこのiPadの中だけに残り、どこにも送りません</span></div>
+<div id="upd" style="display:none"><span>新しい版がとどきました</span><button class="pri" id="updb">更新する</button></div>
+<div id="off" class="small"></div>
 <div id="crumb"></div>
 <div id="list"></div>
 <div class="card"><h2>写真ID</h2>
@@ -3304,7 +3310,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作8';
+  var VERSION = '野帳2 試作9';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -4252,6 +4258,27 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
   window.__y = { folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function () { fit(); invalidate(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  // ================= 電波なしで開けるようにする(sw.js が本体とPDFの部品を保存する) =================
+  (function () {
+    var off = $('off'), say = function (t, c) { off.textContent = t; off.className = 'small ' + (c || ''); };
+    if (!('serviceWorker' in navigator)) return say('このブラウザでは、電波のない所で開けません(iPadのSafariで開いてください)', 'ng');
+    var reg = null, press = false, ct = navigator.serviceWorker.controller, had = !!ct && /\/test\/sw\.js$/.test(ct.scriptURL);   // 前の野帳の仕組みが受け持っているだけのときは、まだ準備できていない
+    var check = function (w) { return new Promise(function (res) { var ch = new MessageChannel(), t = setTimeout(function () { res(null); }, 60000); ch.port1.onmessage = function (e) { clearTimeout(t); res(e.data); }; w.postMessage('check', [ch.port2]); }); };
+    var state = function () {
+      var w = reg && reg.active; if (!w) return;
+      check(w).then(function (d) { if (d && !d.bad) say('✓ 電波のない所でも開けます(PDFの読み込みもできます)', 'ok'); else say('電波なしの準備が終わっていません。電波のある所で、もう一度開いてください', 'ng'); });
+    };
+    var waiting = function () { if (reg && reg.waiting && reg.active) $('upd').style.display = ''; };
+    say(had ? '' : '電波なしで開く準備をしています…(このまま少し待ってください)');
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function (r) {
+      reg = r; waiting(); if (r.active) state();
+      var watch = function (w) { if (!w) return; w.addEventListener('statechange', function () { if (w.state === 'installed') waiting(); if (w.state === 'activated') state(); if (w.state === 'redundant' && !r.active) say('電波なしの準備ができませんでした。電波のある所で、もう一度開いてください', 'ng'); }); };
+      watch(r.installing); r.addEventListener('updatefound', function () { watch(r.installing); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) r.update().catch(function () { }); });
+    }).catch(function () { if (!had) say('電波なしの準備ができませんでした。電波のある所で、もう一度開いてください', 'ng'); });
+    $('updb').onclick = function () { if (!reg || !reg.waiting) return; press = true; this.disabled = true; this.textContent = '更新中…'; reg.waiting.postMessage('skip'); };
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (press) location.reload(); });
+  })();
   drawHome();
   if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { } }
 })();
