@@ -120,7 +120,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <div id="wrap"><canvas id="cvA"></canvas><canvas id="cvB"></canvas><div id="glo"></div></div>
 <div id="top"><div id="tr1">
 <button id="bhome" data-ic="back" class="ib" aria-label="橋の一覧へ">一覧</button><b id="wname"></b>
-<div id="scn"><button id="sc_w" class="on">書く</button><button id="bck">状況/NON-a</button><button id="bfin">CAD仕上げ</button></div>
+<div id="scn"><button id="sc_w" class="on">野帳</button><button id="bck">状況/NON-a</button><button id="bfin">CAD仕上げ</button></div>
 <span class="r1"><button id="bundo" data-ic="undo" class="ib" aria-label="1つ戻す">戻す</button><button id="bmore" data-ic="more" class="ib" aria-label="ほかのメニュー"></button></span></div>
 <div id="tr2"><div id="tr"><div id="tw" class="tg">
 <button id="t_sel" data-ic="sel" class="tb on"><span>選ぶ</span></button><button id="t_pen" data-ic="pen" class="tb"><span>ペン</span></button>
@@ -3360,7 +3360,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作25';
+  var VERSION = '野帳2 試作26';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
