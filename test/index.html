@@ -3360,7 +3360,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作21';
+  var VERSION = '野帳2 試作22';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3503,8 +3503,14 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   var P = null;   // { rec, buf, text, dxf, flags, hMed, ext }
   var hist = [], hpos = -1;
   function prepare(buf) {
-    var text = decodeBuffer(buf), A = analyze(parseDXF(text));
+    var text = decodeBuffer(buf), D0 = parseDXF(text), A = analyze(D0);
     var flags = A.flags.filter(function (f) { return !f.added; });
+    (function () {
+      var has = function (f) { return (f.labels || []).some(function (l) { return l.e; }); }, used = [], C = []; flags.forEach(function (f) { (f.labels || []).forEach(function (l) { if (l.e) used.push(l.e); }); });
+      var X = (D0.ents || D0.entities || []).filter(function (e) { return /^M?TEXT$/.test(e.type) && e.x != null && used.indexOf(e) < 0 && /^[XＸ]{3,}([,、][XＸ]{3,})*$/i.test(String(e.t || '').replace(/^\{?(\\[^;]*;)*/, '').replace(/[}\s]/g, '')); });
+      if (!X.length) return; flags.forEach(function (f) { if (has(f)) return; var h = f.h || 2.5, L = f.raw.split('\n'), k = L.findIndex(isPhotoLine); if (k < 0) return; var y = f.y - k * h * 1.667 * (f.ls || 1); X.forEach(function (e) { var dx = e.x - f.x, dy = Math.abs(e.y - y); if (dx > h * 1.5 && dx < h * 16 && dy < h * 1.6) C.push({ f: f, e: e, d: dy * 3 + Math.abs(dx - h * 4) }); }); });
+      C.sort(function (a, b) { return a.d - b.d; }); C.forEach(function (c) { if (has(c.f) || used.indexOf(c.e) >= 0) return; used.push(c.e); c.f.labels = (c.f.labels || []).concat([{ e: c.e, x: c.e.x, y: c.e.y, text: c.e.t, ids: [], flag: c.f, how: 'x' }]); });
+    })();
     flags.forEach(function (f) {
       f.key = (f.src[0] && f.src[0].handle) || ('n' + f.id);
       var bs = textBoxes(f.src, null), b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }, h = f.h || 2.5;
@@ -4959,6 +4965,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     if (!F.length && P.ext) F = [{ x0: P.ext.x0, y0: P.ext.y0, x1: P.ext.x1, y1: P.ext.y1, title: '' }];
     return (P.spf = F.map(function (f) {
       var nm = pg && pn[spKey(f)], c = nm ? spCat(nm[0]) : spCat(f.title), o = { x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1, b: pg ? (nm && nm[1]) || 0 : f.block || 1, c: c[0], s: c[1], t: nm ? nm[0] : String(f.title || '').trim(), ask: !!pg && !c[0] && !nm, nm: !!nm };
+      if (o.c === 'sub' && !pg) { o.ss = []; P.dxf.ents.forEach(function (e) { if (!e.t || e.x == null || e.x < o.x0 || e.x > o.x1 || e.y < o.y0 || e.y > o.y1) return; var k = String(e.t).replace(/%%[UuOo]/g, '').replace(/\\[A-Za-z][^;\\]*;|\\[LlOo]|[{}]/g, '').normalize('NFKC').replace(/\s/g, '').match(/^([AP]\d{1,2})橋[台脚]$/); if (k && o.ss.indexOf(k[1]) < 0) o.ss.push(k[1]); }); }   // 1枚の図に A1橋台・A2橋台 の両方があるとき
       if (nm && !o.c) o.c = 'none'; if (!o.c && !pg) { var n = { deck: 0, under: 0, sub: 0 }; P.flags.forEach(function (g) { var x = (g.box.x0 + g.box.x1) / 2, y = (g.box.y0 + g.box.y1) / 2; if (x < o.x0 || x > o.x1 || y < o.y0 || y > o.y1) return; if (/(Gf|Pm|Ej|Ra|Dr|Fg)\d{4}/.test(g.raw)) n.deck++; if (/(Mg|Ds|Cr|Cf|Bh)\d{4}/.test(g.raw)) n.under++; if (/(Ac|Ap|Aw|Pw|Pb)\d{4}/.test(g.raw)) n.sub++; }); var k = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; })[0]; if (n[k]) o.c = k; }   // 名前のない図は、旗揚げの部材から見当を付ける
       return o;
     }).sort(function (a, b) { return pg ? a.x0 - b.x0 : 0; }));
@@ -4985,14 +4992,15 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     ckItems(C).forEach(function (x) {
       var i = sp.indexOf(x.span), W = spWant(x, i, C.n), one = !pg && bl.length < C.n; if (!W || x.ex) return; var G = F.filter(function (f) { return pg ? !f.b || f.b === i + 1 : f.b === (one ? bl[0] : bl[i]); }), done = [];
       W.forEach(function (w, wi) {
-        var pick = function (c, s, px) { var q = G.filter(function (f) { return f.c === c; }); if (c === 'sub') { var e = q.filter(function (f) { return f.s === s; }); if (e.length) return e[0]; q = q.filter(function (f) { return !f.s; }); return q.length ? (s === 'A1' ? q[0] : q[q.length - 1]) : null; } if (c === 'any') return G.filter(function (f) { return f.t.indexOf(s) >= 0; })[0] || null; return q.length ? (px > 0.8 ? q[q.length - 1] : q[0]) : null; };
+        var pick = function (c, s, px) { var q = G.filter(function (f) { return f.c === c; }); if (c === 'sub') { var e = q.filter(function (f) { return f.s === s; }); if (!e.length) e = q.filter(function (f) { return f.ss && f.ss.indexOf(s) >= 0; }); if (e.length) return e[0]; q = q.filter(function (f) { return !f.s; }); return q.length ? (s === 'A1' ? q[0] : q[q.length - 1]) : null; } if (c === 'any') return G.filter(function (f) { return f.t.indexOf(s) >= 0; })[0] || null; return q.length ? (px > 0.8 ? q[q.length - 1] : q[0]) : null; };
         var px = w[2], py = w[3], f = pick(w[0], w[1], px); if (!f && w[4]) { px = w[5]; py = w[6]; f = pick(w[4], '', px); } if (!f && wi < W.length - 1) return; if (!f && !done.length && F0.some(function (z) { return z.ask; })) return; if (!f && !done.length) f = pick('under', '', px) || (pg ? null : G[0]); if (!f || done.indexOf(f) >= 0) return; done.push(f);
         if ((one || (pg && !f.b && C.n > 1)) && f.c !== 'sub') px = (i + px) / C.n; var k = x.u + '#' + wi, pos = (C.pos || {})[k]; L.push({ u: x.u, k: k, it: x, t: spLab(x), f: f, px: px, py: py, x: pos && pos[0], y: pos && pos[1], fix: !!pos });
       });
     });
+    F.forEach(function (f) { if (f.c !== 'sub') return; var Q = L.filter(function (q) { return q.f === f && !q.fix; }), od = function (q) { var s = (q.t.match(/^[AP]\d+/) || ['Z'])[0]; return (s === 'A1' ? 0 : s[0] === 'P' ? +s.slice(1) : s === 'A2' ? 900 : 950) * 2 + (/支承/.test(q.t) ? 1 : 0); }; Q.sort(function (a, b) { return od(a) - od(b); }); Q.forEach(function (q, i) { q.st = i; q.sn = Q.length; q.sw = Math.max.apply(null, Q.map(function (z) { return spWide(z.t); })); q.x = f.x0; q.y = f.y1; }); });
     // 旗揚げやほかの札とかさならない所へ、少しずらす(その図を画面いっぱいに見たときの大きさで)
     L.forEach(function (q, n) {
-      if (q.fix) return; var f = q.f, s = spFit(f), w = spWide(q.t) / s, h = 34 / s, fw = f.x1 - f.x0, fh = f.y1 - f.y0, tx = f.x0 + Math.max(w / 2 + 4 / s, Math.min(fw - w / 2 - 4 / s, q.px * fw)), ty = f.y1 - Math.max(h / 2 + 4 / s, Math.min(fh - h / 2 - 4 / s, q.py * fh)), nb = spNear(q.it, f), bd = spBody(f), best = Infinity, bx = tx, by = ty;
+      if (q.fix || q.st != null) return; var f = q.f, s = spFit(f), w = spWide(q.t) / s, h = 34 / s, fw = f.x1 - f.x0, fh = f.y1 - f.y0, tx = f.x0 + Math.max(w / 2 + 4 / s, Math.min(fw - w / 2 - 4 / s, q.px * fw)), ty = f.y1 - Math.max(h / 2 + 4 / s, Math.min(fh - h / 2 - 4 / s, q.py * fh)), nb = spNear(q.it, f), bd = spBody(f), best = Infinity, bx = tx, by = ty;
       if (nb) { tx = nb.x; ty = nb.y + 30 / s; } else if (bd) { tx = q.px < 0.1 ? bd.x0 - w / 2 : q.px > 0.9 ? bd.x1 + w / 2 : bd.x0 + q.px * (bd.x1 - bd.x0); ty = q.py < 0.1 ? bd.y1 + 34 / s : q.py > 0.89 ? bd.y0 - 34 / s : bd.y1 - q.py * (bd.y1 - bd.y0); } bx = tx; by = ty;
       var O = L.filter(function (o, j) { return j !== n && o.f === f && o.x != null && (j < n || o.fix); }), B = P.flags.filter(function (g) { return g.box.x1 > f.x0 && g.box.x0 < f.x1 && g.box.y1 > f.y0 && g.box.y0 < f.y1; });
       for (var a = -14; a <= 14; a++) for (var b = -12; b <= 12; b++) { var x = tx + a * 26 / s, y = ty + b * h * 0.6; if (x - w / 2 < f.x0 || x + w / 2 > f.x1 || y - h / 2 < f.y0 || y + h / 2 > f.y1) continue; var c = Math.hypot((x - tx) * s, (y - ty) * s); if (bd && !nb && (q.py < 0.1 || q.py > 0.89) && y + h / 2 > bd.y0 && y - h / 2 < bd.y1 && x + w / 2 > bd.x0 && x - w / 2 < bd.x1) c += 150;
@@ -5000,6 +5008,10 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
       q.x = bx; q.y = by;
     });
     P.spc = { key: key, L: L }; return L;
+  }
+  function spXY(q) {
+    if (q.st == null) return [sx(q.x), sy(q.y)]; var f = q.f, small = V.s < spFit(f) * 0.55, gap = small ? 16 : 38, H = q.sn * gap + 8, x0 = sx(f.x0), y0 = sy(f.y1), x1 = sx(f.x1), y1 = sy(f.y0), wm = small ? 20 : q.sw + 12; if (x1 < 0 || x0 > CW || y1 < 0 || y0 > CH) return null;
+    var x = Math.min(Math.max(x0, 0), Math.max(x0, x1 - wm)), y = Math.min(Math.max(y0, 0), Math.max(y0, y1 - H)); return [x + 8 + (small ? 6 : spWide(q.t) / 2), y + 8 + gap * q.st + (small ? 6 : 16)];
   }
   function spOn() { return P && !P.spOff && !FIN && P.rec.edits.ck; }
   var GLO = true; try { GLO = localStorage.getItem('yacho2_glo') !== '0'; } catch (e) { }
@@ -5012,22 +5024,22 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function spDraw(c) {
     var G = []; if (!spOn()) return spGlow(G); var C = P.rec.edits.ck; c.textBaseline = 'middle'; c.lineJoin = 'round';
     spList().forEach(function (q) {
-      var v = C.ph[q.u]; if (v === 'x') return; var x = sx(q.x), y = sy(q.y), w = spWide(q.t), small = V.s < spFit(q.f) * 0.55; if (x < -w || y < -30 || x > CW + w || y > CH + 30) return; if (!v && GLO) G.push(small ? [x, y, 12, 12] : [x, y, w, 32]); c.lineWidth = 2; c.strokeStyle = '#fff';
-      if (small || v) { c.beginPath(); c.arc(x, y, small ? 6 : 12, 0, 6.3); c.fillStyle = v ? '#1c8a47' : '#e07a00'; c.fill(); c.stroke(); if (v && !small) { c.beginPath(); c.moveTo(x - 5, y); c.lineTo(x - 1.5, y + 4); c.lineTo(x + 5.5, y - 4.5); c.lineWidth = 2.6; c.stroke(); } return; }
-      c.beginPath(); if (c.roundRect) c.roundRect(x - w / 2, y - 16, w, 32, 16); else c.rect(x - w / 2, y - 16, w, 32); c.fillStyle = SPM === q.k ? '#1f6fd6' : 'rgba(224,122,0,.94)'; c.fill(); c.stroke();
-      var ix = x - w / 2 + 17; c.lineWidth = 1.7; c.strokeRect(ix - 7, y - 4, 14, 9.5); c.beginPath(); c.arc(ix, y + 0.8, 2.6, 0, 6.3); c.moveTo(ix - 3, y - 4); c.lineTo(ix - 1.5, y - 6.5); c.lineTo(ix + 1.5, y - 6.5); c.lineTo(ix + 3, y - 4); c.stroke(); c.font = 'bold 13px ' + FONT; c.textAlign = 'left'; c.fillStyle = '#fff'; c.fillText(q.t, ix + 11, y + 0.5);
+      var v = C.ph[q.u]; if (v === 'x') return; var z = spXY(q); if (!z) return; var x = z[0], y = z[1], w = spWide(q.t), small = V.s < spFit(q.f) * 0.55; if (x < -w || y < -30 || x > CW + w || y > CH + 30) return; if (!v && GLO) G.push(small ? [x, y, 12, 12] : [x, y, w, 32]); c.lineWidth = 2; c.strokeStyle = '#fff';
+      if (small) { c.beginPath(); c.arc(x, y, 6, 0, 6.3); c.fillStyle = v ? '#1c8a47' : '#e07a00'; c.fill(); c.stroke(); return; }
+      c.beginPath(); if (c.roundRect) c.roundRect(x - w / 2, y - 16, w, 32, 16); else c.rect(x - w / 2, y - 16, w, 32); c.fillStyle = SPM === q.k ? '#1f6fd6' : v ? 'rgba(28,138,71,.94)' : 'rgba(224,122,0,.94)'; c.fill(); c.stroke();
+      var ix = x - w / 2 + 17; if (v) { c.beginPath(); c.moveTo(ix - 6, y + 0.5); c.lineTo(ix - 1.5, y + 5); c.lineTo(ix + 6.5, y - 5); c.lineWidth = 3; c.stroke(); } else { c.lineWidth = 1.7; c.strokeRect(ix - 7, y - 4, 14, 9.5); c.beginPath(); c.arc(ix, y + 0.8, 2.6, 0, 6.3); c.moveTo(ix - 3, y - 4); c.lineTo(ix - 1.5, y - 6.5); c.lineTo(ix + 1.5, y - 6.5); c.lineTo(ix + 3, y - 4); c.stroke(); } c.font = 'bold 13px ' + FONT; c.textAlign = 'left'; c.fillStyle = '#fff'; c.fillText(q.t, ix + 11, y + 0.5);
     }); spGlow(G);
   }
   function spTap(px, py) {
     if (!spOn()) return false; if (SPM) { var C = P.rec.edits.ck; C.pos = C.pos || {}; C.pos[SPM] = [Math.round(wx(px) * 100) / 100, Math.round(wy(py) * 100) / 100]; SPM = null; ckCommit(); drawInk(); barDraw(); return true; }
-    var L = spList(), ph = P.rec.edits.ck.ph; for (var i = L.length - 1; i >= 0; i--) { var q = L[i], v = ph[q.u]; if (v === 'x' || V.s < spFit(q.f) * 0.55) continue; var w = v ? 16 : spWide(q.t) / 2 + 3; if (Math.abs(sx(q.x) - px) <= w && Math.abs(sy(q.y) - py) <= 21) { spPop(q); return true; } } spClose(); return false;
+    var L = spList(), ph = P.rec.edits.ck.ph; for (var i = L.length - 1; i >= 0; i--) { var q = L[i], v = ph[q.u]; if (v === 'x' || V.s < spFit(q.f) * 0.55) continue; var w = spWide(q.t) / 2 + 3, z = spXY(q); if (z && Math.abs(z[0] - px) <= w && Math.abs(z[1] - py) <= 19) { spPop(q); return true; } } spClose(); return false;
   }
   function spClose() { $('spp').style.display = 'none'; }
   function spPop(q) {
     hidePanel(); var v = P.rec.edits.ck.ph[q.u], m = q.it.memo.split('\n'), g = gpFor(q.it), el = $('spp'), n = ckSpans(P.rec.edits.ck).length;
     el.innerHTML = '<div class="sph"><div><b>' + esc(m[0]) + '</b><span class="small">' + (n > 1 ? '第' + esc(q.it.span) + '径間　' : '') + esc(m[1] || '') + (v ? '　✓ ' + v.map(esc).join('、') : '') + '</span></div>' + (g ? '<button class="mini ckg1" data-pv="' + g.id + '" aria-label="前回の写真"><img data-pi="' + g.id + '" alt="前回"></button>' : '') + '<button class="x" data-sp="close" aria-label="閉じる">✕</button></div>' +
       (v ? '<div class="prow"><button data-sp="more" style="flex:1">もう1枚撮った</button><button data-sp="undo" class="del">取り消す</button></div>' : '<button class="pri" data-sp="shot">撮った　' + esc(nextPhotoId()) + '</button><div class="prow"><button class="mini" data-sp="none">この橋にはない</button><button class="mini" data-sp="move">場所を動かす</button></div>');
-    el.style.display = ''; var W = el.offsetWidth, H = el.offsetHeight, r = wrap.getBoundingClientRect(), x = r.left + sx(q.x) - W / 2, y = r.top + sy(q.y) + 24; if (y + H > window.innerHeight - 50) y = r.top + sy(q.y) - H - 24; el.style.left = Math.max(8, Math.min(window.innerWidth - W - 8, x)) + 'px'; el.style.top = Math.max(r.top + 4, y) + 'px'; el._q = q; if (g) ppFill(el);
+    el.style.display = ''; var W = el.offsetWidth, H = el.offsetHeight, r = wrap.getBoundingClientRect(), z = spXY(q) || [CW / 2, CH / 2], x = r.left + z[0] - W / 2, y = r.top + z[1] + 24; if (y + H > window.innerHeight - 50) y = r.top + z[1] - H - 24; el.style.left = Math.max(8, Math.min(window.innerWidth - W - 8, x)) + 'px'; el.style.top = Math.max(r.top + 4, y) + 'px'; el._q = q; if (g) ppFill(el);
   }
   $('spp').addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-sp]'); if (!b || !P) return; var a = b.getAttribute('data-sp'), q = $('spp')._q, C = P.rec.edits.ck; spClose(); if (a === 'close') return;
@@ -5169,7 +5181,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('who').addEventListener('input', function () { SET.who = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3); this.value = SET.who; saveSet(); $('idprev').textContent = nextPhotoId(); });
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
-  window.__y = { spList: spList, spFrames: spFrames, rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function (b) { fit(b); invalidate(); pgShow(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  window.__y = { spXY: spXY, spList: spList, spFrames: spFrames, rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function (b) { fit(b); invalidate(); pgShow(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
   // ================= 電波なしで開けるようにする(sw.js が本体とPDFの部品を保存する) =================
   (function () {
     var off = $('off'), say = function (t, c) { off.textContent = t; off.className = 'small ' + (c || ''); };
