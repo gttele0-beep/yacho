@@ -3360,7 +3360,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作24';
+  var VERSION = '野帳2 試作25';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -4983,7 +4983,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     if (/^正面/.test(t)) return [['deck', '', e, 0.45]]; if (/^側面/.test(t)) return [['side', '', up ? 0.7 : 0.5, 0.9, 'under', 0.5, up ? 0.03 : 0.97], ['deck', '', 0.5, up ? 0.03 : 0.97]]; if (t === '橋面' || t === '通路' || t === '舗装') return [['deck', '', 0.03, 0.58]]; if (t === '床組') return [['under', '', e, 0.5]];
     if (/・地覆$/.test(t)) return [['deck', '', 0.03, /左側/.test(m) ? 0.22 : 0.8]]; if (t === '伸縮装置') return [['deck', '', left ? 0.1 : 0.9, 0.95]];
     if (/橋台|橋脚/.test(t)) return [['sub', s, 0.5, 0.06], ['under', '', u, 0.25]]; if (t === '支承') return [['sub', s, 0.2, 0.06], ['under', '', u, 0.72]];
-    if (t === '箱桁内部') return [['under', '', 0.5, /G2/.test(m) ? 0.62 : 0.42]]; if (t === '橋歴板') return [['under', '', 0.25, 0.04]]; if (t === '塗装歴表') return [['under', '', 0.72, 0.04]]; if (t === '橋名板' || t === '銘板') return [['deck', '', t === '銘板' ? 0.2 : 0.05, 0.96]]; if (t === '竣工歴板') return [['deck', '', 0.25, 0.96]];
+    if (t === '箱桁内部') return [['under', '', 0.5, /G2/.test(m) ? 0.62 : 0.42]]; if (t === '橋歴板' || t === '塗装歴表') return [['under', '', -1, 0]]; if (t === '橋名板' || t === '銘板' || t === '竣工歴板') return [['deck', '', -1, 0]];   // 橋によってあったりなかったりする物は、左上にまとめる
     if (/階段/.test(t)) return [['stair', '', /終点/.test(m) ? 0.97 : 0.03, 0.1, 'under', /終点/.test(m) ? 0.97 : 0.03, 0.5]]; var body = { '頂版': [0.5, 0.3], '側壁': [0.5, /S1/.test(m) ? 0.1 : 0.9], '隅角部': [0.25, /S1/.test(m) ? 0.2 : 0.8], '底版': [0.5, 0.6], '屋根部': [0.3, 0.1], '袖擁壁': [0.8, /S1/.test(m) ? 0.1 : 0.9] }[t];
     return body ? [['any', t, body[0], body[1]]] : null;
   }
@@ -5001,7 +5001,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
         if ((one || (pg && !f.b && C.n > 1)) && f.c !== 'sub' && px >= 0) px = (i + px) / C.n; var k = x.u + '#' + wi, pos = (C.pos || {})[k]; L.push({ u: x.u, k: k, it: x, t: spLab(x), f: f, tl: w[2] < 0, px: px, py: py, x: pos && pos[0], y: pos && pos[1], fix: !!pos });
       });
     });
-    F.forEach(function (f) { var Q = L.filter(function (q) { return q.f === f && !q.fix && (q.tl || f.c === 'sub'); }), od = function (q) { if (f.c !== 'sub' || q.tl) return -1; var s = (q.t.match(/^[AP]\d+/) || ['Z'])[0]; return (s === 'A1' ? 0 : s[0] === 'P' ? +s.slice(1) : s === 'A2' ? 900 : 950) * 2 + (/支承/.test(q.t) ? 1 : 0); }; Q.sort(function (a, b) { return od(a) - od(b); }); Q.forEach(function (q, i) { q.st = i; q.sn = Q.length; q.sw = Math.max.apply(null, Q.map(function (z) { return spWide(z.t); })); q.x = f.x0; q.y = f.y1; }); });
+    F.forEach(function (f) { var Q = L.filter(function (q) { return q.f === f && !q.fix && (q.tl || f.c === 'sub'); }), od = function (q) { if (f.c !== 'sub' || q.tl) return /板$|歴表$/.test(q.it.tag) ? -1 : -2; var s = (q.t.match(/^[AP]\d+/) || ['Z'])[0]; return (s === 'A1' ? 0 : s[0] === 'P' ? +s.slice(1) : s === 'A2' ? 900 : 950) * 2 + (/支承/.test(q.t) ? 1 : 0); }; Q.sort(function (a, b) { return od(a) - od(b); }); Q.forEach(function (q, i) { q.st = i; q.sn = Q.length; q.sw = Math.max.apply(null, Q.map(function (z) { return spWide(z.t); })); q.x = f.x0; q.y = f.y1; }); });
     // 旗揚げやほかの札とかさならない所へ、少しずらす(その図を画面いっぱいに見たときの大きさで)
     L.forEach(function (q, n) {
       if (q.fix || q.st != null) return; var f = q.f, s = spFit(f), w = spWide(q.t) / s, h = 34 / s, fw = f.x1 - f.x0, fh = f.y1 - f.y0, tx = f.x0 + Math.max(w / 2 + 4 / s, Math.min(fw - w / 2 - 4 / s, q.px * fw)), ty = f.y1 - Math.max(h / 2 + 4 / s, Math.min(fh - h / 2 - 4 / s, q.py * fh)), nb = spNear(q.it, f), bd = spBody(f), best = Infinity, bx = tx, by = ty;
