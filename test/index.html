@@ -4001,7 +4001,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('bfit').onclick = function () { fit(); invalidate(); pgShow(); };
   $('bfinger').onclick = function () { fingerDraw = !fingerDraw; this.classList.toggle('on', fingerDraw); this.lastChild.textContent = fingerDraw ? '指で書く:入' : '指で書く:切'; };
   $('bout').onclick = doExport;
-  $('bhome').onclick = function () { spGlow([]); saveNow().then(function () { ulPanel(false); var lf = ckNum(), fn = P.rec.fin; $('ck').style.display = 'none'; $('more').style.display = 'none'; if (FIN) finOn(false); if (lf && !fn) toast('「' + P.rec.name + '」は、撮る物がまだ ' + lf + ' 件残っています', 4000); P = null; UL = {}; $('work').style.display = 'none'; $('home').style.display = ''; drawHome(); }); };
+  $('bhome').onclick = function () { saveNow().then(function () { ulPanel(false); var lf = ckNum(), fn = P.rec.fin; $('ck').style.display = 'none'; $('more').style.display = 'none'; if (FIN) finOn(false); if (lf && !fn) toast('「' + P.rec.name + '」は、撮る物がまだ ' + lf + ' 件残っています', 4000); spGlow([]); P = null; UL = {}; $('work').style.display = 'none'; $('home').style.display = ''; drawHome(); }); };
   var toastT = 0;
   function toast(t, ms) { var n = $('note'); n.textContent = t; n.style.opacity = '1'; clearTimeout(toastT); toastT = setTimeout(function () { n.style.opacity = '0'; }, ms || 2800); }
   function hud() {
