@@ -14,7 +14,7 @@ button{font:inherit;font-size:15px;font-weight:600;min-height:44px;min-width:44p
 button.on{background:#16467f;color:#fff;border-color:#16467f}
 button:disabled{opacity:.4}
 .small{font-size:12.5px;color:#51607a;font-weight:400}
-#wrap{position:fixed;left:0;right:0;top:calc(114px + env(safe-area-inset-top));bottom:calc(34px + env(safe-area-inset-bottom));overflow:hidden;touch-action:none;background:#e9edf2}
+#wrap{position:fixed;left:0;right:var(--rw,0px);top:calc(114px + env(safe-area-inset-top));bottom:calc(34px + env(safe-area-inset-bottom) + var(--rh,0px));overflow:hidden;touch-action:none;background:#e9edf2}
 #wrap canvas{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
 #cvB{pointer-events:none}
 #top{position:fixed;left:0;right:0;top:0;z-index:9;background:#fff;padding-top:env(safe-area-inset-top)}
@@ -24,11 +24,17 @@ button:disabled{opacity:.4}
 #tr2{height:62px;border-top:1px solid #e3e8f0;border-bottom:1px solid #c3ccda;background:#f7f9fc}#tr{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 10px;gap:8px;overflow-x:auto}.tg{display:flex;align-items:center;gap:3px;flex:none}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:60px;height:54px;padding:0 7px;border:none;background:none;border-radius:10px;font-size:12px;font-weight:500;color:#34405a;white-space:nowrap}.tb.on{background:#d9e6f8;color:#16467f;font-weight:700}.tb.go{background:#1c6b3a;color:#fff}
 #cols{display:flex;gap:2px;background:#e6eaf1;border-radius:12px;padding:2px}#cols .col{border:none;background:none}#cols .col.on{background:#fff;border:2px solid #16467f}
-#fb2{position:fixed;left:0;right:0;top:calc(114px + env(safe-area-inset-top));z-index:5;background:#fff;border-bottom:1px solid #c3ccda;display:flex;flex-wrap:wrap;gap:4px;padding:5px 10px;align-items:center}#fb2 button{padding:0 9px;font-size:13.5px}
+#fb2{position:fixed;left:0;right:var(--rw,0px);top:calc(114px + env(safe-area-inset-top));z-index:5;background:#fff;border-bottom:1px solid #c3ccda;display:flex;flex-wrap:wrap;gap:4px;padding:5px 10px;align-items:center}#fb2 button{padding:0 9px;font-size:13.5px}
 #more{position:fixed;right:8px;top:calc(54px + env(safe-area-inset-top));z-index:12;background:#fff;border:1px solid #c3ccda;border-radius:14px;box-shadow:0 8px 28px rgba(20,40,80,.25);padding:6px;display:flex;flex-direction:column;min-width:230px}#more button{display:flex;align-items:center;gap:12px;border:none;background:none;text-align:left;font-size:15px;font-weight:500;color:#16202e;min-height:50px}#more button.on{color:#16467f;background:#e6eefb}
 /* まだ撮っていない状況写真の光:パッとついて、ふわっと消える。入れ物ごと1つの動きにして軽くする */
 #glo{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;will-change:opacity;animation:glow 1.7s linear infinite}#glo:empty{animation:none}#glo i{position:absolute;left:0;top:0;border-radius:999px;background:rgba(255,236,170,.13);box-shadow:0 0 0 4px rgba(255,176,32,.75),0 0 20px 12px rgba(255,150,0,.6)}@keyframes glow{0%{opacity:0}7%{opacity:1}28%{opacity:.92}50%{opacity:.5}72%{opacity:.14}86%,100%{opacity:0}}@media(prefers-reduced-motion:reduce){#glo{animation:none;opacity:.7}}
-#spn{position:absolute;left:12px;bottom:46px;z-index:6;background:#e07a00;color:#fff;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px;border:0;min-height:36px;opacity:1}#spn:disabled{pointer-events:none}#spn.pu{animation:pu 1.7s linear infinite}@keyframes pu{0%,86%,100%{box-shadow:0 0 0 0 rgba(255,150,0,0)}7%,28%{box-shadow:0 0 0 4px rgba(255,176,32,.8),0 0 18px 10px rgba(255,150,0,.55)}}#spn.ask{background:#16467f}.spg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.spg .on{background:#16467f;color:#fff}#spn.ok{background:#1c8a47}#spp{position:fixed;z-index:14;width:290px;background:#fff;border:1px solid #c9d1de;border-radius:14px;box-shadow:0 8px 28px rgba(20,30,50,.28);padding:12px;box-sizing:border-box}.sph{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}.sph>div{flex:1}.sph b{display:block;font-size:17px}.sph .x{min-width:44px;padding:0}#spp>.pri{width:100%;min-height:52px;font-size:16px;margin-bottom:8px}#spp .prow{margin:0}#spp .prow .mini{flex:1}#bsp.on{background:#fff1de;color:#a85a00}
+#rf{position:fixed;right:0;top:calc(114px + env(safe-area-inset-top));bottom:calc(34px + env(safe-area-inset-bottom));z-index:7;background:#fff;display:flex;flex-direction:column;box-sizing:border-box;padding-left:14px}#rf.dn{left:0;top:auto;padding-left:0;padding-top:14px}
+#rfb{position:absolute;left:0;top:0;bottom:0;width:14px;background:#c3ccda;touch-action:none;cursor:col-resize;display:flex;align-items:center;justify-content:center}#rfb:after{content:'';width:5px;height:54px;border-radius:3px;background:#5f6f8a}#rfb:before{content:'';position:absolute;left:-14px;right:-8px;top:0;bottom:0}#rf.dn #rfb{right:0;bottom:auto;width:auto;height:14px;cursor:row-resize}#rf.dn #rfb:after{width:54px;height:5px}#rf.dn #rfb:before{left:0;right:0;top:-14px;bottom:-8px}
+.rfh{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid #d9dfe9;background:#f7f9fc}.rfh button{min-height:40px;min-width:40px;padding:0 9px;font-size:14px;white-space:nowrap}#rfn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#51607a}#rfc{font-size:14px;font-weight:700;white-space:nowrap}
+#rfv{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;background:#e9edf2;-webkit-user-select:none;user-select:none}#rfi{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none;-webkit-user-drag:none}#rfe{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:20px;text-align:center;color:#51607a}
+#rfl{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:#eef1f5;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;align-content:start}.rft{position:relative}.rft>button:first-child{width:100%;height:auto;padding:6px;display:flex;flex-direction:column;gap:4px;align-items:center}.rft img{width:100%;height:130px;object-fit:contain;background:#fff}.rft span{font-size:12px;font-weight:500;white-space:normal;overflow-wrap:anywhere;line-height:1.25}.rft.on>button:first-child{border:2px solid #16467f;background:#e6eefb}.rft .rfd{position:absolute;right:4px;top:4px;min-width:34px;min-height:34px;padding:0;background:rgba(255,255,255,.92)}
+.camid{display:inline-flex;align-items:center;gap:9px;justify-content:center}.camid svg{width:25px;height:25px;margin:0}.pgk{display:flex;gap:8px;margin:6px 0 4px}.pgk button{flex:1;height:auto;min-height:52px;line-height:1.3}.pgk button.on{background:#16467f;color:#fff;border-color:#16467f}.pgk button.k2.on{background:#e07a00;border-color:#e07a00}.pgk .small{display:block;font-weight:500;color:inherit}.pgb.ref{border-color:#e07a00;background:#fff1de}.pgb{position:relative}.pgb.sel:after,.pgb.ref:after{content:'図面';position:absolute;right:6px;top:6px;background:#16467f;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}.pgb.ref:after{content:'資料';background:#e07a00}
+#spn{position:absolute;left:12px;bottom:calc(46px + var(--rh,0px));z-index:6;background:#e07a00;color:#fff;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px;border:0;min-height:36px;opacity:1}#spn:disabled{pointer-events:none}#spn.pu{animation:pu 1.7s linear infinite}@keyframes pu{0%,86%,100%{box-shadow:0 0 0 0 rgba(255,150,0,0)}7%,28%{box-shadow:0 0 0 4px rgba(255,176,32,.8),0 0 18px 10px rgba(255,150,0,.55)}}#spn.ask{background:#16467f}.spg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.spg .on{background:#16467f;color:#fff}#spn.ok{background:#1c8a47}#spp{position:fixed;z-index:14;width:290px;background:#fff;border:1px solid #c9d1de;border-radius:14px;box-shadow:0 8px 28px rgba(20,30,50,.28);padding:12px;box-sizing:border-box}.sph{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}.sph>div{flex:1}.sph b{display:block;font-size:17px}.sph .x{min-width:44px;padding:0}#spp>.pri{width:100%;min-height:52px;font-size:16px;margin-bottom:8px}#spp .prow{margin:0}#spp .prow .mini{flex:1}#bsp.on{background:#fff1de;color:#a85a00}
 #ce{position:fixed;inset:0;z-index:28;background:#0d1420;color:#fff;display:flex;flex-direction:column;padding:calc(6px + env(safe-area-inset-top)) 0 calc(6px + env(safe-area-inset-bottom))}#ce button{background:#26324a;color:#fff;border-color:#3b4a66}#ce button.on,#ce .pri{background:#2a6bbf;border-color:#2a6bbf}#ceb{flex:1;min-height:0;margin:8px;display:flex;align-items:center;justify-content:center}#cec{touch-action:none}
 #ce input{font:inherit;font-size:16px;min-height:44px;border:1px solid #3b4a66;border-radius:10px;padding:0 12px;background:#fff;color:#16202e;box-sizing:border-box;-webkit-user-select:text;user-select:text}#cen{flex:1;min-width:0}#cei{display:flex;flex-wrap:wrap;gap:8px;padding:6px 14px;align-items:center}#cet{width:190px}#ceq{display:flex;gap:6px;flex-wrap:wrap}.cet{display:flex;gap:8px;align-items:center;padding:4px 14px;flex-wrap:wrap}.cet>button{min-width:62px}#ce .col{min-width:44px;padding:0}#ce .col.on{background:#fff;border:3px solid #2a6bbf}#ceh{font-size:13.5px;color:#c9d3e4}
 .ffg{position:relative;margin-bottom:6px}.ckf small{display:block;font-size:11.5px;font-weight:500}.fch{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.fch i.fc{position:static;display:inline-block;width:13px;height:11px;margin-right:5px;vertical-align:-1px}.fc.c_todo.f_St,i.f_St{background:#e6def4;border-color:#a792cc}.fc.c_todo.f_Ll,.fc.c_todo.f_Lu,i.f_Ll,i.f_Lu{background:#dcefe4;border-color:#8dbb9f}.fc.c_todo.f_Cf,i.f_Cf{background:#cfe6ea!important;border-color:#7fb0b9!important}.fbd{display:flex;flex-wrap:wrap;gap:6px 16px}.fgr{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.fgr .mini{display:none}.fgr .cke{height:30px;min-width:0;padding:0 7px;font-size:11.5px;font-weight:500;border-width:1.5px;border-radius:5px}
@@ -75,7 +81,7 @@ button:disabled{opacity:.4}
 select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;border-radius:10px;padding:0 10px;background:#fff;color:#16202e}
 .rd{margin:12px 0 4px;font-size:14px}.rd summary{min-height:32px}.rt{border-collapse:collapse;font-size:13.5px;margin:6px 0;width:100%}.rt th,.rt td{border:1px solid #d9dfe9;padding:6px 9px;text-align:left;font-weight:400}.rt th{white-space:nowrap;background:#f4f6fa;width:5em}.rt i{font-style:normal;font-weight:700}.rt .r{color:#e00000}.rt .b{color:#1257d6}
 #dlg{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:20;overflow:auto;padding:calc(30px + env(safe-area-inset-top)) 16px 30px;box-sizing:border-box}.dbox{background:#fff;border-radius:16px;max-width:520px;margin:0 auto;padding:20px 22px}.dbox h2{margin:0 0 14px;font-size:18px}.dbox label{display:block;font-size:13.5px;margin-bottom:12px;color:#34405a}.dbox input,.dbox select{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:16px;min-height:46px;border:1px solid #cfd6e2;border-radius:10px;padding:0 10px;color:#16202e;-webkit-user-select:text;user-select:text}.dbox .row{display:flex;gap:10px;margin-top:14px}.dbox .end{justify-content:flex-end}.del,.msg{color:#b42318}.msg{font-size:13.5px;margin:6px 0 0}
-#wrule{font-size:11.5px;background:#eef1f5;border-radius:12px;padding:1px 8px;color:#51607a}#panel{max-height:calc(100% - 168px);overflow:auto;-webkit-overflow-scrolling:touch}.st_size{background:#dff3e6;color:#1c6b3a}
+#wrule{font-size:11.5px;background:#eef1f5;border-radius:12px;padding:1px 8px;color:#51607a}#panel{max-height:calc(100% - 168px - var(--rh,0px));overflow:auto;-webkit-overflow-scrolling:touch}.st_size{background:#dff3e6;color:#1c6b3a}
 .szrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 2px}.szb{display:flex;gap:4px;flex:none}.mini.on{background:#16467f;color:#fff}.szn b{color:#e00000}.szv{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:8px 0;font-size:16px}.szv button{min-width:50px;padding:0 8px;font-size:17px;color:#16202e}.szv button.on{background:#fff6dc;border:2px solid #e0a000;color:#16202e}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.pad button{font-size:18px}.pad button:last-child{font-size:13px}.szok{width:100%;margin-top:6px}
 #upd{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff6dc;border:1px solid #e0b64a;border-radius:12px;padding:8px 8px 8px 16px;margin-bottom:12px;font-size:15px}#off{margin:-6px 0 14px}#off.ok{color:#1c6b3a}#off.ng{color:#b42318}
@@ -93,7 +99,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 
 .okb{background:#1c6b3a!important;color:#fff!important;border-color:#1c6b3a!important}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .syk{display:inline-flex;align-items:center;gap:6px}.syk svg{flex:none}.syg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.syg .syk{font-size:14px;padding:0 8px}
-#fp{position:fixed;right:10px;top:calc(124px + env(safe-area-inset-top));height:max-content;max-height:calc(100% - 172px - env(safe-area-inset-top));z-index:6;width:350px;max-width:92vw;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #c3ccda;border-radius:14px;box-shadow:0 8px 28px rgba(20,40,80,.25);padding:10px 12px;box-sizing:border-box}
+#fp{position:fixed;right:calc(10px + var(--rw,0px));top:calc(124px + env(safe-area-inset-top));height:max-content;max-height:calc(100% - 172px - env(safe-area-inset-top));z-index:6;width:350px;max-width:92vw;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #c3ccda;border-radius:14px;box-shadow:0 8px 28px rgba(20,40,80,.25);padding:10px 12px;box-sizing:border-box}
 #fp .ph{display:flex;align-items:center;font-size:15px}#fp .ph b{flex:1}#fp .x{min-height:36px;min-width:36px;padding:0;border:none;font-size:18px;color:#51607a}#fp p{margin:4px 0}.fpre{background:#f7f9fc;border:1px solid #e3e8f0;border-radius:8px;padding:7px 9px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}.fwn{color:#b42318;font-size:13px;margin:6px 2px;line-height:1.6}
 .fl{display:block;font-size:12.5px;color:#51607a;margin-top:8px}.fl select,.fl input,.fdm input,.fit select{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;border-radius:10px;padding:0 10px;background:#fff;color:#16202e;-webkit-user-select:text;user-select:text}.fit{border-top:2px solid #e3e8f0;margin-top:10px;padding-top:2px}.fr{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:7px 0}.fr>span{width:2.9em;font-size:12.5px;color:#51607a}.fr .mini,.fel .mini{min-width:38px;min-height:40px;font-size:14px;color:#16202e}.fr .mini{min-width:36px;padding:2px 7px}.fr .on,.fel .on{color:#fff}.fdm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:12.5px;color:#51607a}.fel{display:flex;gap:5px;flex-wrap:wrap;max-height:134px;overflow:auto;margin-top:6px}#fp .del{color:#b42318}
 .syi svg{width:34px;height:20px;display:block;margin:2px 0}#pgn{display:inline-flex;gap:2px;align-items:center;font-size:14px;font-weight:700}#pgt{min-width:3.4em;text-align:center}
@@ -125,7 +131,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <div id="tr2"><div id="tr"><div id="tw" class="tg">
 <button id="t_sel" data-ic="sel" class="tb on"><span>選ぶ</span></button><button id="t_pen" data-ic="pen" class="tb"><span>ペン</span></button>
 <span id="cols"><button class="col on" data-col="r" aria-label="赤"><i style="background:#e00000"></i></button><button class="col" data-col="k" aria-label="黒"><i style="background:#111111"></i></button><button class="col" data-col="b" aria-label="青"><i style="background:#1257d6"></i></button></span>
-<button id="t_eraser" data-ic="er" class="tb"><span>消しゴム</span></button><span class="sep"></span><button id="bsp" data-ic="pin" class="tb"><span>状況写真</span></button><button id="bcm" data-ic="cam" class="tb"><span>写真メモ</span></button><button id="bpp" data-ic="photo" class="tb"><span>前回の写真</span></button></div>
+<button id="t_eraser" data-ic="er" class="tb"><span>消しゴム</span></button><span class="sep"></span><button id="bsp" data-ic="pin" class="tb"><span>状況写真</span></button><button id="bcm" data-ic="cam" class="tb"><span>写真メモ</span></button><button id="bpp" data-ic="photo" class="tb"><span>前回の写真</span></button><button id="brf" data-ic="book" class="tb"><span>資料</span></button></div>
 <div id="fbar" class="tg" style="display:none"><span class="tg" id="fb1"></span></div>
 <div class="tg tr"><span id="pgn" style="display:none"><button id="pgp" aria-label="前のページ">‹</button><span id="pgt"></span><button id="pgx" aria-label="次のページ">›</button></span><button id="bfit" data-ic="fit" class="tb"><span>全体</span></button><span class="tg" id="fb3"></span></div></div></div></div>
 <div id="fb2" style="display:none"></div>
@@ -133,6 +139,8 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <div id="panel" style="display:none"></div>
 <div id="ulp" style="display:none"></div>
 <div id="fp" style="display:none"></div>
+<div id="rf" style="display:none"><div id="rfb" aria-label="大きさを変える"></div><div class="rfh"><button id="rfp" aria-label="前へ">‹</button><span id="rfc"></span><button id="rfx" aria-label="次へ">›</button><span id="rfn"></span><button id="rfg">一覧</button><button id="rfa" aria-label="資料を足す">＋</button><button id="rfs" aria-label="右と下を入れかえる">⇄</button><button id="rfq" aria-label="閉じる">✕</button></div>
+<div id="rfv"><img id="rfi" alt=""><div id="rfe" style="display:none"><span>前回の損傷写真などを、図面の横に並べて見られます。</span><button class="pri">PDF・写真を選ぶ</button></div><div id="rfl" style="display:none"></div></div></div>
 <div id="foot"><span id="hint"></span><span id="saved"></span><span><span id="wrule"></span>　<span id="prog"></span></span><span id="hud" style="display:none"></span></div>
 </div>
 <button id="spn" style="display:none"></button>
@@ -146,7 +154,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <div id="list"></div>
 <div class="card"><h2>写真ID</h2>
 <div class="row"><label>撮影者の記号 <input id="who" placeholder="例 K" autocapitalize="characters" autocomplete="off"></label><label>次の番号 <input id="nextno" type="number" inputmode="numeric" min="1"></label><span class="small">次に付く写真ID:<b id="idprev" style="font-size:15px;color:#16202e"></b></span></div>
-<p class="small" style="margin-top:10px">写真IDは「月日+記号+3けたの番号」。旗揚げで「撮った」「前回と同じ」などを押すたびに、次の番号が付きます。</p>
+<p class="small" style="margin-top:10px">写真IDは「月日+記号+3けたの番号」。旗揚げで「カメラのボタン」「進行なし」などを押すたびに、次の番号が付きます。</p>
 </div>
 </div></div>
 <div id="ck" style="display:none"></div>
@@ -3360,7 +3368,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作27';
+  var VERSION = '野帳2 試作28';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -3531,7 +3539,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     if (!ext || !(ext.x1 > ext.x0)) { toast('図面の中身が見つかりませんでした', 4000); return false; }
     ulPanel(false);
     rec.edits = rec.edits || emptyEdits(); rec.edits.flags = rec.edits.flags || {}; rec.edits.strokes = rec.edits.strokes || [];
-    P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, ext0: ext, sel: null, A: pr.A }; ulExt(); $('ck').style.display = 'none'; $('pv').style.display = 'none'; $('ce').style.display = 'none'; CE = null; CMP = null; $('spp').style.display = $('spn').style.display = 'none'; SPM = SPX = null; SPW = {}; spGlow([]); puClear(); if (FIN) finOn(false); trOpen(); setTool('sel');
+    P = { rec: rec, buf: buf, text: pr.text, dxf: dxf, flags: pr.flags, hMed: pr.hMed, ext: ext, ext0: ext, sel: null, A: pr.A }; ulExt(); $('ck').style.display = 'none'; $('pv').style.display = 'none'; $('ce').style.display = 'none'; CE = null; CMP = null; $('spp').style.display = $('spn').style.display = 'none'; SPM = SPX = null; SPW = {}; spGlow([]); puClear(); RF.open = false; RF.i = 0; RF.w = 0; try { RF.open = !!(rec.rf || []).length && localStorage.getItem('yacho2_rfo') === '1'; } catch (e) { } rfLay(); if (FIN) finOn(false); trOpen(); setTool('sel');
     hist = [JSON.stringify(rec.edits)]; hpos = 0;
     P.byLi = {}; dxf.ents.forEach(function (d) { if (d.li != null) P.byLi[d.li] = d; });
     applyTexts();
@@ -3540,7 +3548,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     $('home').style.display = 'none'; $('work').style.display = '';
     var jb = jobOf(rec.job); $('wname').textContent = (jb ? jb.name + ' › ' : '') + rec.name; $('wrule').textContent = RULES[RULE()][0];
     stat = { last: 0, avg: 0, n: 0, max: 0, blank: 0, renders: 0 };
-    pgShow(0); resize(); fit((rec.pg || [])[0]); renderNow(); drawInk(); hud(); hidePanel(); ulOpen();
+    pgShow(0); resize(); fit((rec.pg || [])[0]); renderNow(); drawInk(); hud(); hidePanel(); ulOpen(); if (RF.open) rfShow(0);
     return true;
   }
   // 引出線と、矢印の先の損傷の記号の色。まだ押していない旗揚げは null(図面の色のまま)
@@ -3580,7 +3588,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function saveNow() {
     if (!P || !dirtySave) return Promise.resolve();
     dirtySave = false; clearTimeout(saveT);
-    var r = P.rec, light = { id: r.id, name: r.name, job: r.job || '', fd: r.fd || '', ul: r.ul || [], pg: r.pg || [], sk: r.sk || null, cm: (r.cm || []).map(function (o) { return Object.assign({}, o, { an: o.an.map(function (q) { var c = Object.assign({}, q); delete c._b; return c; }) }); }), pp: r.pp || [], gp: r.gp || [], pe: r.pe || [], psp: r.psp || [], hs: r.hs || 0, ntr: r.ntr || 0, nnew: (r.edits.fs || []).filter(function (o) { return o.k === 'flag'; }).length, fin: r.fin || 0, left: ckNum(), edits: r.edits, shots: r.shots || [], updated: r.updated, created: r.created, nflags: P.flags.length, ndone: doneCount(), nst: r.edits.strokes.length, exportedAt: r.exportedAt || 0 };
+    var r = P.rec, light = { id: r.id, name: r.name, job: r.job || '', fd: r.fd || '', ul: r.ul || [], rf: r.rf || [], pg: r.pg || [], sk: r.sk || null, cm: (r.cm || []).map(function (o) { return Object.assign({}, o, { an: o.an.map(function (q) { var c = Object.assign({}, q); delete c._b; return c; }) }); }), pp: r.pp || [], gp: r.gp || [], pe: r.pe || [], psp: r.psp || [], hs: r.hs || 0, ntr: r.ntr || 0, nnew: (r.edits.fs || []).filter(function (o) { return o.k === 'flag'; }).length, fin: r.fin || 0, left: ckNum(), edits: r.edits, shots: r.shots || [], updated: r.updated, created: r.created, nflags: P.flags.length, ndone: doneCount(), nst: r.edits.strokes.length, exportedAt: r.exportedAt || 0 };
     if (memStore) { memStore[r.id] = { rec: light, buf: P.buf }; return Promise.resolve(); }
     return DB.put(light).then(function () { $('saved').textContent = '保存しました'; setTimeout(function () { $('saved').textContent = ''; }, 1200); }).catch(function (e) { $('saved').textContent = '保存できませんでした'; });
   }
@@ -3599,12 +3607,12 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function wx(px) { return V.x + px / V.s; } function wy(py) { return V.y - py / V.s; }
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
+    rfLay(); var w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
     var keep = P ? { cx: V.x + CW / 2 / V.s, cy: V.y - CH / 2 / V.s } : null, had = CW > 0;
     CW = w; CH = h;
     [cvA, cvB, cvC].forEach(function (c) { c.width = Math.round(CW * dpr); c.height = Math.round(CH * dpr); });
     if (keep && had) { V.x = keep.cx - CW / 2 / V.s; V.y = keep.cy + CH / 2 / V.s; }
-    R = null; if (P) { renderNow(); drawInk(); }
+    R = null; if (P) { renderNow(); drawInk(); rfFit(); }
   }
   window.addEventListener('resize', function () { setTimeout(resize, 60); });
   function regionOf(v) { var w = CW / v.s, h = CH / v.s, k = 0.015, m = Math.max(w, h) / (1 + 2 * k) * k; return { x0: v.x + m, x1: v.x + w - m, y0: v.y - h + m, y1: v.y - m }; }
@@ -3662,6 +3670,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     c.strokeStyle = COL[st.c] || COL.r; c.lineWidth = 2.2; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();
   }
   var FONT = '-apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+  function camId() { return '<span class="camid">' + ic('cam') + esc(nextPhotoId()) + '</span>'; }
   function drawFlag(c, f, e) {
     var st = statusOf(f, e), b = f.box, x = sx(b.x0), y = sy(b.y1), w = (b.x1 - b.x0) * V.s, h = (b.y1 - b.y0) * V.s;
     if (x > CW + 50 || y > CH + 50 || x + w < -200 || y + h < -50) return;
@@ -3818,7 +3827,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   var wheelT = 0;
   wrap.addEventListener('wheel', function (e) { if (!P) return; e.preventDefault(); var p = pos(e); zoomAt(p[0], p[1], Math.exp(-e.deltaY * 0.0015)); gesture = true; invalidate(); clearTimeout(wheelT); wheelT = setTimeout(function () { gesture = false; invalidate(); }, 140); }, { passive: false });
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
-  document.addEventListener('touchmove', function (e) { if (e.target.closest && e.target.closest('#wrap')) e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', function (e) { if (e.target.closest && (e.target.closest('#wrap') || (e.target.closest('#rf') && !e.target.closest('#rfl')))) e.preventDefault(); }, { passive: false });
 
   // ================= 旗揚げの小さい画面(撮った・前回と同じ・程度・補修済み) =================
   function editOf(f) { var E = P.rec.edits.flags; return E[f.key] || null; }
@@ -3887,9 +3896,9 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     P.sel = f; var e = editOf(f) || {}, items = gradeItems(f), ids = e.ids || [], st = statusOf(f, editOf(f));
     var stLab = { size: '寸法が変わった', same: '進行なし', prog: '進行あり', rep: '補修・軽くなった', part: '途中(程度が決まっていない損傷あり)' }[st] || 'まだ';
     var h = '<div class="ph"><b>' + esc(f.raw.split('\n')[0]) + '</b><span class="st st_' + (st || 'no') + '">' + stLab + '</span><button class="x" data-p="close" aria-label="閉じる">✕</button></div>' + ppStrip(ppOfFlag(f));
-    h += '<div class="prow"><button class="pri" data-p="photo">撮った　' + esc(nextPhotoId()) + '</button>' + (ids.length ? '<span class="ids">' + ids.map(esc).join(', ') + '</span><button class="mini" data-p="unphoto">最後の1枚を外す</button>' : '<span class="small">写真を撮ったあとに押す</span>') + '</div>';
+    h += '<div class="prow"><button class="pri" data-p="photo" aria-label="撮った">' + camId() + '</button>' + (ids.length ? '<span class="ids">' + ids.map(esc).join(', ') + '</span><button class="mini" data-p="unphoto">最後の1枚を外す</button>' : '<span class="small">写真を撮ったあとに押す</span>') + '</div>';
     if (items.length) {
-      h += '<div class="prow"><button class="big ok" data-p="same">前回と同じ</button><button class="big rep" data-p="rep">補修済み</button></div>';
+      h += '<div class="prow"><button class="big ok" data-p="same">進行なし</button><button class="big rep" data-p="rep">補修済み</button></div>';
       items.forEach(function (it) {
         var now = e.g && e.g[it.i];
         h += '<div class="it"><div class="nm">' + esc((it.p.head + '').replace(/[-－]\s*$/, '')) + '<span class="small">　前回 <b>' + it.p.last + '</b>' + (it.p.rest ? '　' + esc(it.p.rest) : '') + '</span></div><div class="grades">' +
@@ -4007,7 +4016,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('bfit').onclick = function () { fit(); invalidate(); pgShow(); };
   $('bfinger').onclick = function () { fingerDraw = !fingerDraw; this.classList.toggle('on', fingerDraw); this.lastChild.textContent = fingerDraw ? '指で書く:入' : '指で書く:切'; };
   $('bout').onclick = doExport;
-  $('bhome').onclick = function () { saveNow().then(function () { ulPanel(false); var lf = ckNum(), fn = P.rec.fin; $('ck').style.display = 'none'; $('more').style.display = 'none'; if (FIN) finOn(false); if (lf && !fn) toast('「' + P.rec.name + '」は、撮る物がまだ ' + lf + ' 件残っています', 4000); spGlow([]); P = null; UL = {}; $('work').style.display = 'none'; $('home').style.display = ''; drawHome(); }); };
+  $('bhome').onclick = function () { saveNow().then(function () { ulPanel(false); var lf = ckNum(), fn = P.rec.fin; $('ck').style.display = 'none'; $('more').style.display = 'none'; if (FIN) finOn(false); if (lf && !fn) toast('「' + P.rec.name + '」は、撮る物がまだ ' + lf + ' 件残っています', 4000); spGlow([]); RF.open = false; rfLay(); P = null; UL = {}; $('work').style.display = 'none'; $('home').style.display = ''; drawHome(); }); };
   var toastT = 0;
   function toast(t, ms) { var n = $('note'); n.textContent = t; n.style.opacity = '1'; clearTimeout(toastT); toastT = setTimeout(function () { n.style.opacity = '0'; }, ms || 2800); }
   function hud() {
@@ -4085,7 +4094,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     $('d_del').onclick = function () { if (!confirm('「' + r.name + '」の図面と書き込みを、このiPadから消します。元に戻せません。消しますか?')) return; delImgs(r).catch(function () { }); (memStore ? (delete memStore[r.id], Promise.resolve()) : DB.del(r.id)).then(function () { closeDlg(); drawHome(); }); };
   }
   function newRec(name, buf, ex) {
-    var rec = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, job: HV || '', fd: HF || '', ul: (ex && ex.ul) || [], pg: (ex && ex.pg) || [], sk: (ex && ex.sk) || null, pp: (ex && ex.pp) || [], gp: (ex && ex.gp) || [], pe: (ex && ex.pe) || [], psp: (ex && ex.psp) || [], edits: emptyEdits(), shots: [], created: Date.now(), updated: Date.now() };
+    var rec = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, job: HV || '', fd: HF || '', rf: (ex && ex.rf) || [], ul: (ex && ex.ul) || [], pg: (ex && ex.pg) || [], sk: (ex && ex.sk) || null, pp: (ex && ex.pp) || [], gp: (ex && ex.gp) || [], pe: (ex && ex.pe) || [], psp: (ex && ex.psp) || [], edits: emptyEdits(), shots: [], created: Date.now(), updated: Date.now() };
     if (!openRec(rec, buf)) return;
     var keep = function () { dirtySave = true; saveNow(); };
     if (memStore) { memStore[rec.id] = { rec: rec, buf: buf }; return; }
@@ -4152,7 +4161,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   var memImg = {}, UL = {}, ulHide = false, ulSel = null, ulDrag = null;
   function putImg(id, buf) { if (memStore) { memImg[id] = buf; return Promise.resolve(); } return DB.putBuf(id, buf).catch(function () { memImg[id] = buf; }); }
   function getImg(id) { return memImg[id] || memStore ? Promise.resolve(memImg[id]) : DB.getBuf(id); }
-  function delImgs(r) { return Promise.all((r.ntr ? [{ id: 't_' + r.id }] : []).concat(r.ul || [], r.pp || [], r.gp || [], r.cm || []).map(function (u) { delete memImg[u.id]; return memStore ? null : DB.tx('bufs', 'readwrite', function (s) { return s.delete(u.id); }); })); }
+  function delImgs(r) { return Promise.all((r.ntr ? [{ id: 't_' + r.id }] : []).concat(r.ul || [], r.pp || [], r.gp || [], r.cm || [], r.rf || [], (r.rf || []).map(function (q) { return { id: q.id + 't' }; })).map(function (u) { delete memImg[u.id]; return memStore ? null : DB.tx('bufs', 'readwrite', function (s) { return s.delete(u.id); }); })); }
   function decodeImg(buf) { return new Promise(function (res, rej) { var im = new Image(), url = URL.createObjectURL(new Blob([buf], { type: 'image/jpeg' })); im.onload = function () { res(im); setTimeout(function () { URL.revokeObjectURL(url); }, 3000); }; im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('絵を読めませんでした')); }; im.src = url; }); }
   // 開いたときは小さい絵だけ持ち、大きく見ているページだけ細かい絵を読む(iPadのメモリを使いすぎると図面が消えるため、細かい絵は4枚まで)
   function ulOpen() {
@@ -4250,32 +4259,33 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
       });
     }, Promise.resolve([]));
   }
-  function pickPages(files, withName, done) {
+  function pickPages(files, withName, done, only) {   // only: 'ul' 下敷きだけ / 'ref' 資料だけ / なし=両方選べる
     toast('読んでいます…', 20000);
     openPages(files).then(function (pages) {
       toast('', 1); if (!pages.length) return;
-      var on = pages.map(function () { return pages.length === 1; }), alive = true, first = files[0].name.replace(/\.[^.]+$/, '');
+      var md = only === 'ref' ? 2 : 1, on = pages.map(function () { return pages.length === 1 ? md : 0; }), alive = true, first = files[0].name.replace(/\.[^.]+$/, '');
       var end = function () { alive = false; pages.forEach(function (p) { if (p.doc && !p.doc._y) { p.doc._y = 1; p.doc.destroy(); } }); closeDlg(); };
-      $('dlg').innerHTML = '<div class="dbox wide"><h2>使うページを選ぶ</h2>' + (withName ? '<label>野帳の名前(橋の名前)<input id="d_name" value="' + esc(first) + '" autocomplete="off"></label>' : '') + '<p class="small">損傷図など、現場で書き込むページをタップで選びます。</p><div class="pgs">' + pages.map(function (p, i) { return '<button class="pgb" data-i="' + i + '"><span class="pgc"></span><span class="small">' + esc(p.s) + '</span></button>'; }).join('') + '</div><p class="msg" id="d_msg"></p><div class="row end"><button id="d_all">全部選ぶ</button><span style="flex:1"></span><button id="d_no">やめる</button><button class="pri" id="d_ok"></button></div></div>';
+      $('dlg').innerHTML = '<div class="dbox wide"><h2>使うページを選ぶ</h2>' + (withName ? '<label>野帳の名前(橋の名前)<input id="d_name" value="' + esc(first) + '" autocomplete="off"></label>' : '') + (only ? '<p class="small">' + (only === 'ref' ? '図面の横で見たいページをタップで選びます。' : '損傷図など、現場で書き込むページをタップで選びます。') + '</p>' : '<div class="pgk"><button data-k="1" class="on">図面にする<span class="small">損傷図など、上から書き込むページ</span></button><button data-k="2" class="k2">横で見る<span class="small">損傷写真など、並べて見るページ</span></button></div>') + '<div class="pgs">' + pages.map(function (p, i) { return '<button class="pgb" data-i="' + i + '"><span class="pgc"></span><span class="small">' + esc(p.s) + '</span></button>'; }).join('') + '</div><p class="msg" id="d_msg"></p><div class="row end"><button id="d_all">全部選ぶ</button><span style="flex:1"></span><button id="d_no">やめる</button><button class="pri" id="d_ok"></button></div></div>';
       $('dlg').style.display = ''; $('dlg').scrollTop = 0;
-      var bs = [].slice.call($('dlg').querySelectorAll('.pgb')), show = function () { var n = on.filter(Boolean).length; bs.forEach(function (b, i) { b.classList.toggle('sel', on[i]); }); $('d_ok').textContent = n + ' ページを使う'; $('d_ok').disabled = !n; $('d_all').textContent = n === pages.length ? '全部外す' : '全部選ぶ'; }; show();
-      bs.forEach(function (b, i) { b.onclick = function () { on[i] = !on[i]; show(); }; });
-      $('d_all').onclick = function () { var v = on.some(function (x) { return !x; }); on = on.map(function () { return v; }); show(); };
+      var bs = [].slice.call($('dlg').querySelectorAll('.pgb')), show = function () { var c = [0, 0, 0]; on.forEach(function (v) { c[v]++; }); bs.forEach(function (b, i) { b.classList.toggle('sel', on[i] === 1); b.classList.toggle('ref', on[i] === 2); }); $('d_ok').textContent = only ? (c[1] + c[2]) + ' ページを使う' : c[1] ? '図面 ' + c[1] + (c[2] ? '・資料 ' + c[2] : '') + ' で作る' : '図面を選んでください'; $('d_ok').disabled = !(only === 'ref' ? c[2] : c[1]); $('d_all').textContent = !c[0] && !(only ? 0 : c[3 - md]) ? '全部外す' : c[1] + c[2] ? '残りを全部' + (only ? '選ぶ' : md === 2 ? '資料に' : '図面に') : '全部選ぶ'; }; show();
+      [].forEach.call($('dlg').querySelectorAll('[data-k]'), function (b) { b.onclick = function () { md = +b.getAttribute('data-k'); [].forEach.call($('dlg').querySelectorAll('[data-k]'), function (x) { x.classList.toggle('on', x === b); }); show(); }; });
+      bs.forEach(function (b, i) { b.onclick = function () { on[i] = on[i] === md ? 0 : md; show(); }; });
+      $('d_all').onclick = function () { var v = on.some(function (x) { return !x; }); on = on.map(function (x) { return v ? x || md : x === md || only ? 0 : x; }); show(); };
       $('d_no').onclick = end;
       pages.reduce(function (pr, p, i) { return pr.then(function () { if (!alive) return; return p.draw(260).then(function (c) { if (alive) bs[i].firstChild.appendChild(c); }, function () { if (alive) bs[i].firstChild.textContent = '読めません'; }); }); }, Promise.resolve());
       $('d_ok').onclick = function () {
         var nm = withName ? $('d_name').value.trim() : ''; if (withName && !nm) { $('d_msg').textContent = '名前を入れてください。'; return; }
-        var use = pages.filter(function (p, i) { return on[i]; }), out = []; alive = false; $('d_ok').disabled = $('d_all').disabled = true;
-        use.reduce(function (pr, p, i) { return pr.then(function () { $('d_ok').textContent = (i + 1) + ' / ' + use.length; return p.draw(2600); }).then(function (c) { return toJpeg(c).then(function (b) { out.push({ n: p.n, s: p.s, buf: b, w: c.width, h: c.height }); c.width = c.height = 0; }); }); }, Promise.resolve())
-          .then(function () { end(); return done(out, nm); }).catch(function (e) { alive = true; var m = $('d_msg'); if (m) { m.textContent = 'できませんでした: ' + e.message; $('d_all').disabled = false; show(); } else toast('できませんでした: ' + e.message, 5000); });
+        var use = pages.map(function (p, i) { return { p: p, k: on[i] }; }).filter(function (u) { return u.k; }), out = [], refs = []; alive = false; $('d_ok').disabled = $('d_all').disabled = true;
+        use.reduce(function (pr, u, i) { var p = u.p; return pr.then(function () { $('d_ok').textContent = (i + 1) + ' / ' + use.length; return p.draw(u.k === 2 ? 2200 : 2600); }).then(function (c) { return toJpeg(c).then(function (b) { var o = { n: p.n, s: p.s, buf: b, w: c.width, h: c.height }; if (u.k !== 2) { out.push(o); c.width = c.height = 0; return; } var t = document.createElement('canvas'), k = 260 / Math.max(c.width, c.height); t.width = Math.round(c.width * k); t.height = Math.round(c.height * k); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); c.width = c.height = 0; return toJpeg(t).then(function (tb) { o.th = tb; refs.push(o); }); }); }); }, Promise.resolve())
+          .then(function () { end(); return done(out, nm, refs); }).catch(function (e) { alive = true; var m = $('d_msg'); if (m) { m.textContent = 'できませんでした: ' + e.message; $('d_all').disabled = false; show(); } else toast('できませんでした: ' + e.message, 5000); });
       };
     }).catch(function (e) { toast('読めませんでした: ' + e.message, 6000); });
   }
   var imgNo = 0; function imgId() { return 'u' + Date.now().toString(36) + (imgNo++).toString(36) + Math.random().toString(36).slice(2, 6); }
   // 前回の調書から野帳を作る:1ページ=1つの枠
-  function newFromPages(list, name) {
+  function newFromPages(list, name, refs) {
     var b = baseDxf(list.map(function (p) { return { title: p.s, W: p.w, H: p.h }; })), ul = [];
-    return Promise.all(list.map(function (p, i) { var q = b.boxes[i], id = imgId(); ul.push({ id: id, n: p.n, x: q.x0, y: q.y1, w: q.x1 - q.x0, h: q.y1 - q.y0, op: 0.8 }); return putImg(id, p.buf); })).then(function () { newRec(name, b.buf, { ul: ul, pg: b.boxes }); if (P) toast('「ペン」で上から書き込めます'); });
+    return Promise.all(list.map(function (p, i) { var q = b.boxes[i], id = imgId(); ul.push({ id: id, n: p.n, x: q.x0, y: q.y1, w: q.x1 - q.x0, h: q.y1 - q.y0, op: 0.8 }); return putImg(id, p.buf); })).then(function () { return rfStore(refs || []); }).then(function (rf) { newRec(name, b.buf, { ul: ul, pg: b.boxes, rf: rf }); if (P && rf.length) { RF.i = 0; rfOpen(true); } if (P) toast('「ペン」で上から書き込めます'); });
   }
   // いま開いている図面に敷く:見えている所のまん中に置いて、すぐ動かせるようにする
   function addUl(list) {
@@ -4294,7 +4304,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   });
   $('ulp').addEventListener('input', function (ev) { if (ev.target.id !== 'ulop' || !P) return; var v = +ev.target.value; (P.rec.ul || []).forEach(function (u) { if (!ulSel || u.id === ulSel) u.op = v; }); ulSave(); invalidate(); });
   var PICK = '';
-  $('pfile').addEventListener('change', function () { var f = [].slice.call(this.files || []); this.value = ''; if (!f.length) return; if (PICK === 'add') { if (P) pickPages(f, false, addUl); } else pickPages(f, true, newFromPages); });
+  $('pfile').addEventListener('change', function () { var f = [].slice.call(this.files || []); this.value = ''; if (!f.length) return; if (PICK === 'add') { if (P) pickPages(f, false, addUl, 'ul'); } else if (PICK === 'ref') { if (P) pickPages(f, false, rfAdd, 'ref'); } else pickPages(f, true, newFromPages); });
 
   // ---- ページ(枠)の行き来 ----
   function pgNow() { var L = P.rec.pg || [], X = wx(CW / 2), b = 0, bd = Infinity; L.forEach(function (q, i) { var d = Math.abs((q.x0 + q.x1) / 2 - X); if (d < bd) { bd = d; b = i; } }); return b; }
@@ -4305,7 +4315,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   // ---- 簡易スケッチの小窓 ----
   function sketchDlg() {
     var VS = ['下面', '路面', '側面(上流側)', '側面(下流側)', '下部工'], v = ['下面', '下部工'], num = function (id, t, val, mn, mx) { return '<label>' + t + '<input id="' + id + '" type="number" inputmode="numeric" min="' + mn + '" max="' + mx + '" value="' + val + '"></label>'; };
-    $('dlg').innerHTML = '<div class="dbox"><h2>簡易スケッチから作る</h2><label>野帳の名前(橋の名前)<input id="d_name" placeholder="例: 〇〇橋" autocomplete="off"></label><div class="n3">' + num('d_s', '径間の数', 1, 1, 20) + num('d_g', '桁の本数', 4, 1, 20) + num('d_c', '横桁(1径間あたり)', 2, 0, 20) + '</div><label style="margin-bottom:6px">作る図</label><div class="vch">' + VS.map(function (x) { return '<button data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><p class="msg" id="d_msg"></p><div class="row end"><button id="d_no">やめる</button><button class="pri" id="d_ok">作る</button></div></div>';
+    $('dlg').innerHTML = '<div class="dbox"><h2>簡易スケッチから作る</h2><label>野帳の名前(橋の名前)<input id="d_name" placeholder="例: 〇〇橋" autocomplete="off"></label><div class="n3">' + num('d_s', '径間の数', 1, 1, 20) + num('d_g', '主桁の本数', 4, 1, 20) + num('d_c', '横桁(1径間あたり)', 2, 0, 20) + '</div><label style="margin-bottom:6px">作る図</label><div class="vch">' + VS.map(function (x) { return '<button data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><p class="msg" id="d_msg"></p><div class="row end"><button id="d_no">やめる</button><button class="pri" id="d_ok">作る</button></div></div>';
     $('dlg').style.display = ''; var bs = [].slice.call($('dlg').querySelectorAll('[data-v]')), show = function () { bs.forEach(function (b) { b.classList.toggle('on', v.indexOf(b.getAttribute('data-v')) >= 0); }); }; show();
     bs.forEach(function (b) { b.onclick = function () { var x = b.getAttribute('data-v'), i = v.indexOf(x); if (i >= 0) v.splice(i, 1); else v.push(x); show(); }; });
     $('d_no').onclick = closeDlg;
@@ -4317,7 +4327,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   }
 
   // ================= 撮る物リスト(状況写真・NON-a・帰る前チェック) =================
-  // edits.ck = { kind, n: 径間数, box, g: 桁, m: 主桁を縦にいくつに分けるか, c: 横桁, src: 'dxf'(図面にある要素)|'grid'(桁の本数から),
+  // edits.ck = { kind, n: 径間数, box, g: 桁, m: 主桁を縦にいくつに分けるか, c: 横桁, src: 'dxf'(図面にある要素)|'grid'(主桁の本数から),
   //   ph: {枠: [写真ID…] | 'x'(ない)}, ex: [{u, span, memo}](足した枠), mem: {径間: [{s: 記号, r: 上2けたの最大, a, b: 下2けたの範囲}]}, el: {'径間|Mg0101': {s: 'n'(NON-aを撮った)|'d'(損傷あり)|'x'(ない), id}} }
   var CKK = [['bridge', '橋梁'], ['ped', '歩道橋'], ['culvert', 'カルバート(ボックス)'], ['underpass', '地下道(階段・屋根付き)']];
   // 枠の並びは、調書作成システムの現地状況写真のテンプレートと同じ
@@ -4348,9 +4358,9 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   var SYM = { Mg: '主桁', Gb: 'ゲルバー部', Cr: '横桁', St: '縦桁', Ds: '床版', Cf: '対傾構', Lu: '上横構', Ll: '下横構', Rg: 'ラーメン主構(桁)', Rp: 'ラーメン主構(脚)', Cn: 'PC定着部', Co: '外ケーブル', Pw: '柱部・壁部', Pb: '梁部', Pc: '隅角部・接合部', Ap: '胸壁', Ac: '竪壁', Aw: '翼壁', Ff: 'フーチング', Bh: '支承本体', Ba: 'アンカーボルト', Bm: '沓座モルタル', Bc: '台座コンクリート', Ss: '落橋防止構造', Sf: '落橋防止システム', Sd: '横変位拘束構造', Se: '落橋防止その他', Ra: '高欄', Gf: '防護柵', Fg: '地覆', Me: '中央分離帯', Ej: '伸縮装置', Si: '遮音施設', Cu: '縁石', Pm: '舗装', Dr: '排水ます', Dp: '排水管', Ip: '点検施設', Ut: '添架物', Ww: '袖擁壁', Ct: '頂版', Sw: '側壁', Cb: '底版', Iw: '隔壁', Jo: '断面方向連結部', Lj: '縦断方向連結部', Eg: '目地部', Sg: '周辺地盤', Rd: '路上' };
   var SYM2 = {"Mg":"主桁","Gb":"ゲルバー部","Cr":"横桁","St":"縦桁","Ds":"床版","Cf":"対傾構","Lu":"上横構","Ll":"下横構","Fg":"地覆","Yp":"添接板","Yv":"垂直補剛材","Ys":"補剛材","Sx":"上部構造その他","Pw":"柱部・壁部","Yc":"根巻きコンクリート","Pb":"梁部","Pc":"隅角部・接合部","Px":"橋脚その他","Ap":"胸壁","Ac":"竪壁","Aw":"翼壁","Ax":"橋台その他","Ff":"フーチング","Fx":"基礎その他","Bh":"支承本体","Ba":"アンカーボルト","Bm":"沓座モルタル","Bc":"台座コンクリート","Bx":"支承部その他","Qm":"主桁","Qw":"地覆(階段)","Qr":"蹴上げ","Qt":"踏み板","Qs":"斜路部","Qx":"階段その他","Qp":"柱部・壁部","Qc":"根巻きコンクリート","Qb":"梁部","Qj":"隅角部・接合部","Qq":"橋脚その他(階段)","Qa":"橋台","Qf":"フーチング","Qy":"基礎その他(階段)","Qh":"支承本体","Qn":"アンカーボルト","Qo":"沓座モルタル","Qk":"台座コンクリート","Qz":"支承部その他(階段)","Qg":"階段部の接続部","Kj":"フック・ボルト","Kr":"剛結部","Kx":"接合部その他","Ss":"落橋防止システム","Ej":"伸縮装置","Pm":"舗装","Ra":"高欄","Zb":"手すり","Zm":"目隠し板","Zs":"裾隠し板","Zf":"落下物防止柵","Dr":"排水受け","Zw":"排水樋","Dp":"排水管","Zi":"照明施設","Zg":"道路標識","Ut":"添架物","Zx":"その他","Gf":"防護柵","Dx":"排水その他","Ct":"頂版","Sw":"側壁","Cb":"底版","Eg":"目地部","Cx":"その他(照明施設)","Si":"遮音施設","Cu":"縁石"}; Object.keys(SYM2).forEach(function (s) { if (!SYM[s]) SYM[s] = SYM2[s]; });
   var SYMO = Object.keys(SYM);
-  // 桁の本数などから、要素の数の目安を作る。番号の付け方は要領の付録-1(主桁=上2けたが桁、横桁・下部工=下2けた、01=起点側・02=終点側。第2径間からの下部工は02だけ)
+  // 主桁の本数などから、要素の数の目安を作る。番号の付け方は要領の付録-1(主桁=上2けたが桁、横桁・下部工=下2けた、01=起点側・02=終点側。第2径間からの下部工は02だけ)
   function memEach(m, fn) { if (m.p) { for (var k = 1; k <= m.r; k++) for (var d = m.a; d <= m.b; d++) fn('9' + k + String(d).padStart(2, '0')); return; } for (var r = 1; r <= m.r; r++) for (var c = m.a; c <= (m.o && (r === 1 || r === m.r) ? m.a : m.b); c++) fn(String(r).padStart(2, '0') + String(c).padStart(2, '0')); }   // o: いちばん上と下の段は1つだけ(はり出しの床版)
-  function ckUp(C) {   // 試作16までに桁の本数から作った野帳を、新しい決まりに直す(数を手で直した部材と、もう記録した要素がある部材はそのまま)
+  function ckUp(C) {   // 試作16までに主桁の本数から作った野帳を、新しい決まりに直す(数を手で直した部材と、もう記録した要素がある部材はそのまま)
     C.v = 2; if (C.src !== 'grid' || C.kind === 'culvert' || C.kind === 'underpass') return; Object.keys(C.mem || {}).forEach(function (sp) { var hit = function (f) { return Object.keys(C.el).some(function (k) { var a = k.split('|'); return a[0] === sp && f(a[1].slice(0, 2), +a[1].slice(2, 4), +a[1].slice(4)); }); };
       C.mem[sp].forEach(function (m) { if (m.s === 'Ds' && !m.o && m.r === C.g + 1 && m.a === 1 && m.b === C.m && !hit(function (s, r, c) { return s === 'Ds' && (r === 1 || r === m.r) && c > 1; })) m.o = 1; if (m.s === 'Aw' && m.r === 2 && !hit(function (s, r) { return s === 'Aw' && r === 2; })) m.r = 1; }); });
   }
@@ -4437,7 +4447,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
       h += '<button class="pri ckfin" data-ca="fin">' + (nl ? '残りがあるけど、この橋を終わる' : 'この橋を終わる') + '</button>';
     }
     h += '</div>';
-    if (CKT === 'el') { var np = Object.keys(CKP).length, li = lastId(), wk = {}; Object.keys(CKP).forEach(function (k) { wk[k.split('|')[1]] = []; }); var pl = np && np < 9 ? ppPick((P.rec.psp || []).length > 1 ? CKS : null, wk) : []; if (pl.length) h += '<div class="ckpp">' + ppStrip(pl) + '</div>'; h += '<div class="ckf"><b>' + np + ' 個' + (function () { var w = {}; Object.keys(CKP).forEach(function (k) { w[k.split('|')[0]] = 1; }); w = Object.keys(w); return w.length > 1 || (w[0] && w[0] !== CKS) ? '<small>第' + w.sort(function (a, b) { return a.localeCompare(b, 'ja', { numeric: true }); }).map(esc).join('・') + '径間</small>' : ''; })() + '</b><button class="pri" data-cz="n"' + (np ? '' : ' disabled') + '>撮った ' + esc(nextPhotoId()) + '</button><button data-cz="p"' + (np && li ? '' : ' disabled') + '>前と同じ写真' + (li ? ' ' + esc(li) : '') + '</button><button data-cz="d"' + (np ? '' : ' disabled') + '>損傷あり</button><button data-cz="x"' + (np ? '' : ' disabled') + '>ない要素</button><button data-cz="r"' + (np ? '' : ' disabled') + '>まだに戻す</button></div>'; }
+    if (CKT === 'el') { var np = Object.keys(CKP).length, li = lastId(), wk = {}; Object.keys(CKP).forEach(function (k) { wk[k.split('|')[1]] = []; }); var pl = np && np < 9 ? ppPick((P.rec.psp || []).length > 1 ? CKS : null, wk) : []; if (pl.length) h += '<div class="ckpp">' + ppStrip(pl) + '</div>'; h += '<div class="ckf"><b>' + np + ' 個' + (function () { var w = {}; Object.keys(CKP).forEach(function (k) { w[k.split('|')[0]] = 1; }); w = Object.keys(w); return w.length > 1 || (w[0] && w[0] !== CKS) ? '<small>第' + w.sort(function (a, b) { return a.localeCompare(b, 'ja', { numeric: true }); }).map(esc).join('・') + '径間</small>' : ''; })() + '</b><button class="pri" data-cz="n"' + (np ? '' : ' disabled') + '>' + camId() + '</button><button data-cz="p"' + (np && li ? '' : ' disabled') + '>前と同じ写真' + (li ? ' ' + esc(li) : '') + '</button><button data-cz="d"' + (np ? '' : ' disabled') + '>損傷あり</button><button data-cz="x"' + (np ? '' : ' disabled') + '>ない要素</button><button data-cz="r"' + (np ? '' : ' disabled') + '>まだに戻す</button></div>'; }
     var ob = $('ckb'), sc = ob && P.ckk === CKT + CKS ? ob.scrollTop : 0; $('ck').innerHTML = h; ppFill($('ck')); $('ckb').scrollTop = sc; P.ckk = CKT + CKS;
   }
   // 状況写真の枠に合う前回の写真(径間と、名前の1行目が合うもの)
@@ -4488,7 +4498,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     var C = P.rec.edits.ck, D = ckDxf(), S = P.rec.sk || {}, nm = P.rec.name, dx = D.non > 0;   // NON-aの要素が図面に書いてないときは「図面にある要素だけ」にしない(残り0に見えて、撮り忘れに気づけないため)
     var o = C || { kind: /歩道橋/.test(nm) ? 'ped' : /地下道|地下歩道/.test(nm) ? 'underpass' : /カルバート|溝橋|ボックス/.test(nm) || Object.keys(D.el).some(function (k) { return /\|(Ct|Sw|Cb)/.test(k); }) ? 'culvert' : 'bridge', n: Math.max(S.s || 1, D.n), box: Object.keys(D.el).some(function (k) { return /\|(Mg|Cr)9\d/.test(k); }), g: S.g || 4, m: (S.c == null ? 1 : S.c) + 1, c: (S.c == null ? 1 : S.c) + 2, src: dx ? 'dxf' : 'grid' };
     $('dlg').innerHTML = '<div class="dbox"><h2>撮る物リスト' + (C ? 'の設定' : 'を作る') + '</h2><label>橋の種類<select id="d_k">' + CKK.map(function (k) { return opt(k[0], k[1], o.kind); }).join('') + '</select></label><div class="n3">' + ckNo('d_n', '<span id="d_nl">径間の数</span>', o.n, 1, 30) + '<label id="d_bl">箱桁の内部<select id="d_b">' + opt('', '撮らない', o.box ? '1' : '') + opt('1', '撮る', o.box ? '1' : '') + '</select></label></div><label id="d_tl">状況写真の向き<select id="d_t">' + opt('', '両側から撮る(正面・側面・下面・防護柵や高欄)', o.one ? '1' : '') + opt('1', '片側だけ', o.one ? '1' : '') + '</select></label>' +
-      '<label>NON-aの確認<select id="d_ne">' + opt('', 'する', noEl(C) ? '1' : '') + opt('1', 'しない(状況写真だけ)', noEl(C) ? '1' : '') + '</select></label><div id="d_el"><label>NON-aの要素の作り方<select id="d_s">' + (D.non ? opt('dxf', ((P.rec.pe || []).length ? '前回の調書にある要素(' + D.all + ' 個)' : '図面にある要素だけ(NON-a ' + D.non + ' 個・損傷あり ' + (D.all - D.non) + ' 個)'), o.src) : '') + opt('grid', '桁の本数などから作る' + (D.all ? '(図面の損傷も入れる)' : ''), o.src) + '</select></label><div id="d_gr"><div class="n3">' + ckNo('d_g', '桁の本数', o.g, 1, 30) + ckNo('d_m', '主桁1本を分ける数', o.m, 1, 30) + ckNo('d_c', '横桁の数(両端も入れて)', o.c, 0, 30) + '</div><label>主桁より外側の床版<select id="d_o">' + opt('', '端から端まで1枚(0101だけ)', o.ow ? '1' : '') + opt('1', '主桁と同じ数に分ける', o.ow ? '1' : '') + '</select></label><label id="d_cl">2径間目からの支承・横桁<select id="d_ct">' + opt('', '径間ごとに両はしを数える(単純桁)', o.ct ? '1' : '') + opt('1', '終点側だけ数える(連続桁)', o.ct ? '1' : '') + '</select></label><p class="small">要素の数は目安です。あとから部材ごとに、足す・減らすができます。</p></div><div id="d_fig"></div></div>' +
+      '<label>NON-aの確認<select id="d_ne">' + opt('', 'する', noEl(C) ? '1' : '') + opt('1', 'しない(状況写真だけ)', noEl(C) ? '1' : '') + '</select></label><div id="d_el"><label>NON-aの要素の作り方<select id="d_s">' + (D.non ? opt('dxf', ((P.rec.pe || []).length ? '前回の調書にある要素(' + D.all + ' 個)' : '図面にある要素だけ(NON-a ' + D.non + ' 個・損傷あり ' + (D.all - D.non) + ' 個)'), o.src) : '') + opt('grid', '主桁の本数などから作る' + (D.all ? '(図面の損傷も入れる)' : ''), o.src) + '</select></label><div id="d_gr"><div class="n3">' + ckNo('d_g', '主桁の本数', o.g, 1, 30) + ckNo('d_m', '主桁1本を分ける数', o.m, 1, 30) + ckNo('d_c', '横桁の数(両端も入れて)', o.c, 0, 30) + '</div><label>主桁より外側の床版<select id="d_o">' + opt('', '端から端まで1枚(0101だけ)', o.ow ? '1' : '') + opt('1', '主桁と同じ数に分ける', o.ow ? '1' : '') + '</select></label><label id="d_cl">2径間目からの支承・横桁<select id="d_ct">' + opt('', '径間ごとに両はしを数える(単純桁)', o.ct ? '1' : '') + opt('1', '終点側だけ数える(連続桁)', o.ct ? '1' : '') + '</select></label><p class="small">要素の数は目安です。あとから部材ごとに、足す・減らすができます。</p></div><div id="d_fig"></div></div>' +
       '<p class="msg" id="d_msg"></p><div class="row end"><button id="d_no">やめる</button><button class="pri" id="d_ok">' + (C ? '決める' : '作る') + '</button></div></div>';
     $('dlg').style.display = '';
     var show = function () { var k = $('d_k').value; $('d_gr').style.display = $('d_s').value === 'grid' && (k === 'bridge' || k === 'ped') ? '' : 'none'; $('d_el').style.display = $('d_ne').value ? 'none' : ''; $('d_fig').style.display = $('d_s').value === 'grid' ? '' : 'none'; ckMini(); $('d_cl').style.display = +$('d_n').value > 1 ? '' : 'none'; $('d_bl').style.display = k === 'bridge' ? '' : 'none'; $('d_tl').style.display = k === 'bridge' || k === 'ped' ? '' : 'none'; $('d_nl').textContent = k === 'underpass' ? '区分の数(本体+階段)' : '径間の数'; }; show();
@@ -4754,7 +4764,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
         var pr = patR(it.no, o.m); if (pr) h += pr[1] <= 5 ? '<div class="fr"><span>パターン</span>' + (function () { var s = ''; for (var k = pr[0]; k <= pr[1]; k++) s += ch('pt', k, k + (it.no === 11 ? (k === 1 ? ' 1方向' : ' 2方向') : ''), String(it.pt) === String(k)); return s; })() + '</div>' : '<label class="fl">パターン(' + pr[0] + '〜' + pr[1] + ')<input data-fv="pt:' + i + '" inputmode="numeric" value="' + esc(it.pt) + '" autocomplete="off"></label>';
         var dl = it.no === 6 || it.no === 11 ? ['幅 W', '長さ L', '間隔'] : ['縦', '横', '深さ']; h += '<div class="fdm">' + dl.map(function (t, k) { return '<label>' + t + '<input data-fv="d:' + i + ':' + k + '" inputmode="decimal" value="' + esc((it.d || [])[k] || '') + '" autocomplete="off"></label>'; }).join('') + '</div></div>';
       });
-      h += '<div class="prow"><button data-f="add" style="flex:1">＋ この部材の損傷を足す</button></div><label class="fl">写真ID<input data-fv="ids" value="' + esc((o.ids || []).join(',')) + '" placeholder="例 1231K001" autocapitalize="characters" autocomplete="off"></label><div class="prow"><button data-f="shot">撮った ' + esc(nextPhotoId()) + '</button><button data-f="dup">同じ内容でもう1つ</button></div>' + del;
+      h += '<div class="prow"><button data-f="add" style="flex:1">＋ この部材の損傷を足す</button></div><label class="fl">写真ID<input data-fv="ids" value="' + esc((o.ids || []).join(',')) + '" placeholder="例 1231K001" autocapitalize="characters" autocomplete="off"></label><div class="prow"><button data-f="shot" aria-label="撮った">' + camId() + '</button><button data-f="dup">同じ内容でもう1つ</button></div>' + del;
     }
     var sc = el.__id === (FS && FS.id) ? el.scrollTop : 0; el.innerHTML = h; ppFill(el); el.style.display = ''; el.scrollTop = sc; el.__id = FS && FS.id;
   }
@@ -4866,7 +4876,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   // ================= 画面の枠:上の1段目=場面、2段目=その場面の道具 =================
   var ICO = {
     back: 'M15 5l-7 7 7 7', undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3', more: 'M5 12h.01M12 12h.01M19 12h.01', sel: 'M6 3l13 9-6 1.2L10 20z', pen: 'M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4', er: 'M8 20l-5-5L14 4l7 7-9 9zM8.5 9.5l6.5 6.5M8 20h13', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', flag: 'M5 21V4h12l-2.5 4L17 12H5', line: 'M4 19L20 5M3 20h2v-2H3zM19 6h2V4h-2z', table: 'M4 5h16v14H4zM4 10h16M4 14.5h16M12 5v14', trace: 'M4 18c4-1 3-9 8-9s4 5 8 3M4 5h5M4 9h2', cut: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M9 9l6 6M15 9l-6 6',
-    photo: 'M4 6h16v13H4zM4 16l5-5 4 4 2.500-2.500L20 17M15.500 10h.01', pin: 'M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', cam: 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z', grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', chk: 'M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7', gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', layer: 'M12 4l9 5-9 5-9-5zM3 14l9 5 9-5', fing: 'M9 12V5a2 2 0 0 1 4 0v6l5 1a2 2 0 0 1 2 2c0 4-2 7-6 7h-2c-2 0-3-1-6-6 1-1.500 2-1.500 3 0', down: 'M12 4v11M7 11l5 5 5-5M4 20h16', ink: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', plus: 'M12 5v14M5 12h14'
+    photo: 'M4 6h16v13H4zM4 16l5-5 4 4 2.500-2.500L20 17M15.500 10h.01', book: 'M4 5h7v14H4zM13 5h7v14h-7zM15 9h3M15 12h3', pin: 'M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', cam: 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z', grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', chk: 'M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7', gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', layer: 'M12 4l9 5-9 5-9-5zM3 14l9 5 9-5', fing: 'M9 12V5a2 2 0 0 1 4 0v6l5 1a2 2 0 0 1 2 2c0 4-2 7-6 7h-2c-2 0-3-1-6-6 1-1.500 2-1.500 3 0', down: 'M12 4v11M7 11l5 5 5-5M4 20h16', ink: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', plus: 'M12 5v14M5 12h14'
   };
   function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICO[n] + '"/></svg>'; }
   [].forEach.call(document.querySelectorAll('[data-ic]'), function (e) { e.insertAdjacentHTML('afterbegin', ic(e.getAttribute('data-ic'))); });
@@ -4890,7 +4900,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   var CKV = 'fig'; try { CKV = localStorage.getItem('yacho2_ckv') || 'fig'; } catch (e) { }
   function noEl(C) { if (C && C.noel != null) return !!C.noel; var j = P && jobOf(P.rec.job); return !!(j && j.k === 'saitama'); }   // 埼玉県様式は、状況写真だけ見る
   // els: [{k, sym, el, st, pd}] → {h: 図, rest: 図に置けなかった要素}。u: 1段の高さ(px)、mini: 設定の小窓の見本(文字なし・押せない)
-  // 桁と桁の間(はり出しも入れて g+1 か所)に、床版・縦桁・横桁/対傾構・横構を段にして置く。段の数が桁の本数と合わない部材は、場所を決めつけずに番号の順の帯にする
+  // 桁と桁の間(はり出しも入れて g+1 か所)に、床版・縦桁・横桁/対傾構・横構を段にして置く。段の数が主桁の本数と合わない部材は、場所を決めつけずに番号の順の帯にする
   // マスの文字:部材名+記号+要素番号。せまいマスは2段にする
   var SHN = { 'アンカーボルト': 'ｱﾝｶｰﾎﾞﾙﾄ', '沓座モルタル': '沓座ﾓﾙﾀﾙ', '落橋防止システム': '落橋防止', '柱部・壁部': '柱・壁部' };
   function cellT(e, w) { var n = SYM[e.sym] || ''; if (n === e.sym) n = ''; return w > 13 ? '<s>' + esc(n + e.sym + e.el) + '</s>' : '<em style="font-size:min(9.5px,calc((' + w.toFixed(2) + 'cqw - 4px)/4.6))">' + esc(SHN[n] || n) + '</em><u style="font-size:min(10.5px,calc((' + w.toFixed(2) + 'cqw - 4px)/3.95))">' + e.sym + e.el + '</u>'; }
@@ -4991,13 +5001,15 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function spWide() { return 112; }   // 大きさは全部同じ
   function spCut(t) { var w = 0, o = ''; for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i) < 256 ? 8 : 13; if (w + c > 78) return o.slice(0, -1) + '…'; w += c; o += t[i]; } return t; }
   var GUT = 124, LAY = {};   // 図の左右に残す幅(px) / いま画面に出ている札の場所 {札の名前: [x, y, 小さい点か]}
-  function spGut() { return !!(spOn() && spList().length); }
+  function spSmall() { return RF.open && (CW < 700 || CH < 560); }
+  function spNarrow() { return spSmall() && !P.spw; }
+  function spGut() { return !!(spOn() && !spNarrow() && spList().length); }
   function spGutV() { var C = P.rec.edits.ck; return 48 + ((P.rec.pg || []).length && C && C.n > 1 ? 36 * Math.min(2, C.n - 1) : 0); }   // 径間がいくつも入った図は、上下のボタンが何段かになる
   function spFit(f) { return Math.min((CW - 2 * GUT) / (f.x1 - f.x0), Math.max(100, CH - 2 * spGutV()) / (f.y1 - f.y0)); }
   function spCur() {   // いちばん大きく見えている図
     var b = null, ba = 0; spFrames().forEach(function (f) { if (f.c === 'none' && !f.nm) return; var w = Math.min(CW, sx(f.x1)) - Math.max(0, sx(f.x0)), h = Math.min(CH, sy(f.y0)) - Math.max(0, sy(f.y1)); if (w > 0 && h > 0 && w * h > ba) { ba = w * h; b = f; } }); return b;
   }
-  function spDeep(f) { return V.s > spFit(f) * 1.75; }
+  function spDeep(f) { return spNarrow() || V.s > spFit(f) * 1.75; }
   // 札は図の四角の外側に並べる(旗揚げや損傷にかぶらない)。左=起点側とまとめる物、右=終点側、上下=側面・伸縮装置
   function spLayout() {
     LAY = {}; var L = spList(), cur = spCur(), ph = P.rec.edits.ck.ph, by = []; L.forEach(function (q) { if (ph[q.u] === 'x') return; if (q.fix) { LAY[q.k] = [sx(q.x), sy(q.y), V.s < spFit(q.f) * 0.5]; return; } var e = by.filter(function (z) { return z.f === q.f; })[0]; if (!e) by.push(e = { f: q.f, L: [], R: [], T: [], B: [] }); e[q.sd].push(q); });
@@ -5059,7 +5071,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function spPop(q) {
     hidePanel(); var v = P.rec.edits.ck.ph[q.u], m = q.it.memo.split('\n'), g = gpFor(q.it), el = $('spp'), n = ckSpans(P.rec.edits.ck).length;
     el.innerHTML = '<div class="sph"><div><b>' + esc(m[0]) + '</b><span class="small">' + (n > 1 ? '第' + esc(q.it.span) + '径間　' : '') + esc(m[1] || '') + (v ? '　✓ ' + v.map(esc).join('、') : '') + '</span></div>' + (g ? '<button class="mini ckg1" data-pv="' + g.id + '" aria-label="前回の写真"><img data-pi="' + g.id + '" alt="前回"></button>' : '') + '<button class="x" data-sp="close" aria-label="閉じる">✕</button></div>' +
-      (v ? '<div class="prow"><button data-sp="more" style="flex:1">もう1枚撮った</button><button data-sp="undo" class="del">取り消す</button></div>' : '<button class="pri" data-sp="shot">撮った　' + esc(nextPhotoId()) + '</button><div class="prow"><button class="mini" data-sp="none">この橋にはない</button><button class="mini" data-sp="move">場所を動かす</button></div>' + (q.fix ? '<div class="prow" style="margin-top:8px"><button class="mini" data-sp="back">元の場所(図の外側)に戻す</button></div>' : ''));
+      (v ? '<div class="prow"><button data-sp="more" style="flex:1">もう1枚撮った</button><button data-sp="undo" class="del">取り消す</button></div>' : '<button class="pri" data-sp="shot" aria-label="撮った">' + camId() + '</button><div class="prow"><button class="mini" data-sp="none">この橋にはない</button><button class="mini" data-sp="move">場所を動かす</button></div>' + (q.fix ? '<div class="prow" style="margin-top:8px"><button class="mini" data-sp="back">元の場所(図の外側)に戻す</button></div>' : ''));
     el.style.display = ''; var W = el.offsetWidth, H = el.offsetHeight, r = wrap.getBoundingClientRect(), z = spXY(q) || [CW / 2, CH / 2], x = r.left + z[0] - W / 2, y = r.top + z[1] + 24; if (y + H > window.innerHeight - 50) y = r.top + z[1] - H - 24; el.style.left = Math.max(8, Math.min(window.innerWidth - W - 8, x)) + 'px'; el.style.top = Math.max(r.top + 4, y) + 'px'; el._q = q; if (g) ppFill(el);
   }
   $('spp').addEventListener('click', function (ev) {
@@ -5073,10 +5085,10 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function spHud() {   // いま見ている図の残り。残したまま別の図へ移ったら知らせる
     var el = $('spn'); if (!spOn()) { el.style.display = 'none'; SPX = null; return; } var X = wx(CW / 2), Y = wy(CH / 2), f = spFrames().filter(function (z) { return X >= z.x0 && X <= z.x1 && Y >= z.y0 && Y <= z.y1; })[0] || null; if (f && ((f.c === 'none' && !f.nm) || V.s < spFit(f) * 0.55)) f = null;
     if (SPX && SPX !== f && spFrames().indexOf(SPX) >= 0) { var R = spLeftIn(SPX), id = SPX.x0 + '_' + SPX.y0; if (R.length && SPW[id] !== R.length) { SPW[id] = R.length; toast('「' + (SPX.t || '前の図') + '」に、まだ撮っていない状況写真が ' + R.length + ' 枚あります: ' + R.map(function (q) { return q.t; }).join('・'), 6000); } }
-    SPX = f; var n = f ? spLeftIn(f).length : 0; el.style.display = f && (f.ask || f.nm || spList().some(function (q) { return q.f === f; })) ? '' : 'none'; el.className = f && f.ask ? 'ask' : n ? (GLO && spDeep(f) ? 'pu' : '') : 'ok'; if (f) el.disabled = !f.ask && !f.nm && !spDeep(f), el.textContent = f.ask ? 'この図の名前を選ぶ ▸' : (f.t || 'この図') + '　状況写真 ' + (n ? 'あと ' + n + ' 枚' : '✓') + (spDeep(f) ? '　全体を見る' : '');
+    SPX = f; var n = f ? spLeftIn(f).length : 0; el.style.display = f && (f.ask || f.nm || spList().some(function (q) { return q.f === f; })) ? '' : 'none'; el.className = f && f.ask ? 'ask' : n ? (GLO && spDeep(f) ? 'pu' : '') : 'ok'; if (f) el.disabled = !f.ask && !f.nm && !spDeep(f) && !spSmall(), el.textContent = f.ask ? 'この図の名前を選ぶ ▸' : (f.t || 'この図') + '　状況写真 ' + (n ? 'あと ' + n + ' 枚' : '✓') + (spNarrow() ? '　ボタンを出す' : spDeep(f) ? '　全体を見る' : spSmall() ? '　しまう' : '');
   }
   $('spn').onclick = function () {
-    var f = SPX, C = P && P.rec.edits.ck; if (f && C && !f.ask && spDeep(f)) { fit(f); invalidate(); return pgShow(); } if (!f || !C || !(f.ask || f.nm)) return; var k = spKey(f), cur = (C.pn || {})[k] || ['', 0], N = C.kind === 'ped' ? ['下面', '通路', '側面', '階段'] : ['桁下面', '橋面', '側面']; N.push('A1橋台'); for (var i = 1; i < C.n && i < 10; i++) N.push('P' + i + '橋脚'); N.push('A2橋台', '健全部・その他');
+    var f = SPX, C = P && P.rec.edits.ck; if (f && C && !f.ask && spSmall() && (spNarrow() || !spDeep(f))) { P.spw = !P.spw; fit(f); invalidate(); return pgShow(); } if (f && C && !f.ask && spDeep(f)) { fit(f); invalidate(); return pgShow(); } if (!f || !C || !(f.ask || f.nm)) return; var k = spKey(f), cur = (C.pn || {})[k] || ['', 0], N = C.kind === 'ped' ? ['下面', '通路', '側面', '階段'] : ['桁下面', '橋面', '側面']; N.push('A1橋台'); for (var i = 1; i < C.n && i < 10; i++) N.push('P' + i + '橋脚'); N.push('A2橋台', '健全部・その他');
     $('dlg').innerHTML = '<div class="dbox"><h2>この図は何の図?</h2>' + (C.n > 1 ? '<label>径間<select id="d_sp">' + opt('0', '全部の径間が入っている', String(cur[1])) + ckSpans(C).map(function (s, j) { return opt(String(j + 1), '第' + s + '径間だけ', String(cur[1])); }).join('') + '</select></label>' : '') + '<div class="spg">' + N.map(function (t) { return '<button data-n="' + t + '" class="' + (t === cur[0] ? 'on' : '') + '">' + t + '</button>'; }).join('') + '</div><div class="row end"><button id="d_no">やめる</button></div></div>'; $('dlg').style.display = ''; $('d_no').onclick = closeDlg;
     [].forEach.call($('dlg').querySelectorAll('[data-n]'), function (b) { b.onclick = function () { C.pn = C.pn || {}; C.pn[k] = [b.getAttribute('data-n'), $('d_sp') ? +$('d_sp').value : 0]; closeDlg(); SPX = null; ckCommit(); if (spGut()) fit(f); invalidate(); drawInk(); pgShow(); }; });
   };
@@ -5151,6 +5163,54 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function cmDraw(c) { (P.rec.cm || []).forEach(function (o, i) { var x = sx(o.x), y = sy(o.y); if (x < -30 || y < -30 || x > CW + 30 || y > CH + 30) return; c.beginPath(); c.arc(x, y, 15, 0, 6.3); c.fillStyle = CMP === o ? '#e08a00' : '#16467f'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.stroke(); c.lineWidth = 1.7; c.strokeRect(x - 7, y - 4, 14, 9); c.beginPath(); c.arc(x, y + 0.5, 2.6, 0, 6.3); c.moveTo(x - 3, y - 4); c.lineTo(x - 1.500, y - 6.500); c.lineTo(x + 1.500, y - 6.500); c.lineTo(x + 3, y - 4); c.stroke(); c.font = 'bold 11px ' + FONT; c.fillStyle = '#16467f'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(String(i + 1) + (o.n ? ' ' + o.n : ''), x + 19, y); }); }
   function cmTap(px, py) { if (CMP) { CMP.x = wx(px); CMP.y = wy(py); CMP = null; cmSave(); barDraw(); drawInk(); return true; } var L = P.rec.cm || []; for (var i = L.length - 1; i >= 0; i--) if (Math.hypot(sx(L[i].x) - px, sy(L[i].y) - py) < 22) { ceOpen(L[i]); return true; } return false; }
 
+  // ================= 資料(前回の損傷写真など)を図面の横に並べて見る =================
+  // rec.rf = [{id: 絵, n: 名前, w, h}](小さい絵は id+'t')。前回の写真(pp・gp)も同じ窓で見られる
+  var RF = { open: false, i: 0, s: 1, x: 0, y: 0, w: 0, h: 0, side: '', drag: false, list: false }; try { RF.side = localStorage.getItem('yacho2_rfs') || ''; } catch (e) { }
+  function rfItems() { return (P.rec.rf || []).map(function (r) { return { id: r.id, th: r.id + 't', n: r.n, rf: r }; }).concat((P.rec.pp || []).concat(P.rec.gp || []).map(function (p) { return { id: p.id, th: p.id, n: p.m ? String(p.m).replace(/\n/g, ' ') : ppCap(p) }; })); }
+  function rfDown() { return RF.side ? RF.side === 'b' : window.innerHeight > window.innerWidth; }   // true = 下に並べる
+  function rfRatio(v) { var k = 'yacho2_rf' + (rfDown() ? 'b' : 'r'); try { if (v) localStorage.setItem(k, v.toFixed(3)); else v = +localStorage.getItem(k); } catch (e) { } return Math.max(0.2, Math.min(0.78, v || 0.45)); }
+  function rfPane(r) { var d = rfDown(), full = d ? window.innerHeight - 148 : window.innerWidth, el = $('rf'), px = Math.round(full * r); el.className = d ? 'dn' : ''; el.style.width = d ? '' : px + 'px'; el.style.height = d ? px + 'px' : ''; return px; }
+  function rfLay() { var on = RF.open && P, px = on ? rfPane(rfRatio()) : 0, st = document.documentElement.style; st.setProperty('--rw', on && !rfDown() ? px + 'px' : '0px'); st.setProperty('--rh', on && rfDown() ? px + 'px' : '0px'); $('rf').style.display = on ? '' : 'none'; $('brf').classList.toggle('on', !!on); }
+  function rfApply(fn) {   // 並べ方を変えても、見ていた図はその図のまま画面に収める
+    var b = P && ((P.rec.pg || [])[pgNow()] || spCur()), near = false; if (b) { var o = [V.s, V.x, V.y]; fit(b); near = o[0] / V.s > 0.6 && o[0] / V.s < 1.5; V.s = o[0]; V.x = o[1]; V.y = o[2]; }
+    fn(); resize(); if (P && b && near) fit(b); if (P) { invalidate(); pgShow(); rfFit(); }
+  }
+  function rfOpen(v) { if (!P || RF.open === !!v) return; hidePanel(); rfApply(function () { RF.open = !!v; try { localStorage.setItem('yacho2_rfo', v ? '1' : '0'); } catch (e) { } }); if (v) rfShow(RF.i); }
+  $('brf').onclick = function () { rfOpen(!RF.open); };
+  function rfShow(i) {
+    var L = rfItems(), im = $('rfi'), keep = RF.s > RF.f * 1.05 ? [RF.w, RF.h] : null; RF.i = i = Math.max(0, Math.min(L.length - 1, i || 0)); RF.list = false; $('rfl').style.display = 'none'; $('rfe').style.display = L.length ? 'none' : ''; $('rfc').textContent = L.length ? (i + 1) + ' / ' + L.length : ''; $('rfn').textContent = L.length ? L[i].n : '資料'; $('rfp').disabled = !i; $('rfx').disabled = i >= L.length - 1; $('rfg').disabled = !L.length; im.style.display = L.length ? '' : 'none'; if (!L.length) return;
+    var id = L[i].id; im._id = id; puUrl(id).then(function (u) { if (im._id !== id) return; im.onload = function () { if (im._id !== id) return; RF.w = im.naturalWidth; RF.h = im.naturalHeight; if (keep && Math.abs(keep[0] - RF.w) < 5 && Math.abs(keep[1] - RF.h) < 5) rfPut(); else rfFit(); }; im.src = u; }, function () { $('rfn').textContent = '読めませんでした'; });
+  }
+  function rfBase() { var v = $('rfv'); return Math.min(v.clientWidth / RF.w, v.clientHeight / RF.h) || 1; }
+  function rfFit() { if (!RF.open || !RF.w) return; RF.s = RF.f = rfBase(); rfPut(); }
+  function rfPut() { var v = $('rfv'), W = v.clientWidth, H = v.clientHeight, w = RF.w * RF.s, h = RF.h * RF.s; RF.f = rfBase(); RF.x = w <= W ? (W - w) / 2 : Math.max(W - w, Math.min(0, RF.x)); RF.y = h <= H ? (H - h) / 2 : Math.max(H - h, Math.min(0, RF.y)); $('rfi').style.transform = 'translate(' + RF.x.toFixed(1) + 'px,' + RF.y.toFixed(1) + 'px) scale(' + RF.s + ')'; }
+  function rfZoom(px, py, k) { var s = Math.max(RF.f, Math.min(RF.f * 12, RF.s * k)); k = s / RF.s; RF.x = px - (px - RF.x) * k; RF.y = py - (py - RF.y) * k; RF.s = s; rfPut(); }
+  (function () {
+    var v = $('rfv'), pt = {}, st = null, last = 0, at = function (e) { var r = v.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    v.addEventListener('pointerdown', function (e) { if (e.target.closest('button') || !RF.w) return; e.preventDefault(); try { v.setPointerCapture(e.pointerId); } catch (x) { } var p = at(e); pt[e.pointerId] = p; var n = Object.keys(pt).length; st = n === 1 ? { p0: p, t: Date.now(), one: true } : { one: false }; });
+    v.addEventListener('pointermove', function (e) { var o = pt[e.pointerId]; if (!o) return; var p = at(e), k = Object.keys(pt); if (k.length === 1) { if (RF.s > RF.f * 1.02) { RF.x += p[0] - o[0]; RF.y += p[1] - o[1]; rfPut(); } } else if (k.length === 2) { var q = pt[k[0] == e.pointerId ? k[1] : k[0]], d0 = Math.hypot(o[0] - q[0], o[1] - q[1]) || 1, d1 = Math.hypot(p[0] - q[0], p[1] - q[1]); RF.x += (p[0] - o[0]) / 2; RF.y += (p[1] - o[1]) / 2; rfZoom((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d1 / d0); } pt[e.pointerId] = p; });
+    var up = function (e) { var p = pt[e.pointerId]; if (!p) return; delete pt[e.pointerId]; if (!st || !st.one || Object.keys(pt).length || e.type === 'pointercancel') return; var dx = p[0] - st.p0[0], dy = p[1] - st.p0[1], z = RF.s > RF.f * 1.02;
+      if (!z && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) return rfShow(RF.i + (dx < 0 ? 1 : -1)); if (Math.hypot(dx, dy) < 10) { var n = Date.now(); if (n - last < 350) { if (z) rfFit(); else rfZoom(p[0], p[1], 2.6); last = 0; } else last = n; } };
+    v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up); v.addEventListener('wheel', function (e) { e.preventDefault(); if (RF.w) { var p = at(e); rfZoom(p[0], p[1], Math.exp(-e.deltaY * 0.0015)); } }, { passive: false });
+    // 境目を動かして大きさを変える
+    var b = $('rfb'), r = 0; b.addEventListener('pointerdown', function (e) { e.preventDefault(); b.setPointerCapture(e.pointerId); RF.drag = true; r = rfRatio(); hidePanel(); spClose(); });
+    b.addEventListener('pointermove', function (e) { if (!RF.drag) return; var d = rfDown(); r = d ? (window.innerHeight - 34 - e.clientY) / (window.innerHeight - 148) : 1 - e.clientX / window.innerWidth; r = Math.max(0.2, Math.min(0.78, r)); rfPane(r); rfFit(); });
+    var end = function () { if (!RF.drag) return; RF.drag = false; rfApply(function () { rfRatio(r); }); }; b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+  })();
+  $('rfp').onclick = function () { rfShow(RF.i - 1); }; $('rfx').onclick = function () { rfShow(RF.i + 1); }; $('rfq').onclick = function () { rfOpen(false); };
+  $('rfa').onclick = $('rfe').querySelector('button').onclick = function () { PICK = 'ref'; $('pfile').click(); };
+  $('rfs').onclick = function () { rfApply(function () { RF.side = rfDown() ? 'r' : 'b'; try { localStorage.setItem('yacho2_rfs', RF.side); } catch (e) { } }); };
+  $('rfg').onclick = function () {
+    var el = $('rfl'); RF.list = !RF.list; el.style.display = RF.list ? '' : 'none'; if (!RF.list) return; el.innerHTML = rfItems().map(function (x, i) { return '<div class="rft' + (i === RF.i ? ' on' : '') + '"><button data-ri="' + i + '"><img data-pi="' + x.th + '" alt="" loading="lazy"><span>' + (i + 1) + '　' + esc(x.n) + '</span></button>' + (x.rf ? '<button class="rfd" data-rd="' + x.id + '" aria-label="外す">✕</button>' : '') + '</div>'; }).join('');
+    ppFill(el); var on = el.querySelector('.on'); if (on) on.scrollIntoView({ block: 'center' });
+  };
+  $('rfl').addEventListener('click', function (e) {
+    var b = e.target.closest('button'), v; if (!b) return; if ((v = b.getAttribute('data-ri')) != null) return rfShow(+v); v = b.getAttribute('data-rd'); var r = (P.rec.rf || []).filter(function (x) { return x.id === v; })[0]; if (!r || !confirm('資料「' + r.n + '」を外しますか?')) return;
+    P.rec.rf = P.rec.rf.filter(function (x) { return x !== r; }); delImgs({ rf: [r] }); dirtySave = true; saveNow(); RF.list = false; if (P.rec.rf.length || rfItems().length) { RF.i = Math.min(RF.i, rfItems().length - 1); $('rfg').onclick(); } else rfShow(0);
+  });
+  function rfStore(list) { return list.reduce(function (pr, p) { return pr.then(function (o) { var id = imgId(); return putImg(id, p.buf).then(function () { return putImg(id + 't', p.th); }).then(function () { o.push({ id: id, n: p.n, w: p.w, h: p.h }); return o; }); }); }, Promise.resolve([])); }
+  function rfAdd(none, nm, refs) { var me = P, n0 = (P.rec.rf || []).length; return rfStore(refs).then(function (o) { if (P !== me) return; P.rec.rf = (P.rec.rf || []).concat(o); dirtySave = true; saveNow(); if (!RF.open) rfOpen(true); rfShow(n0); toast(o.length + ' ページを資料に入れました'); }); }
+
   // ================= フォルダ(業務の中を、好きな階層に分ける) =================
   // FOLD: [{id, name, job, up: 親フォルダ(''=業務のすぐ下), c: 色}]。野帳は rec.fd にフォルダの id を持つ。業務の一覧と一緒に保存する
   var FCOL = ['#4a90d9', '#e0a52e', '#4fa568', '#d9675b', '#8d6bc4', '#7b8794'];
@@ -5203,7 +5263,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('who').addEventListener('input', function () { SET.who = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3); this.value = SET.who; saveSet(); $('idprev').textContent = nextPhotoId(); });
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
-  window.__y = { spXY: spXY, spWide: spWide, spList: spList, spFrames: spFrames, rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function (b) { fit(b); invalidate(); pgShow(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  window.__y = { RF: RF, rfItems: rfItems, spXY: spXY, spWide: spWide, spList: spList, spFrames: spFrames, rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function (b) { fit(b); invalidate(); pgShow(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
   // ================= 電波なしで開けるようにする(sw.js が本体とPDFの部品を保存する) =================
   (function () {
     var off = $('off'), say = function (t, c) { off.textContent = t; off.className = 'small ' + (c || ''); };
