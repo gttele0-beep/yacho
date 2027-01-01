@@ -30,7 +30,7 @@ button:disabled{opacity:.4}
 .tg2 i{width:30px;height:18px;border-radius:9px;background:#c3ccda;position:relative;flex:none}.tg2 i:after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}.tg2.on i{background:#1c8a47}.tg2.on i:after{left:14px}
 #nm{position:fixed;z-index:13;display:flex;flex-wrap:wrap;gap:2px;max-width:calc(100vw - 16px);background:#16202e;border-radius:12px;padding:4px;box-shadow:0 6px 22px rgba(10,20,40,.35)}#nm button{min-height:42px;padding:0 12px;border:none;background:none;color:#fff;font-size:14px;font-weight:600;border-radius:9px;display:inline-flex;align-items:center}#nm button:disabled{opacity:.4}#nm .pri{background:#2a6bbf}#nm .del{color:#ff9d94}#nm i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}#nm u{background:#fff}
 #np{position:fixed;right:calc(10px + var(--rw,0px));top:calc(124px + env(safe-area-inset-top));z-index:6;width:330px;max-width:92vw;max-height:62%;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #c3ccda;border-radius:14px;box-shadow:0 8px 28px rgba(20,40,80,.25);padding:10px 12px;box-sizing:border-box}#np .ph{display:flex;align-items:center}#np .ph b{flex:1}#np .x{min-height:36px;min-width:36px;padding:0;border:none;font-size:18px;color:#51607a}.ptg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.ptg>div{position:relative}.ptg>div>button:first-child{width:100%;height:84px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#16202e;font-weight:500}.ptg svg{width:100%;height:48px}.ptg span{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptx{position:absolute;right:2px;top:2px;min-width:32px;min-height:32px;padding:0;border:none;background:none;color:#b42318}
-.mq{margin:4px 0 16px;color:#34405a}.mk.mk4{grid-template-columns:repeat(4,1fr)}@media(max-width:980px){.mk.mk4{grid-template-columns:repeat(2,1fr)}}.mk4 button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:10px 12px 12px;white-space:normal}.mk4 .ma{width:100%;height:auto;max-height:120px;background:#eef3fa;border-radius:9px;margin-bottom:9px;padding:6px 4px;box-sizing:border-box}.mk4 b{font-size:16px;line-height:1.35}.mk4 .small{font-weight:400;line-height:1.5}
+.mq{margin:4px 0 16px;color:#34405a}.mk.mk4{grid-template-columns:repeat(4,1fr)}@media(max-width:980px){.mk.mk4{grid-template-columns:repeat(2,1fr)}}.mk.mk2{grid-template-columns:3fr 2fr}@media(max-width:700px){.mk.mk2{grid-template-columns:1fr}}.mk2 .ma{max-height:150px !important}.mk4 button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:10px 12px 12px;white-space:normal}.mk4 .ma{width:100%;height:auto;max-height:120px;background:#eef3fa;border-radius:9px;margin-bottom:9px;padding:6px 4px;box-sizing:border-box}.mk4 b{font-size:16px;line-height:1.35}.mk4 .small{font-weight:400;line-height:1.5}
 .smp{display:block;width:100%;text-align:left;margin-top:10px;padding:10px 14px;background:#f6f8fc;border-style:dashed;white-space:normal}.smp .small{display:block;font-weight:400}.stp{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 16px;padding:0}@media(max-width:640px){.stp{grid-template-columns:1fr}}.stp li{display:flex;gap:9px}.stp i{flex:none;width:28px;height:28px;border-radius:50%;background:#16467f;color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}.stp span{font-size:13px;color:#51607a;line-height:1.5}.stp b{display:block;font-size:15px;color:#16202e}
 .nst{display:flex;gap:4px;align-items:center}.nst input{flex:1;min-width:0;text-align:center}.nst button{flex:none;width:44px;min-height:44px;padding:0;font-size:20px}.nxd{margin:12px 0 0;border-top:1px solid #e1e6ee;padding-top:10px}.nxd summary{min-height:36px;display:flex;align-items:center;color:#2a5fa8;font-weight:600}.nxd summary:before{content:'›';margin-right:8px;font-size:20px}.nxd[open] summary:before{transform:rotate(90deg)}
 .fnd{max-width:960px}.fng{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.fnc{border:1px solid #d5dce7;border-radius:12px;padding:8px}.fnt{height:205px;background:#f3f5f9;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}.fnt img{max-width:100%;max-height:100%}.fnn{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.fnn button{min-height:40px;padding:0 10px;font-size:13.5px}.fnn .on{background:#16467f;color:#fff;border-color:#16467f}.fnc label{margin:8px 0 0}.fnd .row.end{position:sticky;bottom:-30px;background:#fff;padding:10px 0;margin-bottom:-10px}
@@ -184,6 +184,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 <div class="cet"><button data-ct2="dim">寸法</button><button data-ct2="pen">ペン</button><button data-ct2="txt">文字</button><span class="sep"></span><button data-cc="r" class="col" aria-label="赤"><i style="background:#ff2a2a"></i></button><button data-cc="y" class="col" aria-label="黄"><i style="background:#ffd400"></i></button><button data-cc="b" class="col" aria-label="青"><i style="background:#1f7bff"></i></button><button data-cc="w" class="col" aria-label="白"><i style="background:#fff"></i></button><span id="ceh"></span></div></div>
 <input type="file" id="cfile" accept="image/*" style="display:none">
 <div id="pv" style="display:none"><div class="pvh"><b id="pvt"></b><button id="pvc">閉じる</button></div><div class="pvb"><button id="pvp" aria-label="前の写真">‹</button><img id="pvi" alt=""><button id="pvn" aria-label="次の写真">›</button></div><div id="pvm"></div></div>
+<input type="file" id="afile" multiple style="display:none">
 <input type="file" id="xfile" accept=".xlsx,.xlsm,.zip,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/zip" multiple style="display:none">
 <input type="file" id="pfile" accept="application/pdf,image/*" multiple style="display:none">
 <input type="file" id="file" accept=".dxf,.DXF,application/dxf,application/octet-stream,text/plain" style="display:none">
@@ -3606,7 +3607,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作37';
+  var VERSION = '野帳2 試作38';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -4345,7 +4346,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     $('d_del').onclick = function () { if (!confirm('「' + r.name + '」の図面と書き込みを、このiPadから消します。元に戻せません。消しますか?')) return; delImgs(r).catch(function () { }); (memStore ? (delete memStore[r.id], Promise.resolve()) : DB.del(r.id)).then(function () { closeDlg(); drawHome(); }); };
   }
   function newRec(name, buf, ex) {
-    var rec = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, job: HV || '', fd: HF || '', rf: (ex && ex.rf) || [], ul: (ex && ex.ul) || [], pg: (ex && ex.pg) || [], sk: (ex && ex.sk) || null, pp: (ex && ex.pp) || [], gp: (ex && ex.gp) || [], pe: (ex && ex.pe) || [], psp: (ex && ex.psp) || [], edits: emptyEdits(), shots: [], created: Date.now(), updated: Date.now() };
+    var rec = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, job: HV || '', fd: HF || '', rf: (ex && ex.rf) || [], ul: (ex && ex.ul) || [], pg: (ex && ex.pg) || [], sk: (ex && ex.sk) || null, pp: (ex && ex.pp) || [], gp: (ex && ex.gp) || [], pe: (ex && ex.pe) || [], psp: (ex && ex.psp) || [], gl: (ex && ex.gl) || [], gk: (ex && ex.gk) || null, edits: emptyEdits(), shots: [], created: Date.now(), updated: Date.now() };
     if (!openRec(rec, buf)) return; if (!ex || !ex.demo) ckNext();
     var keep = function () { dirtySave = true; saveNow(); };
     if (memStore) { memStore[rec.id] = { rec: rec, buf: buf }; return; }
@@ -4354,8 +4355,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   $('home').addEventListener('click', function (e) {
     var q = function (a) { var x = e.target.closest('[' + a + ']'); return x ? x.getAttribute(a) : null; }, id;
     if (q('data-top')) { HV = null; HF = ''; SELM = null; return drawHome(); }
-    if (q('data-openxl')) { PICK = 'xl'; return $('xfile').click(); }
-    if (q('data-openpdf')) { PICK = 'new'; return $('pfile').click(); }
+    if (q('data-openany')) return $('afile').click();
     if (q('data-sketch')) return sketchDlg();
     if (q('data-newfold')) return foldDlg(null);
     if ((id = q('data-editfold'))) return foldDlg(foldOf(id));
@@ -4365,7 +4365,6 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     if ((id = q('data-fold')) !== null) { if (SELM && e.target.closest('.fold')) return flip(SELM.f, id); HF = id; SELM = null; $('home').scrollTop = 0; return drawHome(); }
     if (q('data-newjob')) return jobDlg(null);
     if (q('data-editjob')) return jobDlg(jobOf(HV));
-    if (q('data-openfile')) return $('file').click();
     if (q('data-sample')) return newRec('見本(架空の橋)', te.encode(window.SAMPLE_DXF).buffer, { demo: 1 });
     if ((id = q('data-job')) !== null) { HV = id; HF = ''; SELM = null; $('home').scrollTop = 0; return drawHome(); }
     var pick = q('data-open'), ed = q('data-editrec'); if (!pick && !ed) return;
@@ -4601,9 +4600,35 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   }
   function ckLab(C, i) { return C.kind === 'underpass' ? '1-' + i : (C.labs && C.labs[i - 1]) || String(i); }
   function ckSpans(C) { var o = []; for (var i = 1; i <= C.n; i++) o.push(ckLab(C, i)); return o; }
-  function ckItems(C) {   // [{u: 枠の名前, span, tag, memo, first}]
-    var o = [], cnt = {}, add = function (t, sp, f) { var k = sp + '|' + t[0]; cnt[k] = (cnt[k] || 0) + 1; o.push({ u: 'std|' + k + '|' + cnt[k], span: sp, tag: t[0], memo: t[1], first: f }); };
-    for (var i = 1; i <= C.n; i++) { var sp = ckLab(C, i); if (i === 1) ckFirst(C.kind, C.box).forEach(function (t) { add(t, sp, true); }); ckPerSpan(C.kind, i, C.n, C.box).concat(ckIsBoth(C) ? ckBoth(C.kind) : []).forEach(function (t) { add(t, sp, false); }); }
+  // 状況写真の枠どうしを突き合わせる(野帳2と調書作成システムで同じ決まり)。A・B: [{s: 径間, t: 種類, m: メモ}] → A の並びで、B の何番目か(-1 = なし)
+  function genMatch(A, B) {
+    var nz = function (x) { return String(x || '').normalize('NFKC').replace(/[\s・･]/g, ''); };
+    var ft = function (o) {
+      var l = String(o.m || '').split(/\n|／/), h = nz(l[0]).replace(/全景/, ''), a = nz(o.m), i = /([APSG]\d+)|\((左|右)/.exec(h), e = /(Bh|Ba|Bm|Bc|Ej)\d\d(0[12])/.exec(a);   // 支承・伸縮装置は、要素番号の下2けた 01=起点側(A1)・02=終点側(A2・橋脚)
+      return { s: String(o.s || '1'), t: nz(o.t).replace(/全景$/, ''), h: h, i: i ? i[1] || i[2] : '', e: e ? +e[2] : i && i[1] ? (i[1] === 'A1' ? 1 : /^[AP]/.test(i[1]) ? 2 : 0) : 0, d: /起点側(から|より)/.test(a) ? 'k' : /終点側(から|より)/.test(a) ? 's' : /起点を左|終点を右/.test(a) ? 'l' : /起点を右|終点を左/.test(a) ? 'r' : '' };
+    };
+    var a = A.map(ft), b = B.map(ft), L = [], R = a.map(function () { return -1; }), ub = {};
+    a.forEach(function (x, i) { b.forEach(function (y, j) {
+      if (x.s !== y.s || (x.i && y.i && x.i !== y.i) || (x.e && y.e && x.e !== y.e) || (x.d && y.d && x.d !== y.d)) return;
+      var oth = function (t) { return !t || t === 'その他'; };
+      if (!(x.h && x.h === y.h) && !(!oth(x.t) && x.t === y.t) && !(!oth(x.t) && oth(y.t) && y.h.indexOf(x.t) >= 0) && !(!oth(y.t) && oth(x.t) && x.h.indexOf(y.t) >= 0)) return;
+      L.push([(x.h === y.h ? 4 : 0) + ((x.i && x.i === y.i) || (x.e && x.e === y.e) ? 2 : 0) + (x.d && x.d === y.d ? 2 : 0), i, j]);
+    }); });
+    L.sort(function (p, q) { return q[0] - p[0] || p[1] - q[1] || p[2] - q[2]; }).forEach(function (q) { if (R[q[1]] < 0 && !ub[q[2]]) { R[q[1]] = q[2]; ub[q[2]] = 1; } });
+    return R;
+  }
+  function genDir(m) { return String(m || '').split(/\n|／/).filter(function (l) { return /^(起点|終点)(側|を[左右]に)/.test(l.trim()); })[0] || ''; }   // メモの「起点側から」などの行
+  function ckPrep(C, o) {   // o: 野帳だけのときの枠 → 下準備の枠に置きかえる。「両側から撮る」で足す分は、下準備にないものだけ足す
+    var G = P.rec.gl, key = JSON.stringify([C.kind, C.n, C.box, C.labs, ckIsBoth(C)]), sp = ckSpans(C); if (!P.glc || P.glc.key !== key || P.glc.G !== G) {
+      var F = G.map(function (g) { return { s: sp.length === 1 ? sp[0] : g.s, t: g.t, m: g.m }; }), M = genMatch(o.map(function (x) { return { s: x.span, t: x.tag, m: x.memo }; }), F), by = {}, rest = []; M.forEach(function (j, i) { if (j >= 0) by[j] = o[i]; else rest.push(o[i]); });
+      P.glc = { key: key, G: G, rest: rest, L: G.map(function (g, j) { var x = by[j], d = x && !genDir(g.m) ? genDir(x.memo) : ''; return { u: x ? x.u : 'gen|' + g.u, gu: g.u, span: F[j].s, tag: x ? x.tag : g.t || 'その他', memo: String(g.m || g.t || '状況写真').replace(/\s+$/, '') + (d ? '\n' + d : ''), first: !!(x && x.first) }; }) };
+    }
+    var L = P.glc.L.slice(); P.glc.rest.forEach(function (x) { if (!x.both && !(C.ph[x.u] && C.ph[x.u] !== 'x')) return; var at = -1; L.forEach(function (q, i) { if (q.span === x.span && q.tag === x.tag) at = i; }); if (at < 0) L.forEach(function (q, i) { if (q.span === x.span) at = i; }); L.splice(at < 0 ? L.length : at + 1, 0, x); }); return L;
+  }
+  function ckItems(C) {   // [{u: 枠の名前, gu: 調書作成システムの枠の名前(下準備のとき), span, tag, memo, first}]
+    var o = [], cnt = {}, add = function (t, sp, f, b) { var k = sp + '|' + t[0]; cnt[k] = (cnt[k] || 0) + 1; o.push({ u: 'std|' + k + '|' + cnt[k], span: sp, tag: t[0], memo: t[1], first: f, both: b }); };
+    for (var i = 1; i <= C.n; i++) { var sp = ckLab(C, i); if (i === 1) ckFirst(C.kind, C.box).forEach(function (t) { add(t, sp, true); }); ckPerSpan(C.kind, i, C.n, C.box).forEach(function (t) { add(t, sp, false); }); if (ckIsBoth(C)) ckBoth(C.kind).forEach(function (t) { add(t, sp, false, true); }); }
+    if ((P.rec.gl || []).length) o = ckPrep(C, o);
     (C.ex || []).forEach(function (x) { o.push({ u: x.u, span: x.span, tag: 'その他', memo: x.memo, ex: true }); }); return o;
   }
   var SYM = { Mg: '主桁', Gb: 'ゲルバー部', Cr: '横桁', St: '縦桁', Ds: '床版', Cf: '対傾構', Lu: '上横構', Ll: '下横構', Rg: 'ラーメン主構(桁)', Rp: 'ラーメン主構(脚)', Cn: 'PC定着部', Co: '外ケーブル', Pw: '柱部・壁部', Pb: '梁部', Pc: '隅角部・接合部', Ap: '胸壁', Ac: '竪壁', Aw: '翼壁', Ff: 'フーチング', Bh: '支承本体', Ba: 'アンカーボルト', Bm: '沓座モルタル', Bc: '台座コンクリート', Ss: '落橋防止構造', Sf: '落橋防止システム', Sd: '横変位拘束構造', Se: '落橋防止その他', Ra: '高欄', Gf: '防護柵', Fg: '地覆', Me: '中央分離帯', Ej: '伸縮装置', Si: '遮音施設', Cu: '縁石', Pm: '舗装', Dr: '排水ます', Dp: '排水管', Ip: '点検施設', Ut: '添架物', Ww: '袖擁壁', Ct: '頂版', Sw: '側壁', Cb: '底版', Iw: '隔壁', Jo: '断面方向連結部', Lj: '縦断方向連結部', Eg: '目地部', Sg: '周辺地盤', Rd: '路上' };
@@ -4762,9 +4787,9 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function ckNext() { var me = P; if (window.__noNext) return; setTimeout(function () { if (P === me && P && !P.rec.edits.ck && scene() === 'w' && $('dlg').style.display === 'none') ckSetup(true); }, 250); }
   function ckSetup(nx) {   // nx: 野帳の場面から(作ったすぐあと・「状況写真」を押したとき)。決めたら図面に戻る
     var C = P.rec.edits.ck, D = ckDxf(), S = P.rec.sk || {}, nm = P.rec.name, dx = D.non > 0;   // NON-aの要素が図面に書いてないときは「図面にある要素だけ」にしない(残り0に見えて、撮り忘れに気づけないため)
-    var o = C || { kind: /歩道橋/.test(nm) ? 'ped' : /地下道|地下歩道/.test(nm) ? 'underpass' : /カルバート|溝橋|ボックス/.test(nm) || Object.keys(D.el).some(function (k) { return /\|(Ct|Sw|Cb)/.test(k); }) ? 'culvert' : 'bridge', n: Math.max(S.s || 1, D.n), box: Object.keys(D.el).some(function (k) { return /\|(Mg|Cr)9\d/.test(k); }), g: S.g || 4, m: (S.c == null ? 1 : S.c) + 1, c: (S.c == null ? 1 : S.c) + 2, src: dx ? 'dxf' : 'grid' };
+    var gk = P.rec.gk || null, gn = (P.rec.gl || []).length, o = C || { kind: gk && CKK.some(function (k) { return k[0] === gk.k; }) ? gk.k : /歩道橋/.test(nm) ? 'ped' : /地下道|地下歩道/.test(nm) ? 'underpass' : /カルバート|溝橋|ボックス/.test(nm) || Object.keys(D.el).some(function (k) { return /\|(Ct|Sw|Cb)/.test(k); }) ? 'culvert' : 'bridge', n: Math.max(S.s || 1, D.n), box: !!(gk && gk.b) || Object.keys(D.el).some(function (k) { return /\|(Mg|Cr)9\d/.test(k); }), g: S.g || 4, m: (S.c == null ? 1 : S.c) + 1, c: (S.c == null ? 1 : S.c) + 2, src: dx ? 'dxf' : 'grid' };
     var bxs = '<label id="d_bl">箱桁の内部<select id="d_b">' + opt('', '撮らない', o.box ? '1' : '') + opt('1', '撮る', o.box ? '1' : '') + '</select></label>';
-    $('dlg').innerHTML = '<div class="dbox"><h2>' + (nx ? '状況写真を図面に出す' : '撮る物リスト' + (C ? 'の設定' : 'を作る')) + '</h2>' + (nx ? '<p class="small" style="margin:0 0 10px">ここで決めた状況写真が、図面の横にボタンで並びます。あとから変えられます。</p>' : '') + '<label>橋の種類<select id="d_k">' + CKK.map(function (k) { return opt(k[0], k[1], o.kind); }).join('') + '</select></label><div class="n3">' + ckNo('d_n', '<span id="d_nl">径間の数</span>', o.n, 1, 30) + (nx ? '' : bxs) + '</div><label id="d_tl">状況写真の向き<select id="d_t">' + opt('', '両側から撮る(正面・側面・下面・防護柵や高欄)', o.one ? '1' : '') + opt('1', '片側だけ', o.one ? '1' : '') + '</select></label>' +
+    $('dlg').innerHTML = '<div class="dbox"><h2>' + (nx ? '状況写真を図面に出す' : '撮る物リスト' + (C ? 'の設定' : 'を作る')) + '</h2>' + (nx ? '<p class="small" style="margin:0 0 10px">ここで決めた状況写真が、図面の横にボタンで並びます。あとから変えられます。</p>' : '') + (gn ? '<p class="small" style="margin:0 0 10px">調書作成システムで下準備した状況写真の枠 ' + gn + ' 個を使います。</p>' : '') + '<label>橋の種類<select id="d_k">' + CKK.map(function (k) { return opt(k[0], k[1], o.kind); }).join('') + '</select></label><div class="n3">' + ckNo('d_n', '<span id="d_nl">径間の数</span>', o.n, 1, 30) + (nx ? '' : bxs) + '</div><label id="d_tl">状況写真の向き<select id="d_t">' + opt('', '両側から撮る(正面・側面・下面・防護柵や高欄)', o.one ? '1' : '') + opt('1', '片側だけ', o.one ? '1' : '') + '</select></label>' +
       (nx ? '<details class="nxd"' + (dx || noEl(C) ? '' : ' open') + '><summary>' + (noEl(C) ? '箱桁の内部・NON-a' : dx ? '箱桁の内部・NON-a(' + ((P.rec.pe || []).length ? '前回の調書' : '図面') + 'の要素を使います)' : '箱桁の内部・NON-a') + '</summary>' + bxs : '') + '<label>NON-aの確認<select id="d_ne">' + opt('', 'する', noEl(C) ? '1' : '') + opt('1', 'しない(状況写真だけ)', noEl(C) ? '1' : '') + '</select></label><div id="d_el"><label>NON-aの要素の作り方<select id="d_s">' + (D.non ? opt('dxf', ((P.rec.pe || []).length ? '前回の調書にある要素(' + D.all + ' 個)' : '図面にある要素だけ(NON-a ' + D.non + ' 個・損傷あり ' + (D.all - D.non) + ' 個)'), o.src) : '') + opt('grid', '主桁の本数などから作る' + (D.all ? '(図面の損傷も入れる)' : ''), o.src) + '</select></label><div id="d_gr"><div class="n3">' + ckNo('d_g', '主桁の本数', o.g, 1, 30) + ckNo('d_m', '主桁1本を分ける数', o.m, 1, 30) + ckNo('d_c', '横桁の数(両端も入れて)', o.c, 0, 30) + '</div><label>主桁より外側の床版<select id="d_o">' + opt('', '端から端まで1枚(0101だけ)', o.ow ? '1' : '') + opt('1', '主桁と同じ数に分ける', o.ow ? '1' : '') + '</select></label><label id="d_cl">2径間目からの支承・横桁<select id="d_ct">' + opt('', '径間ごとに両はしを数える(単純桁)', o.ct ? '1' : '') + opt('1', '終点側だけ数える(連続桁)', o.ct ? '1' : '') + '</select></label><p class="small">要素の数は目安です。あとから部材ごとに、足す・減らすができます。</p></div><div id="d_fig"></div></div>' + (nx ? '</details>' : '') +
       '<p class="msg" id="d_msg"></p><div class="row end"><button id="d_no">' + (nx ? 'あとで' : 'やめる') + '</button><button class="pri" id="d_ok">' + (nx || C ? '決める' : '作る') + '</button></div></div>';
     $('dlg').style.display = '';
@@ -4807,8 +4832,10 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   // DXFに入れる分:野帳_情報の行(調書作成システムが読む)と、健全部の枠に書く NON-a の旗揚げ
   function ckExport(pr, info, extra, need) {
     var C = P.rec.edits.ck; if (!C) return; var sp = ckSpans(C), nos = function (t) { return String(t).replace(/\n/g, '／').replace(/\s/g, ''); };
-    ckEls(C).forEach(function (e) { if (e.st === 'n') info.push('N ' + e.span + ' ' + e.sym + e.el + ' +'); });
-    ckItems(C).forEach(function (x) { var v = C.ph[x.u]; if (v && v !== 'x') v.forEach(function (id, i) { info.push('G ' + x.u + (i ? (x.ex ? '' : 'x') + (i + 1) : '') + ' ' + id + ' - ' + nos(x.memo)); }); });
+    info.push('S ' + [C.kind, C.n, C.box ? 1 : 0, ckIsBoth(C) ? 1 : 0, sp.join(',')].join(' '));
+    var fl = {}, D0 = ckDxf(); (P.rec.edits.fs || []).forEach(function (f) { if (f.k === 'flag') String(f.els || '').split(',').forEach(function (e) { fl[(C.n > 1 ? f.sp : sp[0]) + '|' + f.m + e] = 1; }); });
+    ckEls(C).forEach(function (e) { if (e.st === 'n') info.push('N ' + e.span + ' ' + e.sym + e.el + ' +'); else if (e.st === 'x') info.push('X ' + e.span + ' ' + e.sym + e.el); else if (e.st === 'd' && !fl[e.k] && D0.el[(sp.indexOf(e.span) + 1) + '|' + e.sym + e.el] !== 'dmg') info.push('D ' + e.span + ' ' + e.sym + e.el); });
+    ckItems(C).forEach(function (x) { var v = C.ph[x.u], u = x.gu || x.u, kl = function (w) { if (!x.ex) info.push('K ' + w + ' ' + nos(x.span) + ' ' + nos(x.tag)); }; if (v === 'x') { info.push('H ' + u + ' - - ' + nos(x.memo)); kl(u); } else if (v) v.forEach(function (id, i) { var w = u + (i ? (x.ex ? '' : x.gu ? '|1x' : 'x') + (i + 1) : ''); info.push('G ' + w + ' ' + id + ' - ' + nos(x.memo)); kl(w); }); });
     var F = pr.A.frames.filter(function (f) { return !f.noFrame; }), bl = []; F.forEach(function (f) { if (bl.indexOf(f.block || 1) < 0) bl.push(f.block || 1); }); bl.sort(function (a, b) { return a - b; });
     var h = pr.hMed, lh = h * 1.667, X = null, E0 = P.ext0;
     sp.forEach(function (s, i) {
@@ -7062,6 +7089,7 @@ const KARTE = (function () {
       grid = function (x, y) { var o = ''; for (var i = 0; i < 4; i++) o += '<path d="M0 ' + i * 10 + 'h56"/>'; for (i = 0; i < 5; i++) o += '<path d="M' + i * 14 + ' 0v30"/>'; return '<g transform="translate(' + x + ',' + y + ')" stroke="#51607a" stroke-width="1.600" fill="none">' + o + '</g>'; },
       pen = function (x, y, c) { return '<g transform="translate(' + x + ',' + y + ') rotate(40)"><path d="M-4-26h8V-5L0 3l-4-8z" fill="' + c + '"/><path d="M-4-26h8v-5h-8z" fill="#34405a"/></g>'; },
       out = function (b) { return '<g transform="translate(106,4)"><rect width="88" height="72" rx="6" fill="#fff" stroke="#16467f" stroke-width="2.400"/>' + b + '</g>'; }, src, res;
+    if (k === 'all') { var sm = function (x, y, c, t) { return '<g transform="translate(' + x + ',' + y + ')"><path d="M0 0h24l9 9v32H0z" fill="#fff" stroke="' + c + '" stroke-width="2" stroke-linejoin="round"/><path d="M24 0v9h9" fill="none" stroke="' + c + '" stroke-width="2"/><rect x="-3" y="18" width="33" height="14" rx="3" fill="' + c + '"/><text x="13.500" y="28.500" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">' + t + '</text></g>'; }; src = sm(6, 1, '#1d7a45', 'Excel') + sm(44, 1, '#16467f', 'DXF') + sm(25, 37, '#b3362b', 'PDF'); res = br(8, 22, '#51607a') + flag(30, 24) + ph(60, 8, 0) + ph(60, 28, 1) + ph(60, 48, 0) + '<path d="M8 52h42M8 60h30" stroke="#b9c3d2" stroke-width="3" stroke-linecap="round"/>'; }
     if (k === 'xl') { src = pg(18, '#1d7a45', '<path d="M7 9h22M7 18h36M7 27h36M7 36h36M7 9v27M19 9v27M31 18v18M43 18v18" stroke="#8cc3a2" stroke-width="1.600" fill="none"/>', 'Excel'); res = br(8, 22, '#51607a') + flag(30, 24) + ph(60, 8, 0) + ph(60, 28, 1) + ph(60, 48, 0) + '<path d="M8 52h42M8 60h30" stroke="#b9c3d2" stroke-width="3" stroke-linecap="round"/>'; }
     if (k === 'dxf') { src = pg(18, '#16467f', br(2.500, 18, '#5f86b8'), 'DXF'); res = br(20, 36, '#51607a') + flag(34, 38) + flag(54, 40); }
     if (k === 'pdf') { src = '<g transform="translate(40,2) scale(.8)">' + ph(4, 4, 1).replace('translate(4,4)', 'translate(4,2) scale(1.700)') + '</g>' + pg(14, '#b3362b', '<path d="M7 14h22M7 22h34M7 30h34M7 38h24" stroke="#ddb0ab" stroke-width="2.400"/>', 'PDF'); res = '<path d="M10 14h48M10 24h60M10 34h60M10 44h40M10 54h54" stroke="#c9d1dd" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="34" rx="25" ry="12" fill="none" stroke="#d3261c" stroke-width="2.400"/>' + pen(66, 44, '#d3261c'); }
@@ -7070,8 +7098,8 @@ const KARTE = (function () {
   }
   function mkCards(first) {
     var C = function (at, k, t, s) { return '<button ' + at + '="1">' + mkArt(k) + '<b>' + t + '</b><span class="small">' + s + '</span></button>'; };
-    return (first ? '<ol class="stp"><li><i>1</i><span><b>資料を選ぶ</b>下の4つから、手元にある物</span></li><li><i>2</i><span><b>現場で書く</b>ペンで書き込み、旗揚げに程度と写真番号</span></li><li><i>3</i><span><b>会社に渡す</b>右上の「…」→「DXF書き出し」でパソコンへ</span></li></ol>' : '') +
-      '<p class="mq">手元にある資料を選んでください</p><div class="mk mk4">' + C('data-openxl', 'xl', '前回の調書がある', 'Excelから、損傷図・前回の写真・要素がまとめて入ります') + C('data-openfile', 'dxf', '損傷図(DXF)がある', 'CADの図面に書き込めます。前回の写真は、あとから入れられます') + C('data-openpdf', 'pdf', 'PDF・写真だけある', '使うページを選んで、その上に書き込みます') + C('data-sketch', 'sk', '資料がない', '径間と主桁の数を入れると、簡単な図を作ります') + '</div>' +
+    return (first ? '<ol class="stp"><li><i>1</i><span><b>資料を選ぶ</b>手元にある物を、そのまま</span></li><li><i>2</i><span><b>現場で書く</b>ペンで書き込み、旗揚げに程度と写真番号</span></li><li><i>3</i><span><b>会社に渡す</b>右上の「…」→「DXF書き出し」でパソコンへ</span></li></ol>' : '') +
+      '<div class="mk mk4 mk2">' + C('data-openany', 'all', '資料を入れる', '前回の調書(Excel)・損傷図(DXF)・PDF・写真・調書作成システムで作ったzip。どれを選んでも、中身に合わせて野帳になります') + C('data-sketch', 'sk', '資料がない', '径間と主桁の数を入れると、簡単な図を作ります') + '</div>' +
       '<button class="smp" data-sample="1"><b>はじめての人は、見本の橋で試せます</b><span class="small">架空の橋なので、何を書いても大丈夫です</span></button>';
   }
 
@@ -7372,13 +7400,13 @@ const KARTE = (function () {
   function busy(t, r) { var e = $('d_pg'); if (e) { e.textContent = t; if (r != null) $('d_br').style.width = Math.round(r * 100) + '%'; } }
   // ファイル → {name, buf(図面), pp, gp, pe, psp, figs:[{n, s, buf, w, h}]}。onlyPhotos: 損傷図は取り出さない
   async function readPrev(files, onlyPhotos) {
-    await loadXl(); var o = { name: '', buf: null, pp: [], gp: [], pe: [], psp: [], figs: [] }, todo = [], figs = [], seen = {}, bad = [];
+    await loadXl(); var o = { name: '', buf: null, pp: [], gp: [], pe: [], psp: [], figs: [], gl: [], gk: null }, todo = [], figs = [], seen = {}, bad = [];
     var addE = function (sp, s, e) { var k = sp + '|' + s + e; if (/^[A-Z][a-z]$/.test(s || '') && /^\d{4}$/.test(e || '') && !seen[k]) { seen[k] = 1; o.pe.push(k); } }, addS = function (s) { s = String(s || '1'); if (o.psp.indexOf(s) < 0) o.psp.push(s); return s; };
     for (var i = 0; i < files.length; i++) {
       var f = files[i], ab = await f.arrayBuffer(), u4 = new Uint8Array(ab, 0, 4); busy('「' + f.name + '」を読んでいます…', 0.02);
       if (u4[0] !== 0x50 || u4[1] !== 0x4B) throw new Error(/\.xls$/i.test(f.name) ? '古い形式のExcel(.xls)は読めません。PCで .xlsx にして保存し直してください' : '「' + f.name + '」は読めない形式です'); var z = await JSZip.loadAsync(ab), pj = z.file('pack.json');
       if (pj) {   // 調書作成システムの「野帳アプリ用に書き出す」のzip
-        var pk = JSON.parse(await pj.async('string')), dx = z.file('drawing.dxf'); o.name = o.name || pk.name; if (dx && !onlyPhotos) o.buf = await dx.async('arraybuffer'); (pk.spans || []).forEach(function (s) { addS(s.label); }); (pk.elements || []).forEach(function (e) { addE(addS(e.span), e.sym, e.el); });
+        var pk = JSON.parse(await pj.async('string')), dx = z.file('drawing.dxf'); o.name = o.name || pk.name; if (dx && !onlyPhotos) o.buf = await dx.async('arraybuffer'); (pk.spans || []).forEach(function (s) { addS(s.label); }); if (pk.kind) o.gk = { k: pk.kind, b: pk.box ? 1 : 0 }; (pk.gen || []).forEach(function (g) { o.gl.push({ u: String(g.uid), s: String(g.span || '1'), t: g.tag || '', m: g.memo || '' }); }); if (pk.kind !== 'underpass' && (pk.spans || []).length > 1) o.gl.forEach(function (g) { addS(g.s); }); (pk.elements || []).forEach(function (e) { addE(addS(e.span), e.sym, e.el); });
         (pk.photos || []).forEach(function (p) { if (p.file && z.file(p.file)) todo.push({ k: 'pp', o: { sp: String(p.span || '1'), s: p.sym, e: p.el, d: p.dmg || '', g: p.grade || '', m: p.memo || '', n: p.no || '' }, get: z.file(p.file) }); }); (pk.gen || []).forEach(function (p) { if (p.prev && z.file(p.prev)) todo.push({ k: 'gp', o: { sp: String(p.span || '1'), m: p.memo || '' }, get: z.file(p.prev) }); }); continue;
       }
       var R = null; try { R = await PREV.readPrevious(ab, function (t) { busy(String(t)); }); } catch (e) { bad.push(f.name); }
@@ -7393,11 +7421,11 @@ const KARTE = (function () {
     for (i = 0; i < todo.length; i++) { var t = todo[i]; busy('前回の写真 ' + (i + 1) + ' / ' + todo.length, k / tot); k++; var by = t.get ? await t.get.async('uint8array') : t.img.bytes || t.img; if (typeof by === 'function') by = new Uint8Array(await t.img.arrayBuffer()); var s = await shrinkImg(by, 1100, 0.72); if (!s) continue; t.o.id = imgId(); await putImg(t.o.id, s.buf); o[t.k].push(t.o); }
     o.psp.sort(function (a, b) { return a.localeCompare(b, 'ja', { numeric: true }); }); return o;
   }
-  function prevSum(o) { return [o.figs.length ? '損傷図 ' + o.figs.length + ' 枚' : '', o.pp.length ? '前回の写真 ' + o.pp.length + ' 枚' : '', o.pe.length ? '要素 ' + o.pe.length + ' 個' : '', o.gp.length ? '状況写真 ' + o.gp.length + ' 枚' : ''].filter(Boolean).join('・'); }
+  function prevSum(o) { return [o.figs.length ? '損傷図 ' + o.figs.length + ' 枚' : '', o.pp.length ? '前回の写真 ' + o.pp.length + ' 枚' : '', o.pe.length ? '要素 ' + o.pe.length + ' 個' : '', o.gl && o.gl.length ? '状況写真の枠 ' + o.gl.length + ' 個' : '', o.gp.length ? '前回の状況写真 ' + o.gp.length + ' 枚' : ''].filter(Boolean).join('・'); }
   function newFromPrev(files) {   // これ1つで野帳を作る
     busyDlg('前回の調書を読んでいます');
     readPrev(files).then(function (o) {
-      var nm = o.name || files[0].name.replace(/\.[^.]+$/, '').replace(/_野帳用$/, ''), ex = { pp: o.pp, gp: o.gp, pe: o.pe, psp: o.psp }, ul = []; closeDlg();
+      var nm = o.name || files[0].name.replace(/\.[^.]+$/, '').replace(/_野帳用$/, ''), ex = { pp: o.pp, gp: o.gp, pe: o.pe, psp: o.psp, gl: o.gl, gk: o.gk }, ul = []; closeDlg();
       if (o.buf) { newRec(nm, o.buf, ex); return P && toast('野帳を作りました(' + prevSum(o) + ')', 5000); }
       var L = o.figs, b = baseDxf(L.length ? L.map(function (p) { return { title: p.s, W: p.w, H: p.h }; }) : [{ title: 'メモ', W: 1000, H: 700, lines: [[0, 0, 1000, 0], [1000, 0, 1000, 700], [1000, 700, 0, 700], [0, 700, 0, 0]] }]);
       return Promise.all(L.map(function (p, i) { var q = b.boxes[i], id = imgId(); ul.push({ id: id, n: p.s, x: q.x0, y: q.y1, w: q.x1 - q.x0, h: q.y1 - q.y0, op: 0.8 }); return putImg(id, p.buf); })).then(function () { ex.ul = ul; ex.pg = b.boxes; newRec(nm, b.buf, ex); if (P) toast((L.length ? '' : '損傷図は入っていなかったので、白い紙にしました。') + '野帳を作りました(' + prevSum(o) + ')', 6000); });
@@ -7405,7 +7433,7 @@ const KARTE = (function () {
   }
   function addPrev(files) {   // いま開いている野帳に、前回の写真と要素を足す(入れ直すと、前に入れた分と入れかえる)
     busyDlg('前回の写真を読んでいます'); var me = P;
-    readPrev(files, true).then(function (o) { closeDlg(); if (P !== me) return; var old = { pp: me.rec.pp, gp: me.rec.gp }; me.rec.pp = o.pp; me.rec.gp = o.gp; me.rec.pe = o.pe; me.rec.psp = o.psp; P.ckd = null; delImgs(old); puClear(); dirtySave = true; saveNow(); barDraw(); hud(); toast(prevSum(o) + ' を入れました', 5000); }).catch(function (e) { closeDlg(); toast('読めませんでした: ' + e.message, 7000); });
+    readPrev(files, true).then(function (o) { closeDlg(); if (P !== me) return; var old = { pp: me.rec.pp, gp: me.rec.gp }; me.rec.pp = o.pp; me.rec.gp = o.gp; me.rec.pe = o.pe; me.rec.psp = o.psp; if (o.gl.length) { me.rec.gl = o.gl; me.rec.gk = o.gk; } P.spc = null; P.ckd = null; delImgs(old); puClear(); dirtySave = true; saveNow(); barDraw(); hud(); toast(prevSum(o) + ' を入れました', 5000); }).catch(function (e) { closeDlg(); toast('読めませんでした: ' + e.message, 7000); });
   }
 
   // ================= 画面の枠:上の1段目=場面、2段目=その場面の道具 =================
@@ -7676,7 +7704,7 @@ const KARTE = (function () {
     return cur;
   }
   function spList() {   // [{u, k: 札の名前, x, y, t, f}]
-    var C = P.rec.edits.ck; if (!C) return []; var key = JSON.stringify([C.kind, C.n, C.box, C.labs, C.pos, C.pn, C.ex, ckIsBoth(C), CW > CH]); if (P.spc && P.spc.key === key) return P.spc.L;
+    var C = P.rec.edits.ck; if (!C) return []; var key = JSON.stringify([C.kind, C.n, C.box, C.labs, C.pos, C.pn, C.ex, ckIsBoth(C), CW > CH, (P.rec.gl || []).length, Object.keys(C.ph).length]); if (P.spc && P.spc.key === key) return P.spc.L;
     var F0 = spFrames(), pg = (P.rec.pg || []).length, F = F0.filter(function (f) { return f.c !== 'none' && !(pg && !f.c); }), bl = [], sp = ckSpans(C), L = []; F.forEach(function (f) { if (bl.indexOf(f.b) < 0) bl.push(f.b); }); bl.sort(function (a, b) { return a - b; }); if (!F.length) return [];
     ckItems(C).forEach(function (x) {
       var i = sp.indexOf(x.span), W = spWant(x, i, C.n), one = !pg && bl.length < C.n; if (!W) return; var G = F.filter(function (f) { return pg ? !f.b || f.b === i + 1 : f.b === (one ? bl[0] : bl[i]); }), done = [];
@@ -7938,12 +7966,23 @@ const KARTE = (function () {
     }).then(function () { SELM = null; closeDlg(); drawHome(); var f = foldOf(fd), j = jobOf(job); toast('「' + (f ? f.name : j ? j.name : '') + '」に移しました'); });
   }
 
+  // 資料を入れる:選んだファイルの中身を見て、作り方を決める(DXF+調書をいっしょに選んだら、DXFを図面に、調書から前回の写真と要素)
+  function openAny(f) {
+    return Promise.all(f.map(function (x) { return x.slice(0, 8).arrayBuffer().then(function (b) { var u = new Uint8Array(b), n = x.name || ''; return /\.dxf$/i.test(n) ? 'd' : u[0] === 0x50 && u[1] === 0x4B || /\.xls[xm]?$/i.test(n) ? 'x' : u[0] === 0x25 && u[1] === 0x50 || /^image\//.test(x.type) || /\.(jpe?g|png|heic|heif|gif|webp|bmp)$/i.test(n) ? 'p' : ''; }); })).then(function (K) {
+      var of = function (k) { return f.filter(function (x, i) { return K[i] === k; }); }, D = of('d'), X = of('x'), Q = of('p'), bad = of('');
+      if (bad.length && bad.length === f.length) return toast('「' + bad[0].name + '」は読めません。' + (/\.dwg$/i.test(bad[0].name) ? 'CADでDXFにして保存してください' : 'Excel・DXF・PDF・写真・zip を選んでください'), 7000);
+      if (D.length) return D[0].arrayBuffer().then(function (b) { var nm = D[0].name.replace(/\.dxf$/i, ''); if (!X.length) newRec(nm, b); else { busyDlg('前回の調書を読んでいます'); return readPrev(X, true).then(function (o) { closeDlg(); newRec(nm, b, { pp: o.pp, gp: o.gp, pe: o.pe, psp: o.psp, gl: o.gl, gk: o.gk }); }, function (e) { closeDlg(); newRec(nm, b); toast('調書は読めませんでした: ' + e.message, 7000); }); } }).then(function () { if (D.length > 1 || Q.length) toast('「' + D[0].name + '」で作りました。' + (D.length > 1 ? 'ほかのDXFは、1つずつ入れてください' : 'PDF・写真は、野帳を開いてから「横で見る」に入れられます'), 7000); });
+      if (X.length) { newFromPrev(X); return; }
+      PICK = 'new'; pickPages(Q, true, newFromPages);
+    });
+  }
+  $('afile').addEventListener('change', function () { var f = [].slice.call(this.files || []); this.value = ''; if (f.length) openAny(f); });
   $('file').addEventListener('change', function () { var f = this.files[0]; if (!f) return; f.arrayBuffer().then(function (b) { newRec(f.name.replace(/\.dxf$/i, ''), b); }); this.value = ''; });
   var te = new TextEncoder();
   $('who').addEventListener('input', function () { SET.who = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3); this.value = SET.who; saveSet(); $('idprev').textContent = nextPhotoId(); });
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
-  window.__y = { NT: NT, view: function () { return { x: V.x, y: V.y, s: V.s }; }, nsel: function () { return SEL; }, ncl: function () { return NCL; }, OBI: function () { return OBI; }, zig: zigOf, ntBar: ntBar, hp: function () { return [hpos, hist.length]; }, aln: function (all) { alOpen(); alGo(all); return AL.msg; }, alItems: function (F) { return alItems(F); }, alCross: alCross, alLd: alLd, alGrid: alGrid, alSat: alSat, AL: AL, FT: function () { return FT; }, TL: function () { return TL; }, AIM: function () { return AIM; }, ptIn: function (x, y) { ptIn(x, y); }, cmd: function (t) { cmdRun(t); }, trim: function (x, y) { trim(x, y); }, extend: function (x, y) { extend(x, y); }, selXf: function (T) { selXf(T); commit(); }, chk: function () { chkRun(); return CHK.L; }, pdf: function () { return pdfMake(); }, PO: PO, snapPt: snapPt, nAdd: function (n) { var k = nAdd(n); commit(); return k; }, egeo: function (k) { return egeo(P.byLi[k]).L; }, commit: function () { commit(); }, redo: redo, FS: function () { return FS; }, pickAt: pickAt, flagSel: function (f) { return flagSel(f); }, own: function () { return mdOwn(); }, sel: function (s) { FS = s; finPanel(); drawInk(); }, mdMove: mdMove, grips: function () { return grips(); }, bboxE: function (k) { return egeo(P.byLi[k]).b; }, layHid: layHid, RF: RF, rfItems: rfItems, spXY: spXY, spWide: spWide, spList: spList, spFrames: spFrames, rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function (b) { fit(b); invalidate(); pgShow(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  window.__y = { ckT: function () { var C = P.rec.edits.ck; return { items: ckItems(C), els: ckEls(C) }; }, NT: NT, view: function () { return { x: V.x, y: V.y, s: V.s }; }, nsel: function () { return SEL; }, ncl: function () { return NCL; }, OBI: function () { return OBI; }, zig: zigOf, ntBar: ntBar, hp: function () { return [hpos, hist.length]; }, aln: function (all) { alOpen(); alGo(all); return AL.msg; }, alItems: function (F) { return alItems(F); }, alCross: alCross, alLd: alLd, alGrid: alGrid, alSat: alSat, AL: AL, FT: function () { return FT; }, TL: function () { return TL; }, AIM: function () { return AIM; }, ptIn: function (x, y) { ptIn(x, y); }, cmd: function (t) { cmdRun(t); }, trim: function (x, y) { trim(x, y); }, extend: function (x, y) { extend(x, y); }, selXf: function (T) { selXf(T); commit(); }, chk: function () { chkRun(); return CHK.L; }, pdf: function () { return pdfMake(); }, PO: PO, snapPt: snapPt, nAdd: function (n) { var k = nAdd(n); commit(); return k; }, egeo: function (k) { return egeo(P.byLi[k]).L; }, commit: function () { commit(); }, redo: redo, FS: function () { return FS; }, pickAt: pickAt, flagSel: function (f) { return flagSel(f); }, own: function () { return mdOwn(); }, sel: function (s) { FS = s; finPanel(); drawInk(); }, mdMove: mdMove, grips: function () { return grips(); }, bboxE: function (k) { return egeo(P.byLi[k]).b; }, layHid: layHid, RF: RF, rfItems: rfItems, spXY: spXY, spWide: spWide, spList: spList, spFrames: spFrames, rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function (b) { fit(b); invalidate(); pgShow(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
   // ================= 電波なしで開けるようにする(sw.js が本体とPDFの部品を保存する) =================
   (function () {
     var off = $('off'), say = function (t, c) { off.textContent = t; off.className = 'small ' + (c || ''); };
