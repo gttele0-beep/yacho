@@ -1,6 +1,6 @@
 // 野帳2:電波のない現場でも開けるように、アプリ本体と PDF を読む部品を iPad に保存しておく
 // 開くときは保存したものを使う(電波を待たない)。新しい版は裏で取っておき、「更新する」を押したときに切り替わる
-const VER = '34';                 // index.html の試作番号とそろえる(変えると新しい版として配られる)
+const VER = '35';                 // index.html の試作番号とそろえる(変えると新しい版として配られる)
 const CORE = 'yacho2-app-' + VER, PDF = 'yacho2-pdf-4.10.38';   // 前の野帳は「yacho-」で始まる保存を消すので、名前を分ける
 const APP = ['./index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './lib/jszip.min.js', './lib/excel.js'];
 const LIB = ["./pdf/pdf.min.mjs", "./pdf/pdf.worker.min.mjs"];
