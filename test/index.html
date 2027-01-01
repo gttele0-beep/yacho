@@ -3592,7 +3592,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作31';
+  var VERSION = '野帳2 試作32';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -5112,6 +5112,33 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   function mdOv() { P.ov = P.ovR || null; var M = P.rec.edits.md || {}, K = Object.keys(M).filter(function (k) { return M[k].co != null; }); if (!P.ov || !K.length) return; P.ov = new Map(P.ovR); K.forEach(function (k) { mdParts(k).forEach(function (d) { P.ov.delete(d); }); }); }
 
   // ---- 旗揚げと引出線の組(どの引出線がどの旗揚げのものか)。元の位置で1回だけ調べる ----
+  // 引出線の「付け根」と「矢印の先」を、線のつながりから決める。下線(文字の下の横線)の端は付け根、つながりの反対の端が矢印の先。
+  // 下線のある引出線が見つかった旗揚げでは、それとつながっていない線(支承の位置の線など)は引出線にしない
+  function ldFix(o, B) {
+    // 矢印の先にだけくっついている線(矢印が指している相手の線)は、引出線ではない
+    (function () { var e = (P.hMed || 2.5) * 0.12, V = o.ld.map(function (l) { var d = P.byLi[l.k]; return { a: !!d && d.type === 'LEADER' && verts(d).length > 2, v: d ? verts(d) : [] }; }), eq = function (p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]) < e; };
+      o.ld = o.ld.filter(function (l, i) { if (V[i].a) return true; return !V.some(function (A) { return A.a && V[i].v.some(function (q) { return eq(q, A.v[0]); }) && !V[i].v.some(function (q) { return A.v.slice(1).some(function (z) { return eq(q, z); }); }); }); }); })();
+    var h = P.hMed || 2.5, e = h * 0.12, pt = [], nb = [], id = function (p) { for (var i = 0; i < pt.length; i++) if (Math.hypot(pt[i][0] - p[0], pt[i][1] - p[1]) < e) return i; pt.push(p); nb.push({}); return pt.length - 1; }, sg = [];
+    var L = o.ld.map(function (l) { var d = P.byLi[l.k], v = d ? verts(d) : [], x = v.map(id); for (var i = 1; i < x.length; i++) if (x[i] !== x[i - 1]) { nb[x[i]][x[i - 1]] = 1; nb[x[i - 1]][x[i]] = 1; var a = v[i - 1], c = v[i], w = Math.abs(a[0] - c[0]); sg.push({ a: x[i - 1], c: x[i], ul: w > h * 1.5 && Math.abs(a[1] - c[1]) < w * 0.05 && Math.min(Math.max(a[0], c[0]), B.x1) - Math.max(Math.min(a[0], c[0]), B.x0) > h * 1.5 && (a[1] + c[1]) / 2 > B.y0 - h * 1.5 && (a[1] + c[1]) / 2 < B.y1 }); } return { l: l, x: x, ar: !!d && d.type === 'LEADER' }; });
+    var g = pt.map(function (p, i) { return i; }), root = function (i) { while (g[i] !== i) i = g[i]; return i; }; sg.forEach(function (s) { g[root(s.a)] = root(s.c); });
+    var main = {}, any = false; sg.forEach(function (s) { if (s.ul) { main[root(s.a)] = 1; any = true; } });
+    var near = function (r) { return pt.some(function (p, i) { return root(i) === r && sg.some(function (s) { return main[root(s.a)] && segD(p, pt[s.a], pt[s.c]) < h * 0.6; }); }); }, keep = {}, tip = {}, far = function (p) { return Math.hypot(Math.max(B.x0 - p[0], 0, p[0] - B.x1), Math.max(B.y0 - p[1], 0, p[1] - B.y1)); };
+    pt.forEach(function (p, i) { var r = root(i); if (keep[r] == null) keep[r] = !any || !!main[r] || near(r); });
+    L.forEach(function (a) { var z = a.x[0]; a.hd = a.ar && a.x.length > 1 && !sg.some(function (s) { return s.ul && (s.a === z || s.c === z); }) && !L.some(function (q) { return q !== a && q.ar && q.x.indexOf(z) > 0; }); });
+    Object.keys(keep).forEach(function (r) {
+      if (!keep[r]) return; var F = []; pt.forEach(function (p, i) { if (root(i) === +r && Object.keys(nb[i]).length === 1) F.push(i); }); var T = F.filter(function (i) { return !sg.some(function (s) { return s.ul && (s.a === i || s.c === i); }); });
+      if (T.length === F.length && T.length > 1) { var m = T.slice().sort(function (a, c) { return far(pt[a]) - far(pt[c]); })[0]; T = T.filter(function (i) { return i !== m; }); }
+      if (!T.length) { var q = L.filter(function (a) { return a.ar && a.x.length && root(a.x[0]) === +r; })[0]; T = q ? [q.x[0]] : F.slice().sort(function (a, c) { return far(pt[c]) - far(pt[a]); }).slice(0, 1); } T.forEach(function (i) { tip[i] = 1; });
+    });
+    L.forEach(function (a) { if (a.hd) a.x.slice(1).forEach(function (i) { delete tip[i]; }); }); L.forEach(function (a) { if (a.hd && keep[root(a.x[0])]) tip[a.x[0]] = 1; });
+    o.ld = L.filter(function (a) { return a.x.length && keep[root(a.x[0])]; }).map(function (a) { var t = [], v = []; a.x.forEach(function (i, n) { (tip[i] ? t : v).push(n); }); return { k: a.l.k, t: t, v: v }; }); o.tips = Object.keys(tip).map(function (i) { return pt[i].slice(0, 2); });
+  }
+  function segD(p, a, b) { var x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1))); return Math.hypot(a[0] + x * t - p[0], a[1] + y * t - p[1]); }
+  // 写真番号が2つ書いてある旗揚げ(もとの番号と、あとから入れた番号)は、残りの番号も一緒に動かす
+  function ldPhoto(O) {
+    var h = P.hMed || 2.5, used = {}; P.flagsAll.forEach(function (f) { f.src.forEach(function (s) { used[s.li0] = 1; }); (f.labels || []).forEach(function (l) { if (l.e) used[l.e.li0] = 1; }); }); O.forEach(function (o) { o.xt = []; });
+    P.dxf.ents.forEach(function (d) { if (!TXT.test(d.type) || used[d.li]) return; var t = String(d.t || d.text || '').replace(/\\[A-Za-z][^;\\]*;|[{}]/g, '').replace(/\s/g, ''); if (!/^X{3,}([,、]X{3,})*$/i.test(t) && !/^\d{3,4}[A-Z]{1,3}\d{2,4}([,、]|$)/.test(t)) return; var b = egeo(d).b, y = (b[1] + b[3]) / 2, k = -1, m = h * 12; P.flagsAll.forEach(function (f, i) { var B = f.box, q; if (Math.abs(y - (B.y0 + h * 0.5)) > h * 1.3 || b[0] < B.x0) return; q = Math.max(0, b[0] - B.x1); if (q < m) { m = q; k = i; } }); if (k >= 0) O[k].xt.push(d.li); });
+  }
   function mdOwn() {
     if (P.own) return P.own; mdOff();
     var fi = DREND.flagInfo(P.flagsAll), O = P.flagsAll.map(function () { return { ld: [], tips: [] }; }); fi.flags.forEach(function (g, i) { g.leader = g.color = '#L' + i; g.sym = null; });
@@ -5124,10 +5151,11 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
       if (to < 0 || o.ld.some(function (z) { if (z === l) return false; var c = P.byLi[z.k]; return c && verts(c).some(function (n) { return Math.hypot(n[0] - p[w][0], n[1] - p[w][1]) < e; }); })) return;
       o.ld.splice(o.ld.indexOf(l), 1); o.tips = o.tips.filter(function (t) { return !p.some(function (n) { return Math.hypot(n[0] - t[0], n[1] - t[1]) < e; }); }); O[to].ld.push({ k: l.k, v: [w], t: [1 - w] }); O[to].tips = O[to].tips.concat([p[1 - w].slice(0, 2)]);
     }); });
+    O.forEach(function (o, i) { ldFix(o, P.flagsAll[i].box); }); ldPhoto(O);
     P.own = O; mdPut(); return O;
   }
   function flagSel(f) {   // 旗揚げをまるごと選ぶ。矢印の先は動かさない(FTIP のときは先も一緒に動かす)
-    var o = mdOwn()[P.flagsAll.indexOf(f)] || { ld: [] }, e = {}; f.src.forEach(function (s) { e[s.li0] = s.ml && !FTIP ? 'q' : 0; }); (f.labels || []).forEach(function (l) { if (l.e) e[l.e.li0] = 0; });
+    var o = mdOwn()[P.flagsAll.indexOf(f)] || { ld: [] }, e = {}; f.src.forEach(function (s) { e[s.li0] = s.ml && !FTIP ? 'q' : 0; }); (f.labels || []).forEach(function (l) { if (l.e) e[l.e.li0] = 0; }); (o.xt || []).forEach(function (k) { e[k] = 0; });
     o.ld.forEach(function (d) { e[d.k] = FTIP || !d.t.length ? 0 : d.v; }); return { e: e, o: [], fl: f.key };
   }
 
@@ -6898,7 +6926,7 @@ const KARTE = (function () {
   function alItems(F, only) {   // この枠の旗揚げ。k=引出線の付け根、tips=矢印の先
     var O = mdOwn(), out = [], inF = function (b) { var x = (b.x0 + b.x1) / 2, y = (b.y0 + b.y1) / 2; return x > F.x0 && x < F.x1 && y > F.y0 && y < F.y1; }, T0 = FTIP; FTIP = false;
     P.flags.forEach(function (f) {
-      if (!inF(f.box)) return; var s = flagSel(f), i = P.flagsAll.indexOf(f), b = [f.box.x0, f.box.y0, f.box.x1, f.box.y1], t = [], k = null, nl = false, lk = false, own = {}, tl = Infinity; f.src.forEach(function (q) { own[q.li0] = 1; }); (f.labels || []).forEach(function (l) { if (l.e) own[l.e.li0] = 2; });
+      if (!inF(f.box)) return; var s = flagSel(f), i = P.flagsAll.indexOf(f), b = [f.box.x0, f.box.y0, f.box.x1, f.box.y1], t = [], k = null, nl = false, lk = false, own = {}, tl = Infinity; f.src.forEach(function (q) { own[q.li0] = 1; }); (f.labels || []).forEach(function (l) { if (l.e) own[l.e.li0] = 2; }); ((O[i] || {}).xt || []).forEach(function (q) { own[q] = 2; });
       b = [Infinity, Infinity, -Infinity, -Infinity]; Object.keys(s.e).forEach(function (q) { var d = P.byLi[q]; if (!d) return; if (layLk(d.layer)) lk = true; if (layHid(d.layer)) { if (own[q] !== 2) lk = true; return; } if (!own[q]) return; var g = egeo(d).b; if (own[q] === 1) tl = Math.min(tl, g[0]); b = [Math.min(b[0], g[0]), Math.min(b[1], g[1]), Math.max(b[2], g[2]), Math.max(b[3], g[3])]; });
       if (b[1] < b[3]) { b[1] = Math.min(b[1], f.box.y0); b[3] = Math.max(b[3], f.box.y1); }
       ((O[i] || {}).ld || []).forEach(function (l) { var d = P.byLi[l.k], v = d ? verts(d) : []; if (!l.t.length) { nl = nl || l.v.length > 2; return; } l.t.forEach(function (z) { t.push(v[z]); var n = v[z ? z - 1 : 1]; if (n && !k) k = n; }); l.v.forEach(function (z) { b[0] = Math.min(b[0], v[z][0]); b[2] = Math.max(b[2], v[z][0]); }); });
@@ -6911,12 +6939,13 @@ const KARTE = (function () {
   function alGrid(F, I) {   // 図・表・文字がある所のます目
     var c = P.hMed / 2, nx = Math.ceil((F.x1 - F.x0) / c) + 1, ny = Math.ceil((F.y1 - F.y0) / c) + 1, g = new Float32Array(nx * ny), skip = {}, put = function (x, y, w) { var i = Math.floor((x - F.x0) / c), j = Math.floor((y - F.y0) / c); if (i >= 0 && j >= 0 && i < nx && j < ny && g[j * nx + i] < w) g[j * nx + i] = w; };
     I.forEach(function (q) { if (q.s) Object.keys(q.s.e).forEach(function (k) { skip[k] = 1; }); });
+    var ar = []; P.dxf.ents.forEach(function (d) { if (d.type !== 'LEADER' || skip[d.li] || layHid(d.layer)) return; var p = verts(d); for (var i = 1; i < p.length; i++) if (p[i][0] > F.x0 && p[i][0] < F.x1 && p[i][1] > F.y0 && p[i][1] < F.y1) ar.push([p[i - 1], p[i]]); });
     pickL().concat(P.dxf.ents.filter(function (d) { return d.type === 'ATTRIB' && !d.invisible && !layHid(d.layer); })).forEach(function (d) {
       if (skip[d.li]) return; var e = egeo(d), b = e.b; if (!(b[0] <= b[2]) || b[0] > F.x1 || b[2] < F.x0 || b[1] > F.y1 || b[3] < F.y0) return; if (e.tx) { for (var x = b[0] - c; x <= b[2] + c; x += c) for (var y = b[1]; y <= b[3]; y += c) put(x, y, 10); return; }
-      e.L.forEach(function (l) { for (var i = 0; i + 3 < l.length; i += 2) { var n = Math.min(4000, Math.ceil(Math.hypot(l[i + 2] - l[i], l[i + 3] - l[i + 1]) / c * 1.6)) || 1; for (var k = 0; k <= n; k++) put(l[i] + (l[i + 2] - l[i]) * k / n, l[i + 1] + (l[i + 3] - l[i + 1]) * k / n, 1); } });
+      e.L.forEach(function (l) { for (var i = 0; i + 3 < l.length; i += 2) { var n = Math.min(4000, Math.ceil(Math.hypot(l[i + 2] - l[i], l[i + 3] - l[i + 1]) / c * 1.6)) || 1; for (var k = 0; k <= n; k++) put(l[i] + (l[i + 2] - l[i]) * k / n, l[i + 1] + (l[i + 3] - l[i + 1]) * k / n, 2); } });
     });
     fsL().forEach(function (o) { if (o.k === 'flag') return; var b = fsBox(o); for (var x = b[0]; x <= b[2]; x += c) for (var y = b[1]; y <= b[3]; y += c) put(x, y, 1); });
-    return { c: c, nx: nx, ny: ny, g: g, F: F };
+    return { c: c, nx: nx, ny: ny, g: g, F: F, ar: ar };
   }
   function alSat(G, boxes) { var g = Float32Array.from(G.g), nx = G.nx, ny = G.ny, c = G.c, F = G.F; boxes.forEach(function (b) { for (var j = Math.max(0, Math.floor((b[1] - F.y0) / c)); j <= Math.min(ny - 1, Math.floor((b[3] - F.y0) / c)); j++) for (var i = Math.max(0, Math.floor((b[0] - F.x0) / c)); i <= Math.min(nx - 1, Math.floor((b[2] - F.x0) / c)); i++) g[j * nx + i] = 4; }); var S = new Float64Array((nx + 1) * (ny + 1)); for (var y = 0; y < ny; y++) for (var x = 0, r = 0; x < nx; x++) { r += g[y * nx + x]; S[(y + 1) * (nx + 1) + x + 1] = S[y * (nx + 1) + x + 1] + r; } return function (b) { var X0 = Math.floor((b[0] - F.x0) / c), X1 = Math.floor((b[2] - F.x0) / c) + 1, Y0 = Math.floor((b[1] - F.y0) / c), Y1 = Math.floor((b[3] - F.y0) / c) + 1, out = (X0 < 1 || Y0 < 1 || X1 > nx - 1 || Y1 > ny - 1) ? 400 : 0; X0 = Math.max(0, Math.min(nx, X0)); X1 = Math.max(0, Math.min(nx, X1)); Y0 = Math.max(0, Math.min(ny, Y0)); Y1 = Math.max(0, Math.min(ny, Y1)); var w = nx + 1; return out + S[Y1 * w + X1] - S[Y0 * w + X1] - S[Y1 * w + X0] + S[Y0 * w + X0]; }; }
   function alX(a, b, c, d) { var o = function (p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }; return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0; }
@@ -6932,7 +6961,7 @@ const KARTE = (function () {
       var B = [], K = [], n = ord.length, i, p; for (i = 0; i < n; i++) {
         var q = ord[i], dc = X - ref(q), pre = Infinity, pi = -1, ptr = 0, step = i ? Math.ceil((sz(ord[i - 1]) + gap) / c) : 0, bb = new Float64Array(N), kk = new Int32Array(N); for (p = 0; p < N; p++) {
           if (i) { while (ptr <= p - step) { if (B[i - 1][ptr] < pre) { pre = B[i - 1][ptr]; pi = ptr; } ptr++; } if (pi < 0) { bb[p] = Infinity; continue; } }
-          var dm = o0 + p * c - q.b[m], dx = col ? dc : dm, dy = col ? dm : dc, b = alMv(q, dx, dy), w = sat(b) * 1.5 + Math.abs(dm) / h * 0.35 + Math.abs(dc) / h * 0.3 + Math.max(0, Math.hypot(dm, dc * 0.6) / h - 7) * AP.far; q.t.forEach(function (t) { var kx = q.k[0] + dx, ky = q.k[1] + dy, rt = q.k[0] > (q.b[0] + q.b[2]) / 2; w += Math.hypot(kx - t[0], ky - t[1]) / h * 0.25; var bad = (rt ? kx - t[0] : t[0] - kx) + (col ? h * 2.5 : 0); if (bad > 0) w += bad / h * (col ? 4 : 2); if (!col) { bad = h * 2.5 - (side === 'T' ? ky - t[1] : t[1] - ky); if (bad > 0) w += bad / h * 4; } if (segIn(t[0], t[1], kx + (t[0] - kx) * 0.02, ky + (t[1] - ky) * 0.02, b[0], b[1], b[2], b[3])) w += 6; }); bb[p] = w + (i ? pre : 0); kk[p] = pi;
+          var dm = o0 + p * c - q.b[m], dx = col ? dc : dm, dy = col ? dm : dc, b = alMv(q, dx, dy), w = sat(b) * 1.5 + Math.abs(dm) / h * 0.35 + Math.abs(dc) / h * 0.3 + Math.max(0, Math.hypot(dm, dc * 0.6) / h - 7) * AP.far; q.t.forEach(function (t) { var kx = q.k[0] + dx, ky = q.k[1] + dy; G.ar.forEach(function (z) { if (alX([kx, ky], t, z[0], z[1])) w += 12; }); var rt = q.k[0] > (q.b[0] + q.b[2]) / 2; w += Math.hypot(kx - t[0], ky - t[1]) / h * 0.25; var bad = (rt ? kx - t[0] : t[0] - kx) + (col ? h * 2.5 : 0); if (bad > 0) w += bad / h * (col ? 4 : 2); if (!col) { bad = h * 2.5 - (side === 'T' ? ky - t[1] : t[1] - ky); if (bad > 0) w += bad / h * 4; } if (segIn(t[0], t[1], kx + (t[0] - kx) * 0.02, ky + (t[1] - ky) * 0.02, b[0], b[1], b[2], b[3])) w += 6; }); bb[p] = w + (i ? pre : 0); kk[p] = pi;
         } B.push(bb); K.push(kk);
       }
       var e = -1, v = Infinity; for (p = 0; p < N; p++) if (B[n - 1][p] < v) { v = B[n - 1][p]; e = p; } if (e < 0) return null; var M = []; for (i = n - 1; i >= 0; i--) { var d1 = o0 + e * c - ord[i].b[m], d2 = X - ref(ord[i]); M[i] = { q: ord[i], dx: col ? d2 : d1, dy: col ? d1 : d2 }; e = K[i][e]; }
@@ -6959,7 +6988,7 @@ const KARTE = (function () {
         var oth = I.filter(function (q) { return g.c.indexOf(q) < 0; }).map(function (q) { return q.now; }), q = g.c[0], col = g.k === 'L' || g.k === 'R'; if (g.c.length === 1 && !oth.some(function (o) { return alCross({ b: q.b, L: q.L0 }, o) || (o.b[0] < q.b[2] && o.b[2] > q.b[0] && o.b[1] < q.b[3] && o.b[3] > q.b[1]); })) { q.now = { b: q.b, L: q.L0 }; q.d = null; return; }
         var r = alPlace(g.c, col, g.k, G, alSat(G, oth.map(function (o) { var z = h * 0.9; return [o.b[0] - z, o.b[1] - z, o.b[2] + z, o.b[3] + z]; })), oth); if (r) r.M.forEach(function (a) { a.q.now = { b: a.b, L: a.L }; a.q.d = [a.dx, a.dy]; });
       }); });
-      var v = C.length * 15; I.forEach(function (q, i) { var d = q.d ? Math.hypot(q.d[0], q.d[1]) / h : 0; if (!q.fix) v += st(q.now.b) * 1.5 + d * 0.3 + Math.max(0, d - 9) * 2.5; q.now.L.forEach(function (l) { v += Math.hypot(l[0][0] - l[1][0], l[0][1] - l[1][1]) / h * 0.25; }); for (var j = i + 1; j < I.length; j++) { v += alCross(q.now, I[j].now) * 30; var a = q.now.b, b = I[j].now.b; if (a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]) v += 80; } });
+      var v = C.length * 15; I.forEach(function (q, i) { var d = q.d ? Math.hypot(q.d[0], q.d[1]) / h : 0; if (!q.fix) v += st(q.now.b) * 1.5 + d * 0.3 + Math.max(0, d - 9) * 2.5; q.now.L.forEach(function (l) { G.ar.forEach(function (z) { if (alX(l[0], l[1], z[0], z[1])) v += 12; }); v += Math.hypot(l[0][0] - l[1][0], l[0][1] - l[1][1]) / h * 0.25; }); for (var j = i + 1; j < I.length; j++) { v += alCross(q.now, I[j].now) * 90; var a = q.now.b, b = I[j].now.b; if (a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]) v += 80; } });
       if (!top || v < top.v) top = { v: v, d: I.map(function (q) { return q.d; }) };
     };
     [0.5, 1, 1.8].forEach(function (mg) { [[0, 45], [4, 45], [15, 60]].forEach(function (p) { [false, true].forEach(function (sm) { AP = { far: p[0], x: p[1], mg: mg, small: sm, lr: false, ov: 0.45 }; run1(); }); }); });
@@ -6972,16 +7001,23 @@ const KARTE = (function () {
     var L = all ? alFrames() : [AL.fr || alFrame()].filter(Boolean), n = 0, no = 0, t = 0; if (!L.length) { AL.msg = '図の枠が見つかりませんでした'; return finPanel(); } L.forEach(function (F) { var r = alFrameRun(F, all ? null : AL.only); n += r.n; no += r.no; t += r.all; }); AL.all = !!all; commit(); AL.sig = hpos + '|' + P.rec.id;
     AL.msg = t < 2 ? 'そろえられる旗揚げが、この図に2個以上ありません。' : n + ' 個の旗揚げを動かしました。矢印の先はそのままです。' + (no ? '<br>引出線が読み取れない ' + no + ' 個は、動かしていません。' : ''); finPanel(); drawInk();
   }
+  // もらった図面の位置に戻す:この図の旗揚げ・引出線の「動かした分」だけを消す(文字の直し・色・レイヤーは残す)
+  function alHome(F, dry) {
+    var M = P.rec.edits.md || {}, n = 0; if (!F) return 0; var K = {}; mdOff(); P.flagsAll.forEach(function (f) { f.src.forEach(function (s) { K[s.li0] = 1; }); (f.labels || []).forEach(function (l) { if (l.e) K[l.e.li0] = 1; }); }); mdOwn().forEach(function (o) { o.ld.forEach(function (l) { K[l.k] = 1; }); (o.xt || []).forEach(function (k) { K[k] = 1; }); });
+    mdOff(); var hit = Object.keys(M).filter(function (k) { var d = P.byLi[k], q = M[k]; if (!d || !(q.m || q.v) || q.x || q.del || !(K[k] || d.type === 'LEADER')) return false; var v = verts(d)[0] || [d.x, d.y]; return v[0] > F.x0 && v[0] < F.x1 && v[1] > F.y0 && v[1] < F.y1; }); mdPut();
+    if (dry) return hit.length; hit.forEach(function (k) { var q = M[k]; delete q.m; delete q.v; delete q.q; if (!Object.keys(q).length) delete M[k]; n++; }); mdSync(); return n;
+  }
   function alOpen() {
     var on = null, n = 0; if (FS && FS.e) { var K = FS.e; on = {}; P.flags.forEach(function (f) { if (f.src.some(function (s) { return s.li0 in K; })) { on[f.key] = 1; n++; } }); (FS.o || []).forEach(function (i) { var o = fsGet(i); if (o && o.k === 'flag') { on[i] = 1; n++; } }); }
     FT = 'fsel'; tlReset(); hidePanel(); AL.only = n > 1 ? on : null; AL.cnt = n; AL.base = null; AL.msg = ''; AL.all = false; AL.fr = alFrame(); if (AL.only) { var b = selBox(), x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; AL.fr = alFrames().filter(function (f) { return x > f.x0 && x < f.x1 && y > f.y0 && y < f.y1; })[0] || AL.fr; } FS = { aln: 1 }; finBar(); finPanel(); drawInk();
   }
   function alPanel(T) {
     var t = AL.fr && String(AL.fr.title || '').replace(/%%[UuOo]/g, '').trim(), B = function (v, l) { return '<button class="mini' + (AL.by === v ? ' on' : '') + '" data-al="by:' + v + '">' + l + '</button>'; }; return T('旗揚げの整列') + '<p class="small">図の左右にある旗揚げは縦に、上下にある旗揚げは横にそろえます。矢印の先は動きません。</p><p class="small" style="margin-bottom:4px">縦の列をそろえる所</p><div class="prow" style="margin-top:0">' + B('tx', '文字の左はし') + B('kn', '引出線の付け根') + '</div>' + (AL.msg ? '<div class="cks ok">' + AL.msg + '</div>' : '') +
-      '<div class="prow"><button class="pri" style="flex:1" data-al="go:1">' + (AL.only ? '選んだ ' + AL.cnt + ' 個を整列' : 'この図を整列' + (t ? '(' + esc(t.slice(0, 10)) + ')' : '')) + '</button></div><div class="prow">' + (AL.only ? '' : '<button style="flex:1" data-al="go:all">全部の図を整列</button>') + (AL.base ? '<button data-al="undo:1">もとに戻す</button>' : '') + '</div>';
+      '<div class="prow"><button class="pri" style="flex:1" data-al="go:1">' + (AL.only ? '選んだ ' + AL.cnt + ' 個を整列' : 'この図を整列' + (t ? '(' + esc(t.slice(0, 10)) + ')' : '')) + '</button></div><div class="prow">' + (AL.only ? '' : '<button style="flex:1" data-al="go:all">全部の図を整列</button>') + (AL.base ? '<button data-al="undo:1">もとに戻す</button>' : '') + '</div>' + (!AL.base && !AL.only && alHome(AL.fr, true) ? '<p class="small" style="margin:10px 0 4px">前の整列でくずれたとき(自分で動かした分も戻ります)</p><div class="prow" style="margin-top:0"><button style="flex:1" data-al="home:1">この図の旗揚げを、もらった図面の位置に戻す</button></div>' : '');
   }
   $('fp').addEventListener('click', function (e) {
     var b = e.target.closest('[data-al]'); if (!b || !P) return; var a = b.getAttribute('data-al').split(':'), E = P.rec.edits; if (a[0] === 'by') { AL.by = a[1]; if (AL.base) return alGo(AL.all); return finPanel(); }
+    if (a[0] === 'home') { var hn = alHome(AL.fr); AL.msg = hn ? 'この図の旗揚げと引出線を、もらった図面の位置に戻しました。' : ''; commit(); finPanel(); return drawInk(); }
     if (a[0] === 'undo') { if (AL.base) { E.md = JSON.parse(AL.base[0]); E.fs = JSON.parse(AL.base[1]); AL.base = null; AL.msg = ''; commit(); } finPanel(); return drawInk(); } if (!AL.only && a[1] !== 'all' && !AL.base) AL.fr = alFrame(); b.textContent = '整列しています…'; setTimeout(function () { if (P && FS && FS.aln) alGo(a[1] === 'all'); }, 30);
   });
 
