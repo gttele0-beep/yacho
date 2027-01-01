@@ -17,6 +17,7 @@ button:disabled{opacity:.4}
 #wrap{position:fixed;left:var(--rl,0px);right:var(--rw,0px);top:calc(114px + var(--tx,0px) + env(safe-area-inset-top));bottom:calc(34px + var(--cb,0px) + env(safe-area-inset-bottom) + var(--rh,0px));overflow:hidden;touch-action:none;background:#e9edf2}
 #wrap canvas{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
 #cvB{pointer-events:none}
+#sbb{position:fixed;left:0;right:0;top:0;height:12px;z-index:2147483647;pointer-events:none;background-color:#fff;-webkit-background-clip:text;background-clip:text}
 #top{position:fixed;left:0;right:0;top:0;z-index:9;background:#fff;padding-top:env(safe-area-inset-top)}
 #tr1{height:52px;display:flex;align-items:center;gap:10px;padding:0 10px;box-sizing:border-box}#wname{flex:1 1 0;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r1{flex:1 1 0;display:flex;justify-content:flex-end;gap:2px}
 .ib{display:inline-flex;align-items:center;gap:5px;border:none;background:none;padding:0 6px;font-size:14px;font-weight:500}.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#bmore .ic{stroke-width:3.4}
@@ -137,6 +138,7 @@ select{font:inherit;font-size:16px;min-height:44px;border:1px solid #cfd6e2;bord
 </style>
 </head>
 <body>
+<div id="sbb" aria-hidden="true"></div>
 <div id="work" style="display:none">
 <div id="wrap"><canvas id="cvA"></canvas><canvas id="cvB"></canvas><div id="glo"></div></div>
 <div id="top"><div id="tr1">
@@ -3604,7 +3606,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作36';
+  var VERSION = '野帳2 試作37';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
