@@ -3592,7 +3592,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
 
 (function () {
   'use strict';
-  var VERSION = '野帳2 試作30';
+  var VERSION = '野帳2 試作31';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var COL = { k: '#111111', r: '#e00000', b: '#1257d6' };
@@ -4911,7 +4911,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   // ---- 仕上げの道具 ----
   function finOn(v) { FIN = v; tlReset(); AIM = null; wrap.style.cursor = ''; if (!v) { wrap.classList.remove('dk'); $('foot').style.visibility = ''; } document.documentElement.style.setProperty('--tx', v ? '38px' : '0px'); document.documentElement.style.setProperty('--cb', v ? '48px' : '0px'); $('cb').style.display = v ? '' : 'none'; if (P) { var o1 = [V.s, V.x, V.y], wh; fit(); wh = Math.abs(o1[0] / V.s - 1) < 0.03; V.s = o1[0]; V.x = o1[1]; V.y = o1[2]; resize(); if (wh) { fit(); invalidate(); } } FS = null; FA = false; FD = null; $('fp').style.display = 'none'; hidePanel(); ulPanel(false); setTool('sel'); if (v) finTool('fsel'); else { $('fb3').innerHTML = ''; drawInk(); } barDraw(); }
   function finTool(t) {
-    FT = t; tlReset(); AIM = null; FD = null; hidePanel(); if (MODT[t] && FS && FS.id) FS = { e: {}, o: [FS.id] }; if (FS && (FS.lay || FS.chk || FS.st != null)) FS = null; if (!MODT[t] && t !== 'fsel' && t !== 'fbox') FS = null; if (MODT[t] && FS) selWhole();
+    FT = t; tlReset(); AIM = null; FD = null; hidePanel(); if (MODT[t] && FS && FS.id) FS = { e: {}, o: [FS.id] }; if (FS && (FS.lay || FS.chk || FS.aln || FS.st != null)) FS = null; if (!MODT[t] && t !== 'fsel' && t !== 'fbox') FS = null; if (MODT[t] && FS) selWhole();
     var ab = Object.keys(CMDS).filter(function (k) { return CMDS[k] === t; })[0]; if (ab) LASTC = ab; finBar(); finPanel(); cmdDraw(); drawInk();
   }
   var HSN = ['手書き:出す', '手書き:薄く', '手書き:隠す'];
@@ -4919,7 +4919,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     var b = function (t, i, l) { return '<button data-ft="' + t + '" class="tb' + (FT === t ? ' on' : '') + '">' + ic(i) + '<span>' + l + '</span></button>'; };
     var A = function (a, i, l, c) { return '<button data-fa="' + a + '" class="tb' + (c || '') + '">' + ic(i) + '<span>' + l + '</span></button>'; }, G = function (n, L) { return '<div class="rg"><div class="rgb">' + L.filter(Boolean).join('') + '</div><i>' + n + '</i></div>'; };
     $('fb1').innerHTML = G('選択', [b('fsel', 'sel', '選ぶ'), b('fbox', 'box', '囲んで選ぶ')]) + G('作成', [b('fline', 'line', '線'), b('frec', 'rec', '四角'), b('fcir', 'cir', '円'), b('ftxt', 'txt', '文字'), b('fdim', 'dim', '寸法'), b('fmea', 'mea', '測る')]) + G('修正', [b('fmove', 'mov', '移動'), b('fcopy', 'cpy', '複写'), b('frot', 'rot', '回転'), b('fscl', 'scl', '尺度'), b('fmir', 'mir', 'ミラー'), b('foff', 'off', 'オフセット'), b('ftrim', 'trm', 'トリム'), b('fext', 'ext', '延長')]) +
-      G('損傷図', [b('fflag', 'flag', '旗揚げ'), '<button data-ft="fsym" class="tb' + (FT === 'fsym' ? ' on' : '') + '"><span class="syi">' + symIcon('rebar') + '</span><span>記号</span></button>', A('chk', 'chk', '作図チェック', FS && FS.chk ? ' on' : ''), A('leg', 'table', '凡例の表'), b('fdel', 'cut', '囲んで消す'), (P.rec.ul || []).length ? b('ftr', 'trace', '線を起こす') : '']) + G('画層', [A('lay', 'layer', 'レイヤー', FS && FS.lay ? ' on' : ''), A('hs', 'ink', HSN[P.rec.hs || 0])]) + G('出力', [A('pdf', 'pdf', 'PDF'), A('out', 'down', 'DXF', ' go')]);
+      G('損傷図', [b('fflag', 'flag', '旗揚げ'), '<button data-ft="fsym" class="tb' + (FT === 'fsym' ? ' on' : '') + '"><span class="syi">' + symIcon('rebar') + '</span><span>記号</span></button>', A('chk', 'chk', '作図チェック', FS && FS.chk ? ' on' : ''), A('aln', 'aln', '旗揚げの整列', FS && FS.aln ? ' on' : ''), A('leg', 'table', '凡例の表'), b('fdel', 'cut', '囲んで消す'), (P.rec.ul || []).length ? b('ftr', 'trace', '線を起こす') : '']) + G('画層', [A('lay', 'layer', 'レイヤー', FS && FS.lay ? ' on' : ''), A('hs', 'ink', HSN[P.rec.hs || 0])]) + G('出力', [A('pdf', 'pdf', 'PDF'), A('out', 'down', 'DXF', ' go')]);
     $('fb3').innerHTML = '';
     var h = '';
     if (FT === 'fsym') h = SYK.map(function (k) { return '<button data-fk="' + k[0] + '" class="syk' + (FK === k[0] ? ' on' : '') + '">' + symIcon(k[0]) + k[1] + '</button>'; }).join('') + '<span class="sep"></span>' + [['r', '新しい'], ['k', '前回から'], ['b', '補修']].map(function (c) { return '<button data-fc="' + c[0] + '" class="' + (FC === c[0] ? 'on' : '') + '"><i class="dot" style="background:' + COL[c[0]] + '"></i>' + c[1] + '</button>'; }).join('') + (FK === 'crack' ? '' : '<span class="sep"></span><button data-fo="free" class="' + (FO === 'free' ? 'on' : '') + '">囲んで描く</button><button data-fo="ell" class="' + (FO === 'ell' ? 'on' : '') + '">だ円</button>');
@@ -4999,7 +4999,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     if (FPD) { FPW = true; return; }
     var el = $('fp'), o = FS && FS.id && fsGet(FS.id), h = '', T = function (t) { return '<div class="ph"><b>' + t + '</b><button class="x" data-f="close" aria-label="閉じる">✕</button></div>'; }, del = '<div class="prow end"><button class="del" data-f="del">消す</button></div>';
     if (FS && FS.st != null) h = T('手書きの線') + '<p class="small">これは何ですか? 記号に変えられます。</p><div class="syg">' + SYK.map(function (k) { return '<button data-f="to:' + k[0] + '" class="syk">' + symIcon(k[0]) + k[1] + '</button>'; }).join('') + '</div>' + del;
-    else if (FS && FS.lay) h = T('レイヤー') + layPanel(); else if (FS && FS.chk) h = chkPanel(T); else if (PTT[FT] || TAPT[FT]) h = tlPanel(T);
+    else if (FS && FS.lay) h = T('レイヤー') + layPanel(); else if (FS && FS.chk) h = chkPanel(T); else if (FS && FS.aln) h = alPanel(T); else if (PTT[FT] || TAPT[FT]) h = tlPanel(T);
     else if (FS && FS.e) { selKeep(); if (!FS) { el.style.display = 'none'; return; } h = mdPanel(T, del); }
     else if (!o) { el.style.display = 'none'; return; }
     else if (o.k === 'sym') h = T('記号') + '<div class="syg">' + SYK.map(function (k) { return '<button data-f="kind:' + k[0] + '" class="syk' + (o.s === k[0] ? ' on' : '') + '">' + symIcon(k[0]) + k[1] + '</button>'; }).join('') + '</div><div class="prow">' + [['r', '新しい'], ['k', '前回から'], ['b', '補修']].map(function (c) { return '<button data-f="col:' + c[0] + '" class="mini' + (o.c === c[0] ? ' on' : '') + '"><i class="dot" style="background:' + COL[c[0]] + '"></i>' + c[1] + '</button>'; }).join('') + '</div><div class="prow"><button class="pri" style="flex:1" data-f="flag">この損傷に旗揚げを付ける</button></div>' + del;
@@ -5050,7 +5050,7 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     var b = ev.target.closest('button'); if (!b || !P) return; var g = function (a) { return b.getAttribute(a); }, a = g('data-fa'), v;
     if ((v = g('data-ft'))) return finTool(v); if ((v = g('data-fk'))) { FK = v; return finBar(); } if ((v = g('data-fc'))) { FC = v; return finBar(); } if ((v = g('data-fo'))) { FO = v; return finBar(); }
     if (a === 'hs') { P.rec.hs = ((P.rec.hs || 0) + 1) % 3; dirtySave = true; saveNow(); finBar(); drawInk(); if (P.rec.hs === 2) toast('隠している間は、書き出すDXFにも手書きは入りません', 3500); return; }
-    if (a === 'pdf') return pdfDlg(); if (a === 'chk') { FT = 'fsel'; tlReset(); FS = FS && FS.chk ? null : { chk: 1 }; CHK.at = null; hidePanel(); finPanel(); finBar(); return drawInk(); }
+    if (a === 'pdf') return pdfDlg(); if (a === 'aln') return FS && FS.aln ? (FS = null, finPanel(), finBar(), drawInk()) : alOpen(); if (a === 'chk') { FT = 'fsel'; tlReset(); FS = FS && FS.chk ? null : { chk: 1 }; CHK.at = null; hidePanel(); finPanel(); finBar(); return drawInk(); }
     if (a === 'lay') { FT = 'fsel'; tlReset(); FS = FS && FS.lay ? null : { lay: 1 }; hidePanel(); finBar(); finPanel(); return drawInk(); }
     if (a === 'leg') { var i = pgNow(), q = (P.rec.pg || [])[i], h = P.hMed * (q ? 0.9 : 1), W = h * 26.4, H = h * 14.2, x = q ? q.x1 - W - h : wx(CW / 2) - W / 2, y = q ? q.y0 + H + h : wy(CH / 2) + H / 2, o = { id: fid(), k: 'leg', x: x, y: y, h: h }; fsL().push(o); FT = 'fsel'; FS = { id: o.id }; commit(); finBar(); return finPanel(); }
     if (a === 'out') { var hy = layL().filter(function (q) { var y = (P.rec.edits.ly || {})[q.n]; return y && y.off === 1; }); if (hy.length) toast('隠しているレイヤー(' + hy.map(function (q) { return q.n; }).slice(0, 3).join('、') + (hy.length > 3 ? ' ほか' : '') + ')は、DXFでも非表示で入ります', 4500); var bad = fsL().filter(function (o) { return o.k === 'flag' && flWarn(o).length; }); if (bad.length && !confirm('直していない所がある旗揚げが ' + bad.length + ' 個あります(「!」の印)。このまま書き出しますか?')) { FS = { id: bad[0].id }; FT = 'fsel'; finBar(); finPanel(); return drawInk(); } doExport(); }
@@ -5117,6 +5117,13 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
     var fi = DREND.flagInfo(P.flagsAll), O = P.flagsAll.map(function () { return { ld: [], tips: [] }; }); fi.flags.forEach(function (g, i) { g.leader = g.color = '#L' + i; g.sym = null; });
     try { DREND.damageColors(P.dxf, fi.flags, fi.layers).forEach(function (c, d) { if (String(c).slice(0, 2) !== '#L' || d.li == null || d.syn) return; O[+c.slice(2)].ld.push(d); }); } catch (e) { }
     fi.flags.forEach(function (g, i) { if (!O[i]) return; O[i].tips = g.tips || []; var h = (P.hMed || 2.5) * 0.05; O[i].ld = O[i].ld.map(function (d) { var p = d.type === 'LINE' ? [[d.x, d.y], [d.x2, d.y2]] : d.pts || [], t = [], v = []; p.forEach(function (q, k) { (O[i].tips.some(function (z) { return Math.hypot(z[0] - q[0], z[1] - q[1]) < h; }) ? t : v).push(k); }); return { k: d.li, v: v, t: t }; }); });
+    // 1つの旗揚げから2本目の引出線が出ているとき(付け根が1本目の曲がり角と同じ点)は、近くの別の旗揚げの物にしない
+    O.forEach(function (o, i) { o.ld.slice().forEach(function (l) {
+      var d = P.byLi[l.k], p = d ? verts(d) : []; if (p.length !== 2 || Math.abs(p[0][1] - p[1][1]) < 1e-6 * Math.abs(p[0][0] - p[1][0])) return; var e = (P.hMed || 2.5) * 0.1, to = -1, w = 0;
+      O.forEach(function (q, j) { if (j === i || to >= 0) return; q.ld.forEach(function (z) { var c = P.byLi[z.k], g = c ? verts(c) : []; if (g.length < 3) return; z.v.forEach(function (n) { [0, 1].forEach(function (u) { if (to < 0 && Math.hypot(g[n][0] - p[u][0], g[n][1] - p[u][1]) < e) { to = j; w = u; } }); }); }); });
+      if (to < 0 || o.ld.some(function (z) { if (z === l) return false; var c = P.byLi[z.k]; return c && verts(c).some(function (n) { return Math.hypot(n[0] - p[w][0], n[1] - p[w][1]) < e; }); })) return;
+      o.ld.splice(o.ld.indexOf(l), 1); o.tips = o.tips.filter(function (t) { return !p.some(function (n) { return Math.hypot(n[0] - t[0], n[1] - t[1]) < e; }); }); O[to].ld.push({ k: l.k, v: [w], t: [1 - w] }); O[to].tips = O[to].tips.concat([p[1 - w].slice(0, 2)]);
+    }); });
     P.own = O; mdPut(); return O;
   }
   function flagSel(f) {   // 旗揚げをまるごと選ぶ。矢印の先は動かさない(FTIP のときは先も一緒に動かす)
@@ -5177,8 +5184,11 @@ const CADGEN_TPL = "ICAwClNFQ1RJT04KICAyCkhFQURFUgogIDkKJEFDQURWRVIKICAxCkFDMTAz
   }
   function mdGet(k) { var E = P.rec.edits, M = E.md || (E.md = {}); return M[k] || (M[k] = {}); }
   function r3(x) { return Math.round(x * 1000) / 1000; }
+  function mdShift(e, dx, dy) {
+    Object.keys(e).forEach(function (k) { var w = e[k], m = mdGet(k); if (m.n) { if (!w) XF.ent(m.n, [1, 0, 0, 1, dx, dy]); else w.forEach(function (z) { vMove(k, z, dx, dy); }); } else if (!w && m.x) { m.x[4] += dx; m.x[5] += dy; } else if (Array.isArray(w) && m.x) w.forEach(function (z) { vMove(k, z, dx, dy); }); else if (!w) m.m = [r3((m.m || [0, 0])[0] + dx), r3((m.m || [0, 0])[1] + dy)]; else if (w === 'q') m.q = [r3((m.q || [0, 0])[0] + dx), r3((m.q || [0, 0])[1] + dy)]; else { m.v = m.v || {}; w.forEach(function (z) { var o = m.v[z] || [0, 0]; m.v[z] = [r3(o[0] + dx), r3(o[1] + dy)]; }); } });
+  }
   function mdMove(dx, dy) {
-    selK().forEach(function (k) { var w = FS.e[k], m = mdGet(k); if (m.n) { if (!w) XF.ent(m.n, [1, 0, 0, 1, dx, dy]); else w.forEach(function (z) { vMove(k, z, dx, dy); }); } else if (!w && m.x) { m.x[4] += dx; m.x[5] += dy; } else if (Array.isArray(w) && m.x) w.forEach(function (z) { vMove(k, z, dx, dy); }); else if (!w) m.m = [r3((m.m || [0, 0])[0] + dx), r3((m.m || [0, 0])[1] + dy)]; else if (w === 'q') m.q = [r3((m.q || [0, 0])[0] + dx), r3((m.q || [0, 0])[1] + dy)]; else { m.v = m.v || {}; w.forEach(function (z) { var o = m.v[z] || [0, 0]; m.v[z] = [r3(o[0] + dx), r3(o[1] + dy)]; }); } });
+    mdShift(FS.e || {}, dx, dy);
     (FS.o || []).forEach(function (i) { var o = fsGet(i); if (!o) return; if (o.p) o.p = o.p.map(function (q) { return rd([q[0] + dx, q[1] + dy]); }); else { o.x += dx; o.y += dy; if (o.k === 'flag' && (!FS.fl || FTIP)) { o.ax += dx; o.ay += dy; } } }); commit();
   }
   function selDel() { var n = selN(), M = null; selK().forEach(function (k) { M = P.rec.edits.md || (P.rec.edits.md = {}); mdKill(k); }); if ((FS.o || []).length) P.rec.edits.fs = fsL().filter(function (o) { return FS.o.indexOf(o.id) < 0; }); FS = null; $('fp').style.display = 'none'; commit(); toast((n > 1 ? n + ' 個を' : '') + '消しました(「戻す」でもとに戻せます)'); }
@@ -6773,7 +6783,7 @@ const KARTE = (function () {
   }
 
   // ================= コマンドの帯(下)とキーボード・マウス。ARES・AutoCAD と同じ略号 =================
-  var CMDS = { L: 'fline', LINE: 'fline', REC: 'frec', RECT: 'frec', RECTANG: 'frec', C: 'fcir', CIRCLE: 'fcir', T: 'ftxt', MT: 'ftxt', DT: 'ftxt', TEXT: 'ftxt', MTEXT: 'ftxt', DIM: 'fdim', DLI: 'fdim', DAL: 'fdim', DIMLINEAR: 'fdim', DI: 'fmea', DIST: 'fmea', M: 'fmove', MOVE: 'fmove', CO: 'fcopy', CP: 'fcopy', COPY: 'fcopy', RO: 'frot', ROTATE: 'frot', SC: 'fscl', SCALE: 'fscl', MI: 'fmir', MIRROR: 'fmir', O: 'foff', OFFSET: 'foff', TR: 'ftrim', TRIM: 'ftrim', EX: 'fext', EXTEND: 'fext', E: '#del', ERASE: '#del', DELETE: '#del', LA: '#lay', LAYER: '#lay', U: '#undo', UNDO: '#undo', REDO: '#redo', Z: '#fit', ZE: '#fit', ZOOM: '#fit', PLOT: '#pdf', PRINT: '#pdf', EXPORT: '#out', DXF: '#out', CHK: '#chk', CHECK: '#chk', FLAG: 'fflag', LE: 'fflag', ALL: '#all' };
+  var CMDS = { L: 'fline', LINE: 'fline', REC: 'frec', RECT: 'frec', RECTANG: 'frec', C: 'fcir', CIRCLE: 'fcir', T: 'ftxt', MT: 'ftxt', DT: 'ftxt', TEXT: 'ftxt', MTEXT: 'ftxt', DIM: 'fdim', DLI: 'fdim', DAL: 'fdim', DIMLINEAR: 'fdim', DI: 'fmea', DIST: 'fmea', M: 'fmove', MOVE: 'fmove', CO: 'fcopy', CP: 'fcopy', COPY: 'fcopy', RO: 'frot', ROTATE: 'frot', SC: 'fscl', SCALE: 'fscl', MI: 'fmir', MIRROR: 'fmir', O: 'foff', OFFSET: 'foff', TR: 'ftrim', TRIM: 'ftrim', EX: 'fext', EXTEND: 'fext', E: '#del', ERASE: '#del', DELETE: '#del', LA: '#lay', LAYER: '#lay', U: '#undo', UNDO: '#undo', REDO: '#redo', Z: '#fit', ZE: '#fit', ZOOM: '#fit', PLOT: '#pdf', PRINT: '#pdf', EXPORT: '#out', DXF: '#out', CHK: '#chk', CHECK: '#chk', AL: '#aln', ALIGN: '#aln', FLAG: 'fflag', LE: 'fflag', ALL: '#all' };
   function cmdLog(t) { CMDH.push(t); if (CMDH.length > 30) CMDH.shift(); $('cbl').textContent = t; }
   function cmdDraw() { if (!FIN) return; $('cbp').innerHTML = '<b>' + esc(TN[FT] || '') + '</b> ' + esc(tlHint()); $('hint').textContent = ''; [['c_ort', ORT], ['c_osn', OSN], ['c_drk', DARK]].forEach(function (q) { $(q[0]).classList.toggle('on', q[1]); }); wrap.classList.toggle('dk', FIN && DARK); }
   function cmdNum(s) { return String(s).normalize('NFKC').replace(/(\d)\s*[xX×*]\s*(?=[\d.])/g, '$1,'); }
@@ -6791,7 +6801,7 @@ const KARTE = (function () {
   }
   function cmdGo(c) {
     if (c[0] !== '#') return finTool(c); if (c === '#del') { if (FS && FS.e) return selDel(); if (FS && FS.id) { P.rec.edits.fs = fsL().filter(function (x) { return x.id !== FS.id; }); FS = null; $('fp').style.display = 'none'; return commit(); } return toast('消したい物を先に選んでください'); }
-    if (c === '#undo') return $('bundo').onclick(); if (c === '#redo') return redo(); if (c === '#fit') { fit(); return invalidate(); } if (c === '#lay') return finGo('lay'); if (c === '#chk') return finGo('chk'); if (c === '#pdf') return pdfDlg(); if (c === '#out') return finGo('out');
+    if (c === '#undo') return $('bundo').onclick(); if (c === '#redo') return redo(); if (c === '#fit') { fit(); return invalidate(); } if (c === '#lay') return finGo('lay'); if (c === '#chk') return finGo('chk'); if (c === '#aln') return finGo('aln'); if (c === '#pdf') return pdfDlg(); if (c === '#out') return finGo('out');
     if (c === '#all') { var e = {}, o = fsL().filter(function (q) { return !layHid(fsLay(q)); }).map(function (q) { return q.id; }); pickL().forEach(function (d) { e[d.li] = 0; }); FT = 'fsel'; FS = { e: e, o: o }; finBar(); finPanel(); drawInk(); }
   }
   function cmdStop() { var on = TL.p.length || TL.k; tlReset(); if (!on || FT === 'fline') { if (FT !== 'fsel') { FT = 'fsel'; finBar(); } else { FS = null; $('fp').style.display = 'none'; hidePanel(); } } FD = null; finPanel(); cmdDraw(); drawInk(); }
@@ -6879,6 +6889,101 @@ const KARTE = (function () {
   });
   $('fp').addEventListener('change', function (e) { var r = e.target.getAttribute && e.target.getAttribute('data-cr'); if (!r) return; DCHK.set(r, e.target.checked); CHK.L = null; finPanel(); });
   function chkDraw(c) { if (!CHK.at || !FS || !FS.chk) return; var b = CHK.at; c.strokeStyle = '#d9480f'; c.lineWidth = 3; c.strokeRect(sx(b.x0) - 6, sy(b.y1) - 6, (b.x1 - b.x0) * V.s + 12, (b.y1 - b.y0) * V.s + 12); }
+
+  // ================= 旗揚げの整列 =================
+  // 図の左右にある旗揚げは縦の列に、上下にある旗揚げは横の列にそろえる。矢印の先は動かさない。図・表・ほかの旗揚げとの重なりと、引出線の交差が少ない置き方を探す
+  var AL = { by: 'tx', all: false, base: null, msg: '' };
+  function alFrames() { return (P.A.frames || []).filter(function (f) { return f.x1 - f.x0 < 1e12 && isFinite(f.x0); }); }
+  function alFrame() { var X = V.x + CW / V.s / 2, Y = V.y - CH / V.s / 2, b = null, d = Infinity; alFrames().forEach(function (f) { var q = Math.hypot(Math.max(f.x0 - X, 0, X - f.x1), Math.max(f.y0 - Y, 0, Y - f.y1)) + Math.hypot((f.x0 + f.x1) / 2 - X, (f.y0 + f.y1) / 2 - Y) * 1e-3; if (q < d) { d = q; b = f; } }); return b; }
+  function alItems(F, only) {   // この枠の旗揚げ。k=引出線の付け根、tips=矢印の先
+    var O = mdOwn(), out = [], inF = function (b) { var x = (b.x0 + b.x1) / 2, y = (b.y0 + b.y1) / 2; return x > F.x0 && x < F.x1 && y > F.y0 && y < F.y1; }, T0 = FTIP; FTIP = false;
+    P.flags.forEach(function (f) {
+      if (!inF(f.box)) return; var s = flagSel(f), i = P.flagsAll.indexOf(f), b = [f.box.x0, f.box.y0, f.box.x1, f.box.y1], t = [], k = null, nl = false, lk = false, own = {}, tl = Infinity; f.src.forEach(function (q) { own[q.li0] = 1; }); (f.labels || []).forEach(function (l) { if (l.e) own[l.e.li0] = 2; });
+      b = [Infinity, Infinity, -Infinity, -Infinity]; Object.keys(s.e).forEach(function (q) { var d = P.byLi[q]; if (!d) return; if (layLk(d.layer)) lk = true; if (layHid(d.layer)) { if (own[q] !== 2) lk = true; return; } if (!own[q]) return; var g = egeo(d).b; if (own[q] === 1) tl = Math.min(tl, g[0]); b = [Math.min(b[0], g[0]), Math.min(b[1], g[1]), Math.max(b[2], g[2]), Math.max(b[3], g[3])]; });
+      if (b[1] < b[3]) { b[1] = Math.min(b[1], f.box.y0); b[3] = Math.max(b[3], f.box.y1); }
+      ((O[i] || {}).ld || []).forEach(function (l) { var d = P.byLi[l.k], v = d ? verts(d) : []; if (!l.t.length) { nl = nl || l.v.length > 2; return; } l.t.forEach(function (z) { t.push(v[z]); var n = v[z ? z - 1 : 1]; if (n && !k) k = n; }); l.v.forEach(function (z) { b[0] = Math.min(b[0], v[z][0]); b[2] = Math.max(b[2], v[z][0]); }); });
+      out.push({ f: f, s: s, b: b, tl: isFinite(tl) ? tl : b[0], t: t, k: k, fix: !t.length || !k || nl || lk || !(b[0] < b[2]) || !!(only && !only[f.key]), no: !t.length || !k || nl });
+    });
+    FTIP = T0;
+    fsL().forEach(function (o) { if (o.k !== 'flag' || layHid(fsLay(o))) return; var g = flGeo(o).box, b = { x0: g[0], y0: g[1], x1: g[2], y1: g[3] }; if (!inF(b)) return; out.push({ o: o, b: g.slice(), tl: g[0], t: [[o.ax, o.ay]], k: [Math.abs(g[0] - o.ax) < Math.abs(g[2] - o.ax) ? g[0] : g[2], (g[1] + g[3]) / 2], fix: !!(only && !only[o.id]) }); });
+    return out;
+  }
+  function alGrid(F, I) {   // 図・表・文字がある所のます目
+    var c = P.hMed / 2, nx = Math.ceil((F.x1 - F.x0) / c) + 1, ny = Math.ceil((F.y1 - F.y0) / c) + 1, g = new Float32Array(nx * ny), skip = {}, put = function (x, y, w) { var i = Math.floor((x - F.x0) / c), j = Math.floor((y - F.y0) / c); if (i >= 0 && j >= 0 && i < nx && j < ny && g[j * nx + i] < w) g[j * nx + i] = w; };
+    I.forEach(function (q) { if (q.s) Object.keys(q.s.e).forEach(function (k) { skip[k] = 1; }); });
+    pickL().concat(P.dxf.ents.filter(function (d) { return d.type === 'ATTRIB' && !d.invisible && !layHid(d.layer); })).forEach(function (d) {
+      if (skip[d.li]) return; var e = egeo(d), b = e.b; if (!(b[0] <= b[2]) || b[0] > F.x1 || b[2] < F.x0 || b[1] > F.y1 || b[3] < F.y0) return; if (e.tx) { for (var x = b[0] - c; x <= b[2] + c; x += c) for (var y = b[1]; y <= b[3]; y += c) put(x, y, 10); return; }
+      e.L.forEach(function (l) { for (var i = 0; i + 3 < l.length; i += 2) { var n = Math.min(4000, Math.ceil(Math.hypot(l[i + 2] - l[i], l[i + 3] - l[i + 1]) / c * 1.6)) || 1; for (var k = 0; k <= n; k++) put(l[i] + (l[i + 2] - l[i]) * k / n, l[i + 1] + (l[i + 3] - l[i + 1]) * k / n, 1); } });
+    });
+    fsL().forEach(function (o) { if (o.k === 'flag') return; var b = fsBox(o); for (var x = b[0]; x <= b[2]; x += c) for (var y = b[1]; y <= b[3]; y += c) put(x, y, 1); });
+    return { c: c, nx: nx, ny: ny, g: g, F: F };
+  }
+  function alSat(G, boxes) { var g = Float32Array.from(G.g), nx = G.nx, ny = G.ny, c = G.c, F = G.F; boxes.forEach(function (b) { for (var j = Math.max(0, Math.floor((b[1] - F.y0) / c)); j <= Math.min(ny - 1, Math.floor((b[3] - F.y0) / c)); j++) for (var i = Math.max(0, Math.floor((b[0] - F.x0) / c)); i <= Math.min(nx - 1, Math.floor((b[2] - F.x0) / c)); i++) g[j * nx + i] = 4; }); var S = new Float64Array((nx + 1) * (ny + 1)); for (var y = 0; y < ny; y++) for (var x = 0, r = 0; x < nx; x++) { r += g[y * nx + x]; S[(y + 1) * (nx + 1) + x + 1] = S[y * (nx + 1) + x + 1] + r; } return function (b) { var X0 = Math.floor((b[0] - F.x0) / c), X1 = Math.floor((b[2] - F.x0) / c) + 1, Y0 = Math.floor((b[1] - F.y0) / c), Y1 = Math.floor((b[3] - F.y0) / c) + 1, out = (X0 < 1 || Y0 < 1 || X1 > nx - 1 || Y1 > ny - 1) ? 400 : 0; X0 = Math.max(0, Math.min(nx, X0)); X1 = Math.max(0, Math.min(nx, X1)); Y0 = Math.max(0, Math.min(ny, Y0)); Y1 = Math.max(0, Math.min(ny, Y1)); var w = nx + 1; return out + S[Y1 * w + X1] - S[Y0 * w + X1] - S[Y1 * w + X0] + S[Y0 * w + X0]; }; }
+  function alX(a, b, c, d) { var o = function (p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }; return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0; }
+  function alLd(q, dx, dy) { var k = [q.k[0] + dx, q.k[1] + dy]; return q.t.map(function (t) { return [k, t]; }); }
+  function alMv(q, dx, dy) { return [q.b[0] + dx, q.b[1] + dy, q.b[2] + dx, q.b[3] + dy]; }
+  function alCross(A, B) { var n = 0; A.L.forEach(function (a) { B.L.forEach(function (b) { if (alX(a[0], a[1], b[0], b[1])) n++; }); if (segIn(a[0][0] + (a[1][0] - a[0][0]) * 0.02, a[0][1] + (a[1][1] - a[0][1]) * 0.02, a[1][0], a[1][1], B.b[0], B.b[1], B.b[2], B.b[3])) n += 4; }); B.L.forEach(function (a) { if (segIn(a[0][0] + (a[1][0] - a[0][0]) * 0.02, a[0][1] + (a[1][1] - a[0][1]) * 0.02, a[1][0], a[1][1], A.b[0], A.b[1], A.b[2], A.b[3])) n += 4; }); return n; }
+  var AP = { far: 1, x: 30, mg: 1, small: false, lr: false, ov: 0.45 };   // 置き方の重み(alFrameRun が何通りか試す)
+  // 1列ぶんを置く。col=縦の列(x をそろえ、y を決める)/ 横の列(y をそろえ、x を決める)
+  function alPlace(C, col, side, G, sat, rest) {
+    var h = P.hMed, F = G.F, c = G.c, N = col ? G.ny : G.nx, m = col ? 1 : 0, x = 1 - m, gap = h * (col ? 1.3 : 2), ref = function (q) { return col ? (AL.by === 'kn' ? q.k[0] : q.tl) : side === 'T' ? q.k[1] : q.b[3]; }, R = C.map(ref), lo = Math.min.apply(null, R), hi = Math.max.apply(null, R), best = null;
+    var sz = function (q) { return q.b[m + 2] - q.b[m]; }, o0 = F[col ? 'y0' : 'x0'];
+    var run = function (ord, X) {   // 順番 ord のまま、手前から置いていく(重なりなしで、いちばん安い置き方)
+      var B = [], K = [], n = ord.length, i, p; for (i = 0; i < n; i++) {
+        var q = ord[i], dc = X - ref(q), pre = Infinity, pi = -1, ptr = 0, step = i ? Math.ceil((sz(ord[i - 1]) + gap) / c) : 0, bb = new Float64Array(N), kk = new Int32Array(N); for (p = 0; p < N; p++) {
+          if (i) { while (ptr <= p - step) { if (B[i - 1][ptr] < pre) { pre = B[i - 1][ptr]; pi = ptr; } ptr++; } if (pi < 0) { bb[p] = Infinity; continue; } }
+          var dm = o0 + p * c - q.b[m], dx = col ? dc : dm, dy = col ? dm : dc, b = alMv(q, dx, dy), w = sat(b) * 1.5 + Math.abs(dm) / h * 0.35 + Math.abs(dc) / h * 0.3 + Math.max(0, Math.hypot(dm, dc * 0.6) / h - 7) * AP.far; q.t.forEach(function (t) { var kx = q.k[0] + dx, ky = q.k[1] + dy, rt = q.k[0] > (q.b[0] + q.b[2]) / 2; w += Math.hypot(kx - t[0], ky - t[1]) / h * 0.25; var bad = (rt ? kx - t[0] : t[0] - kx) + (col ? h * 2.5 : 0); if (bad > 0) w += bad / h * (col ? 4 : 2); if (!col) { bad = h * 2.5 - (side === 'T' ? ky - t[1] : t[1] - ky); if (bad > 0) w += bad / h * 4; } if (segIn(t[0], t[1], kx + (t[0] - kx) * 0.02, ky + (t[1] - ky) * 0.02, b[0], b[1], b[2], b[3])) w += 6; }); bb[p] = w + (i ? pre : 0); kk[p] = pi;
+        } B.push(bb); K.push(kk);
+      }
+      var e = -1, v = Infinity; for (p = 0; p < N; p++) if (B[n - 1][p] < v) { v = B[n - 1][p]; e = p; } if (e < 0) return null; var M = []; for (i = n - 1; i >= 0; i--) { var d1 = o0 + e * c - ord[i].b[m], d2 = X - ref(ord[i]); M[i] = { q: ord[i], dx: col ? d2 : d1, dy: col ? d1 : d2 }; e = K[i][e]; }
+      M.forEach(function (a) { a.b = alMv(a.q, a.dx, a.dy); a.L = alLd(a.q, a.dx, a.dy); }); for (i = 0; i < n; i++) { for (var j = i + 1; j < n; j++) v += alCross(M[i], M[j]) * AP.x; rest.forEach(function (r) { v += alCross(M[i], r) * AP.x; }); } return { v: v, M: M, ord: ord, X: X };
+    };
+    var tc = function (q) { return q.t.reduce(function (s, t) { return s + t[m]; }, 0) / q.t.length; }, o1 = C.slice().sort(function (a, b) { return a.b[m] - b.b[m]; }), o2 = C.slice().sort(function (a, b) { return tc(a) - tc(b); }), X;
+    for (X = lo - h * 10; X <= hi + h * 10; X += h) [o1, o2].forEach(function (o) { var r = run(o, X); if (r && (!best || r.v < best.v)) best = r; });
+    if (best) [-0.5, 0.5].forEach(function (z) { var r = run(best.ord, best.X + z * h); if (r && r.v < best.v) best = r; });
+    for (var it = 0, ch = true; best && ch && it < 6; it++) { ch = false; for (var i = 0; i < best.ord.length; i++) for (var j = i + 1; j < Math.min(best.ord.length, i + 4); j++) { var o = best.ord.slice(), z = o.splice(j, 1)[0]; o.splice(i, 0, z); var r = run(o, best.X); if (r && r.v < best.v - 1e-6) { best = r; ch = true; } } }
+    return best;
+  }
+  function alCols(L, col, S) {   // 同じ高さに並んでいる物は、別の列にする
+    var h = P.hMed, m = col ? 1 : 0, x = 1 - m, out = [], far = function (q) { return Math.min(Math.abs(q.b[x] - S[x + 2]), Math.abs(q.b[x + 2] - S[x])); }; L.slice().sort(function (a, b) { return far(a) - far(b); }).forEach(function (q) {
+      var t = out.filter(function (c) { var mn = c.reduce(function (s, a) { return s + a.b[x]; }, 0) / c.length; return Math.abs(mn - q.b[x]) < h * (col ? 22 : 9) * AP.mg && c.every(function (a) { var ov = Math.min(a.b[m + 2], q.b[m + 2]) - Math.max(a.b[m], q.b[m]); return ov < AP.ov * Math.min(a.b[m + 2] - a.b[m], q.b[m + 2] - q.b[m]); }); })[0]; if (t) t.push(q); else out.push([q]); }); return out;
+  }
+  function alFrameRun(F, only) {
+    var I = alItems(F, only), mv = I.filter(function (q) { return !q.fix; }), res = { n: 0, no: I.filter(function (q) { return q.no; }).length, all: mv.length }; if (mv.length < 2) return res;
+    var S = [Infinity, Infinity, -Infinity, -Infinity], G = alGrid(F, I), gr = { L: [], R: [], T: [], B: [] }; I.forEach(function (q) { q.t.forEach(function (t) { S = [Math.min(S[0], t[0]), Math.min(S[1], t[1]), Math.max(S[2], t[0]), Math.max(S[3], t[1])]; }); q.now = { b: q.b, L: q.L0 = q.k ? alLd(q, 0, 0) : [] }; });
+    var C = [], top = null, st = alSat(G, []), h = P.hMed, run1 = function () {
+      C = []; gr = { L: [], R: [], T: [], B: [] };
+      mv.forEach(function (q) { var l = S[0] - q.b[2], r = q.b[0] - S[2], t = q.b[1] - S[3], b = S[1] - q.b[3], x = Math.max(l, r), y = Math.max(t, b); if (x >= y || (AP.lr && x > -h * 3 && y < h * 14)) gr[l > r ? 'L' : 'R'].push(q); else gr[t > b ? 'T' : 'B'].push(q); });
+      I.forEach(function (q) { q.now = { b: q.b, L: q.L0 }; q.d = null; }); ['L', 'R', 'T', 'B'].forEach(function (k) { alCols(gr[k], k === 'L' || k === 'R', S).forEach(function (c) { C.push({ c: c, k: k }); }); }); C.sort(function (a, b) { return (b.c.length - a.c.length) * (AP.small ? -1 : 1); });
+      [0, 1].forEach(function () { C.forEach(function (g) {   // 後から置いた列に合わせて、もう1回見直す
+        var oth = I.filter(function (q) { return g.c.indexOf(q) < 0; }).map(function (q) { return q.now; }), q = g.c[0], col = g.k === 'L' || g.k === 'R'; if (g.c.length === 1 && !oth.some(function (o) { return alCross({ b: q.b, L: q.L0 }, o) || (o.b[0] < q.b[2] && o.b[2] > q.b[0] && o.b[1] < q.b[3] && o.b[3] > q.b[1]); })) { q.now = { b: q.b, L: q.L0 }; q.d = null; return; }
+        var r = alPlace(g.c, col, g.k, G, alSat(G, oth.map(function (o) { var z = h * 0.9; return [o.b[0] - z, o.b[1] - z, o.b[2] + z, o.b[3] + z]; })), oth); if (r) r.M.forEach(function (a) { a.q.now = { b: a.b, L: a.L }; a.q.d = [a.dx, a.dy]; });
+      }); });
+      var v = C.length * 15; I.forEach(function (q, i) { var d = q.d ? Math.hypot(q.d[0], q.d[1]) / h : 0; if (!q.fix) v += st(q.now.b) * 1.5 + d * 0.3 + Math.max(0, d - 9) * 2.5; q.now.L.forEach(function (l) { v += Math.hypot(l[0][0] - l[1][0], l[0][1] - l[1][1]) / h * 0.25; }); for (var j = i + 1; j < I.length; j++) { v += alCross(q.now, I[j].now) * 30; var a = q.now.b, b = I[j].now.b; if (a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]) v += 80; } });
+      if (!top || v < top.v) top = { v: v, d: I.map(function (q) { return q.d; }) };
+    };
+    [0.5, 1, 1.8].forEach(function (mg) { [[0, 45], [4, 45], [15, 60]].forEach(function (p) { [false, true].forEach(function (sm) { AP = { far: p[0], x: p[1], mg: mg, small: sm, lr: false, ov: 0.45 }; run1(); }); }); });
+    [[true, 0.45], [true, 9], [false, 9]].forEach(function (o) { [1, 1.8].forEach(function (mg) { [[1, 30], [4, 45]].forEach(function (p) { AP = { far: p[0], x: p[1], mg: mg, small: false, lr: o[0], ov: o[1] }; run1(); }); }); }); I.forEach(function (q, i) { q.d = top.d[i]; });
+    mv.forEach(function (q) { if (!q.d || Math.hypot(q.d[0], q.d[1]) < P.hMed * 0.02) return; res.n++; if (q.o) { q.o.x = r3(q.o.x + q.d[0]); q.o.y = r3(q.o.y + q.d[1]); } else mdShift(q.s.e, q.d[0], q.d[1]); });
+    res.I = I; return res;
+  }
+  function alGo(all) {
+    var E = P.rec.edits; if (AL.base && AL.sig === hpos + '|' + P.rec.id) { E.md = JSON.parse(AL.base[0]); E.fs = JSON.parse(AL.base[1]); mdSync(); } else { AL.base = [JSON.stringify(E.md || {}), JSON.stringify(E.fs || [])]; }
+    var L = all ? alFrames() : [AL.fr || alFrame()].filter(Boolean), n = 0, no = 0, t = 0; if (!L.length) { AL.msg = '図の枠が見つかりませんでした'; return finPanel(); } L.forEach(function (F) { var r = alFrameRun(F, all ? null : AL.only); n += r.n; no += r.no; t += r.all; }); AL.all = !!all; commit(); AL.sig = hpos + '|' + P.rec.id;
+    AL.msg = t < 2 ? 'そろえられる旗揚げが、この図に2個以上ありません。' : n + ' 個の旗揚げを動かしました。矢印の先はそのままです。' + (no ? '<br>引出線が読み取れない ' + no + ' 個は、動かしていません。' : ''); finPanel(); drawInk();
+  }
+  function alOpen() {
+    var on = null, n = 0; if (FS && FS.e) { var K = FS.e; on = {}; P.flags.forEach(function (f) { if (f.src.some(function (s) { return s.li0 in K; })) { on[f.key] = 1; n++; } }); (FS.o || []).forEach(function (i) { var o = fsGet(i); if (o && o.k === 'flag') { on[i] = 1; n++; } }); }
+    FT = 'fsel'; tlReset(); hidePanel(); AL.only = n > 1 ? on : null; AL.cnt = n; AL.base = null; AL.msg = ''; AL.all = false; AL.fr = alFrame(); if (AL.only) { var b = selBox(), x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; AL.fr = alFrames().filter(function (f) { return x > f.x0 && x < f.x1 && y > f.y0 && y < f.y1; })[0] || AL.fr; } FS = { aln: 1 }; finBar(); finPanel(); drawInk();
+  }
+  function alPanel(T) {
+    var t = AL.fr && String(AL.fr.title || '').replace(/%%[UuOo]/g, '').trim(), B = function (v, l) { return '<button class="mini' + (AL.by === v ? ' on' : '') + '" data-al="by:' + v + '">' + l + '</button>'; }; return T('旗揚げの整列') + '<p class="small">図の左右にある旗揚げは縦に、上下にある旗揚げは横にそろえます。矢印の先は動きません。</p><p class="small" style="margin-bottom:4px">縦の列をそろえる所</p><div class="prow" style="margin-top:0">' + B('tx', '文字の左はし') + B('kn', '引出線の付け根') + '</div>' + (AL.msg ? '<div class="cks ok">' + AL.msg + '</div>' : '') +
+      '<div class="prow"><button class="pri" style="flex:1" data-al="go:1">' + (AL.only ? '選んだ ' + AL.cnt + ' 個を整列' : 'この図を整列' + (t ? '(' + esc(t.slice(0, 10)) + ')' : '')) + '</button></div><div class="prow">' + (AL.only ? '' : '<button style="flex:1" data-al="go:all">全部の図を整列</button>') + (AL.base ? '<button data-al="undo:1">もとに戻す</button>' : '') + '</div>';
+  }
+  $('fp').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-al]'); if (!b || !P) return; var a = b.getAttribute('data-al').split(':'), E = P.rec.edits; if (a[0] === 'by') { AL.by = a[1]; if (AL.base) return alGo(AL.all); return finPanel(); }
+    if (a[0] === 'undo') { if (AL.base) { E.md = JSON.parse(AL.base[0]); E.fs = JSON.parse(AL.base[1]); AL.base = null; AL.msg = ''; commit(); } finPanel(); return drawInk(); } if (!AL.only && a[1] !== 'all' && !AL.base) AL.fr = alFrame(); b.textContent = '整列しています…'; setTimeout(function () { if (P && FS && FS.aln) alGo(a[1] === 'all'); }, 30);
+  });
 
   // ================= PDFで印刷(用紙と縮尺を選ぶ) =================
   var PSZ = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841] }, PO = { sz: 'A3', dir: 'l', sc: 'fit', n: 100, ar: 'fr' };
@@ -6988,6 +7093,7 @@ const KARTE = (function () {
 
   // ================= 画面の枠:上の1段目=場面、2段目=その場面の道具 =================
   var ICO = {
+    aln: 'M4 3v18M8 6h12M8 10h7M8 14h12M8 18h7',
     rec: 'M4 6h16v12H4z', cir: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 12h.01', dim: 'M4 5v14M20 5v14M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3', mea: 'M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2', mov: 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3', cpy: 'M8 8h12v12H8zM16 8V4H4v12h4', rot: 'M20 12a8 8 0 1 1-3-6.200M20 3v5h-5', scl: 'M4 20h7v-7H4zM11 13L20 4M14 4h6v6', mir: 'M12 3v18M9 7L3 17h6zM15 7l6 10h-6z', off: 'M5 20V9a4 4 0 0 1 4-4h11M10 20v-8a2 2 0 0 1 2-2h8', trm: 'M7 9a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM7 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 8l11 9M9 16l11-9', ext: 'M3 12h9M15 12h5M17 9l3 3-3 3M21 4v16', pdf: 'M6 3h9l4 4v14H6zM15 3v4h4M9 13h7M9 17h7',
     box: 'M4 4h2M9 4h2M14 4h2M20 4v2M20 9v2M4 9v2M4 14v2M4 20h2M9 20h2M13 13l7 3-3 1-1 3z', txt: 'M5 6V4h14v2M12 4v16M9 20h6', layer: 'M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', eyx: 'M3 3l18 18M6 7c-2.500 2-4 5-4 5s4 7 10 7c2 0 3.700-.7 5-1.700M10 5.200c.6-.1 1.300-.2 2-.2 6 0 10 7 10 7s-.8 1.500-2.300 3', lock: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3', ulk: 'M6 11h12v9H6zM8.500 11V7.500a3.500 3.500 0 0 1 6.800-1',
     back: 'M15 5l-7 7 7 7', undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3', more: 'M5 12h.01M12 12h.01M19 12h.01', sel: 'M6 3l13 9-6 1.2L10 20z', pen: 'M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4', er: 'M8 20l-5-5L14 4l7 7-9 9zM8.5 9.5l6.5 6.5M8 20h13', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', flag: 'M5 21V4h12l-2.5 4L17 12H5', line: 'M4 19L20 5M3 20h2v-2H3zM19 6h2V4h-2z', table: 'M4 5h16v14H4zM4 10h16M4 14.5h16M12 5v14', trace: 'M4 18c4-1 3-9 8-9s4 5 8 3M4 5h5M4 9h2', cut: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M9 9l6 6M15 9l-6 6',
@@ -7411,7 +7517,7 @@ const KARTE = (function () {
   $('who').addEventListener('input', function () { SET.who = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 3); this.value = SET.who; saveSet(); $('idprev').textContent = nextPhotoId(); });
   $('nextno').addEventListener('input', function () { var n = parseInt(this.value, 10); if (n > 0) { SET.next = n; saveSet(); $('idprev').textContent = nextPhotoId(); } });
   $('ver').textContent = VERSION;
-  window.__y = { FT: function () { return FT; }, TL: function () { return TL; }, AIM: function () { return AIM; }, ptIn: function (x, y) { ptIn(x, y); }, cmd: function (t) { cmdRun(t); }, trim: function (x, y) { trim(x, y); }, extend: function (x, y) { extend(x, y); }, selXf: function (T) { selXf(T); commit(); }, chk: function () { chkRun(); return CHK.L; }, pdf: function () { return pdfMake(); }, PO: PO, snapPt: snapPt, nAdd: function (n) { var k = nAdd(n); commit(); return k; }, egeo: function (k) { return egeo(P.byLi[k]).L; }, commit: function () { commit(); }, redo: redo, FS: function () { return FS; }, pickAt: pickAt, flagSel: function (f) { return flagSel(f); }, own: function () { return mdOwn(); }, sel: function (s) { FS = s; finPanel(); drawInk(); }, mdMove: mdMove, grips: function () { return grips(); }, bboxE: function (k) { return egeo(P.byLi[k]).b; }, layHid: layHid, RF: RF, rfItems: rfItems, spXY: spXY, spWide: spWide, spList: spList, spFrames: spFrames, rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function (b) { fit(b); invalidate(); pgShow(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
+  window.__y = { aln: function (all) { alOpen(); alGo(all); return AL.msg; }, alItems: function (F) { return alItems(F); }, alCross: alCross, alLd: alLd, alGrid: alGrid, alSat: alSat, AL: AL, FT: function () { return FT; }, TL: function () { return TL; }, AIM: function () { return AIM; }, ptIn: function (x, y) { ptIn(x, y); }, cmd: function (t) { cmdRun(t); }, trim: function (x, y) { trim(x, y); }, extend: function (x, y) { extend(x, y); }, selXf: function (T) { selXf(T); commit(); }, chk: function () { chkRun(); return CHK.L; }, pdf: function () { return pdfMake(); }, PO: PO, snapPt: snapPt, nAdd: function (n) { var k = nAdd(n); commit(); return k; }, egeo: function (k) { return egeo(P.byLi[k]).L; }, commit: function () { commit(); }, redo: redo, FS: function () { return FS; }, pickAt: pickAt, flagSel: function (f) { return flagSel(f); }, own: function () { return mdOwn(); }, sel: function (s) { FS = s; finPanel(); drawInk(); }, mdMove: mdMove, grips: function () { return grips(); }, bboxE: function (k) { return egeo(P.byLi[k]).b; }, layHid: layHid, RF: RF, rfItems: rfItems, spXY: spXY, spWide: spWide, spList: spList, spFrames: spFrames, rec: function () { return P.rec; },  shapeOf: shapeOf,  fs: function () { return P.rec.edits.fs || []; }, flGeo: function (f) { return flGeo(f); }, flWarn: function (f) { return flWarn(f); },  ckLeft: function () { return ckLeft(); }, ckEls: function () { return ckEls(P.rec.edits.ck); },  folds: function () { return FOLD; }, UL: function () { return UL; }, pgGo: pgGo,  jobs: function () { return JOBS; }, rule: function () { return RULE(); }, recolorNow: function () { updateColors(true); }, colorSig: function () { return colorSig(); }, state: function () { return P; }, V: V, stat: function () { return stat; }, exportRec: function () { return exportRec(); }, linesFor: linesFor, statusOf: statusOf, showPanel: showPanel, flagAt: flagAt, sx: sx, sy: sy, SET: SET, save: saveNow, fit: function (b) { fit(b); invalidate(); pgShow(); }, canvases: function () { return document.querySelectorAll('canvas').length; } };
   // ================= 電波なしで開けるようにする(sw.js が本体とPDFの部品を保存する) =================
   (function () {
     var off = $('off'), say = function (t, c) { off.textContent = t; off.className = 'small ' + (c || ''); };
